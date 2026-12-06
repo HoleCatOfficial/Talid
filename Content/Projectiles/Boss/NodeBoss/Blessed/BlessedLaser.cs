@@ -1,6 +1,4 @@
 ﻿using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed
+namespace Talid.Content.Projectiles.Boss.NodeBoss.Blessed
 {
     public class BlessedLaser : ModProjectile
     {

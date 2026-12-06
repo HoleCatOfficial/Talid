@@ -1,12 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
+namespace Talid.Content.Projectiles.AmmoProjectiles
 {
     public class RiftRoundProjectile : ModProjectile
     {

@@ -1,11 +1,9 @@
-
-using DestroyerTest.Common;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.AstirDeck
+namespace Talid.Content.Equips.Cards.AstirDeck
 {
     public class Fallen : ModItem
     {

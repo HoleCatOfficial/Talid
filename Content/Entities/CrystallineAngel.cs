@@ -3,8 +3,6 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
@@ -15,7 +13,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class CrystallineAngel : ModNPC, IDrawPixelated
     {
@@ -51,14 +49,14 @@ namespace DestroyerTest.Content.Entities
             ]);
         }
 
-        SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/TPKill")
+        SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/TPKill")
         {
             Volume = 0.3f,
             PitchVariance = 1f,
             MaxInstances = 0
         };
 
-        SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/DAHit")
+        SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/DAHit")
         {
             Volume = 0.3f,
             PitchVariance = 1f,
@@ -127,7 +125,7 @@ namespace DestroyerTest.Content.Entities
                 NPCID.RainbowSlime
             };
 
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 Enemies.Remove(NPCID.RainbowSlime);
             }

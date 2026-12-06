@@ -1,18 +1,9 @@
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Fargos.EternityDrops;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class NightmareRoseLootBag : ModItem
     {

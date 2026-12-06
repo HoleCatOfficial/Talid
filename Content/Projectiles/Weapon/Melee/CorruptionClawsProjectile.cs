@@ -1,16 +1,15 @@
-﻿
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class CorruptionClawsProjectile : BaseBroadswordProjectile
@@ -30,7 +29,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             Glowmask = ModContent.Request<Texture2D>($"{Texture}_Glow");
         }
 
-        public override SoundStyle Swing => new SoundStyle("DestroyerTest/Assets/Audio/CorruptionClawsSwing") { PitchVariance = 0.4f, MaxInstances = 0 };
+        public override SoundStyle Swing => new SoundStyle("Talid/Assets/Audio/CorruptionClawsSwing") { PitchVariance = 0.4f, MaxInstances = 0 };
 
         public override void HitNPCEffects(NPC npc, NPC.HitInfo hit, int damageDone)
         {
@@ -42,8 +41,8 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         private void DrawSweepFX2()
         {
             Player player = Main.player[Projectile.owner];
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3").Value;
-            var TexH = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3Highlight").Value;
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash3").Value;
+            var TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash3Highlight").Value;
             float TexBasedMod = (Projectile.Size.Length() * 0.015f);
             float rOffset = 0f;
 

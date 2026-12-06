@@ -1,9 +1,5 @@
 
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -13,7 +9,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class WyvernSkull : ModItem
     {
@@ -159,7 +155,7 @@ namespace DestroyerTest.Content.Equips
                 // Here you'd be able to set an effect that happens when the dash first activates
                 // Some examples include:  the larger smoke effect from the Master Ninja Gear and Tabi
                 Dust.NewDust(newVelocity, 15, 15, DustID.Blood, 6f, 0f, 0, default, 10f);
-                SoundEngine.PlaySound(new SoundStyle($"DestroyerTest/Assets/Audio/Corpse/FleshBombSpawn"));
+                SoundEngine.PlaySound(new SoundStyle($"Talid/Assets/Audio/Corpse/FleshBombSpawn"));
 
             }
 
@@ -209,7 +205,7 @@ namespace DestroyerTest.Content.Equips
         {
             return drawInfo.drawPlayer.TryGetModPlayer<WyvernSkullDash>(out var Dash) && Dash.DashTimer > 0;
         }
-        private Asset<Texture2D> Wyvern => ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/WyvernSoulDash");
+        private Asset<Texture2D> Wyvern => ModContent.Request<Texture2D>("Talid/Content/Extras/WyvernSoulDash");
 
         DrawData Data(PlayerDrawSet Set)
         {

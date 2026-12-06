@@ -6,7 +6,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class ConstantineScytheClone : ModProjectile
     {
@@ -97,7 +97,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             /*
             if (Main.rand.NextBool(5))
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossHit"), Projectile.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossHit"), Projectile.Center);
                 Opus.RadialProjectileRandomDir(ModContent.ProjectileType<ConstantineScytheNeedle>(), 2, Projectile.Center, (int)(Projectile.damage * 0.75f), 2, 6);
             }
             */

@@ -1,6 +1,4 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.UI;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -9,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.Altar
+namespace Talid.Content.Tiles.Altar
 {
     public class Tile_BlessingAltar : ModTile
     {

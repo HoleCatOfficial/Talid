@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class ShieldManager : ModSystem
     {

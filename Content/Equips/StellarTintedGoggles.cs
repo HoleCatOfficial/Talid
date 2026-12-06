@@ -1,11 +1,7 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class StellarTintedGoggles : ModItem
     {

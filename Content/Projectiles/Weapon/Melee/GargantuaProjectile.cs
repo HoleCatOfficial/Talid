@@ -1,23 +1,23 @@
 
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Orchestrated;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
+using Talid.Content.Particles.Orchestrated;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class GargantuaProjectile : BaseBroadswordProjectileFullSwing
     {
-        public SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/DreamHit", 3) with { PitchVariance = 0.4f, MaxInstances = 0 };
+        public SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/Impacts/DreamHit", 3) with { PitchVariance = 0.4f, MaxInstances = 0 };
 
         public override SoundStyle Swing => DTAssetLib.SwordSounds.ConSwing;
         public override void SetDefaults()

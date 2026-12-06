@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden.Walls
+namespace Talid.Content.Tiles.RoseGarden.Walls
 {
     public class Item_SanctifiedBrickWall : ModItem
     {

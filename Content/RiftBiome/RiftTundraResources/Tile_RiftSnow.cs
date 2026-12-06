@@ -1,11 +1,9 @@
-using DestroyerTest.Content.RiftBiome.RiftDesertResources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftTundraResources
+namespace Talid.Content.RiftBiome.RiftTundraResources
 {
     public class Tile_RiftSnow : ModTile
     {

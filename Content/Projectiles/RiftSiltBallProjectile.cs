@@ -1,4 +1,3 @@
-using DestroyerTest.Content.RiftBiome.RiftDesertResources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -9,11 +8,11 @@ using Terraria.ModLoader;
 // ExampleSandBallGunProjectile is the projectile that is shot by the Sandgun weapon.
 // Both projectiles share the same aiStyle, ProjAIStyleID.FallingTile, but the AIType line in ExampleSandBallGunProjectile ensures that specific logic of the aiStyle is used for the sandgun projectile.
 // It is possible to make a falling projectile not using ProjAIStyleID.FallingTile, but it is a lot of code.
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public abstract class RiftSiltBallProjectile : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/RiftSiltBallProjectile";
+        public override string Texture => "Talid/Content/Projectiles/RiftSiltBallProjectile";
 
         public override void SetStaticDefaults()
         {

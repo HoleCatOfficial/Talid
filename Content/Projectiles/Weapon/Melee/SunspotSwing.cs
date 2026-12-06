@@ -1,19 +1,18 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.ScreenShake;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class SunspotSwing : BaseBroadswordProjectile

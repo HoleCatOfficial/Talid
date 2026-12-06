@@ -1,5 +1,4 @@
 using System;
-using DestroyerTest.Content.Buffs;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -8,7 +7,7 @@ using Terraria.DataStructures;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     [AutoloadGlowmask]
     public class TenebrousSlingerPet : ModProjectile
@@ -17,7 +16,7 @@ namespace DestroyerTest.Content.Projectiles.Pets
         {
             Main.projPet[Type] = true;
         }
-        public SoundStyle TP = new SoundStyle("DestroyerTest/Assets/Audio/TenebrisSlinger/TenebrisSlingerArrowImpact", 4)
+        public SoundStyle TP = new SoundStyle("Talid/Assets/Audio/TenebrisSlinger/TenebrisSlingerArrowImpact", 4)
         {
             PitchRange = (0.5f, 1f),
             MaxInstances = 0

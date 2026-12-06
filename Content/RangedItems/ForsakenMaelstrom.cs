@@ -1,13 +1,8 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.Projectiles.Weapon.Ranged;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class ForsakenMaelstrom : ModItem
     {

@@ -1,16 +1,10 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class BlossomBeater : ModItem
     {

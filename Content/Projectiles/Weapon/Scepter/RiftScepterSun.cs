@@ -1,15 +1,14 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.RiftArsenal;
-
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
+using Talid.Content.RiftArsenal;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class RiftScepterSun : ModProjectile, IRechargeFunctionality
     {

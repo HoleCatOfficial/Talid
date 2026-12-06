@@ -1,15 +1,10 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class FleshVolley : ModItem
     {

@@ -1,7 +1,5 @@
 ﻿using System;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
@@ -11,7 +9,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class ElectricField : ModProjectile
     {

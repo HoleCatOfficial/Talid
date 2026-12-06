@@ -1,7 +1,7 @@
 using Terraria.Enums;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     /// <summary>
     /// The coupled item that places the Example Pylon tile. For more information on said tile,

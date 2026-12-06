@@ -1,14 +1,9 @@
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public class RiftZapinator : ModItem, IRechargeFunctionality
     {

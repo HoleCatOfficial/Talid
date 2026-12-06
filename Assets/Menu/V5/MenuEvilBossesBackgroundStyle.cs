@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework.Graphics;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Assets.Menu.V5
+namespace Talid.Assets.Menu.V5
 {
     // Thanks to Nycro#0001 <@!262663471189983242> for this null background which cleanly ignores vanilla's parallax mechanics
     // Copied from Calamity Mod Github.
@@ -30,7 +30,7 @@ namespace DestroyerTest.Assets.Menu.V5
             }
         }
 
-        private static readonly string TexPath = "DestroyerTest/Assets/Textures/Backgrounds/NoTexture";
+        private static readonly string TexPath = "Talid/Assets/Textures/Backgrounds/NoTexture";
         public override int ChooseCloseTexture(ref float scale, ref double parallax, ref float a, ref float b) => BackgroundTextureLoader.GetBackgroundSlot(TexPath);
         public override int ChooseFarTexture() => BackgroundTextureLoader.GetBackgroundSlot(TexPath);
         public override int ChooseMiddleTexture() => BackgroundTextureLoader.GetBackgroundSlot(TexPath);

@@ -1,7 +1,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class RiftBallBuff : ModBuff
     {

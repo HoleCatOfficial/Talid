@@ -1,10 +1,8 @@
-using DestroyerTest.Content.Resources.Cloths;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Body)]
     public class ForgottenPlatemail : ModItem

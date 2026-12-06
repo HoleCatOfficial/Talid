@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +9,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class WretchedPointGlow : PointGlowPreMultiplied
     {
@@ -52,7 +50,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/PointGlowPreMultiplied").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/PointGlowPreMultiplied").Value;
             Vector2 origin = texture.Size() / 2f;
 
             var capture = spriteBatch.Capture();

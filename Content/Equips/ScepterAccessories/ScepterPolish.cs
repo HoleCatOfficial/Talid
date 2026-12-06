@@ -1,10 +1,7 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class ScepterPolish : ModItem
     {

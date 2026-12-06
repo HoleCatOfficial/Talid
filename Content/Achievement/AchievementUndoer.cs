@@ -2,7 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Achievement
+namespace Talid.Content.Achievement
 {
     public class AchievementUndoer : ModItem
     {

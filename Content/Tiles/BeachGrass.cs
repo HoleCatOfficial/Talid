@@ -1,13 +1,9 @@
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Tiles.Plants;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
-using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class BeachGrass : ModTile
     {
@@ -30,12 +26,12 @@ namespace DestroyerTest.Content.Tiles
 
             TileID.Sets.Conversion.MergesWithDirtInASpecialWay[Type] = true;
 
-            
+
 
             AddMapEntry(new Color(176, 204, 90));
         }
 
-        
+
 
         public override void OverridePlacementTile(int i, int j, Item item, ref int tileToCreate, ref int previewPlaceStyle, ref int? forcedRandom, ref bool? overrideCanPlace)
         {

@@ -1,16 +1,14 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class GreatFlayerDash : ModProjectile
     {
-        SoundStyle EnemySlice = new SoundStyle($"DestroyerTest/Assets/Audio/TenebrousKatana/GoreSlice", 2) with
+        SoundStyle EnemySlice = new SoundStyle($"Talid/Assets/Audio/TenebrousKatana/GoreSlice", 2) with
         {
             Volume = 1.0f,
             Pitch = 0.0f,
@@ -33,7 +31,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             Projectile.netImportant = true;
             Projectile.netUpdate = true;
         }
-        public override string Texture => "DestroyerTest/Content/MeleeWeapons/GreatFlayer";
+        public override string Texture => "Talid/Content/MeleeWeapons/GreatFlayer";
 
         public override void AI()
         {

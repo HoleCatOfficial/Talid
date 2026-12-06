@@ -1,11 +1,10 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Dusts
+namespace Talid.Content.Dusts
 {
     public class ConstitutionDust1 : ModDust
     {

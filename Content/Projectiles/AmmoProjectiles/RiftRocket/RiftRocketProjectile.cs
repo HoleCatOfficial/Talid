@@ -1,16 +1,13 @@
 ﻿using System;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using GlowmaskHelper.Content;
-using Humanizer;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles.RiftRocket
+namespace Talid.Content.Projectiles.AmmoProjectiles.RiftRocket
 {
     [AutoloadGlowmask]
     public class RiftRocketProjectile : ModProjectile

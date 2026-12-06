@@ -1,11 +1,10 @@
 
 using System.IO;
-using DestroyerTest.Content.Consumables;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class GoodOmenPlayer : ModPlayer
     {

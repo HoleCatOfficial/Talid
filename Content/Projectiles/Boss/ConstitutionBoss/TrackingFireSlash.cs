@@ -1,13 +1,11 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
+namespace Talid.Content.Projectiles.Boss.ConstitutionBoss
 {
     public class TrackingFireSlash : ModProjectile
     {

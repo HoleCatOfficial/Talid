@@ -1,11 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
-using Terraria;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Fargos
+namespace Talid.Content.Projectiles.Fargos
 {
     [JITWhenModsEnabled(DTCrossMod.FargosSoulsName)]
     public class TwistedScepterThrown : ThrownScepter

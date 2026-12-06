@@ -1,8 +1,7 @@
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class TenebrousScroll : LateHardmodeScroll
     {

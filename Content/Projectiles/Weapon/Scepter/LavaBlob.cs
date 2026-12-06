@@ -4,7 +4,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class LavaBlob : ModProjectile
     {
@@ -45,7 +45,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
 
         public override void OnKill(int timeLeft)
         {
-            SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/BloodBlobKill");
+            SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/BloodBlobKill");
             SoundEngine.PlaySound(Kill, Projectile.position); // Plays the basic sound most projectiles make when hitting blocks.
             for (int i = 0; i < 5; i++) // Creates a splash of dust around the position the projectile dies.
             {

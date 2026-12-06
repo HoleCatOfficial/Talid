@@ -1,12 +1,11 @@
 using System;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     public class ConstitutionPet : ModProjectile
     {
@@ -103,7 +102,7 @@ namespace DestroyerTest.Content.Projectiles.Pets
                 Projectile.rotation = float.Lerp(Projectile.rotation, Ob, 0.15f);
         }
 
-        public SoundStyle TP = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossKill")
+        public SoundStyle TP = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossKill")
         {
             PitchRange = (0.5f, 1f),
             MaxInstances = 0

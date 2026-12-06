@@ -3,7 +3,6 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
@@ -11,7 +10,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public enum SparkDrawMode
     {
@@ -99,9 +98,9 @@ namespace DestroyerTest.Content.Particles
 
         public Tuple<Texture2D, Rectangle, Vector2> GetTextureProperties()
         {
-            //Texture2D TexValue = ModContent.Request<Texture2D>($"DestroyerTest/Content/Particles/SparkParticle").Value;
+            //Texture2D TexValue = ModContent.Request<Texture2D>($"Talid/Content/Particles/SparkParticle").Value;
 
-            Texture2D TexValue = ModContent.Request<Texture2D>($"DestroyerTest/Content/Extras/MiscSparkle2").Value;
+            Texture2D TexValue = ModContent.Request<Texture2D>($"Talid/Content/Extras/MiscSparkle2").Value;
             Rectangle frameRect = new Rectangle(0, 0, TexValue.Width, TexValue.Height);
 
             Vector2 origin = new Vector2(TexValue.Width / 2f, TexValue.Height / 2f);
@@ -270,9 +269,9 @@ namespace DestroyerTest.Content.Particles
 
         public Tuple<Texture2D, Rectangle, Vector2> GetTextureProperties()
         {
-            //Texture2D TexValue = ModContent.Request<Texture2D>($"DestroyerTest/Content/Particles/SparkParticle").Value;
+            //Texture2D TexValue = ModContent.Request<Texture2D>($"Talid/Content/Particles/SparkParticle").Value;
 
-            Texture2D TexValue = ModContent.Request<Texture2D>($"DestroyerTest/Content/Extras/MiscSparkle2").Value;
+            Texture2D TexValue = ModContent.Request<Texture2D>($"Talid/Content/Extras/MiscSparkle2").Value;
             Rectangle frameRect = new Rectangle(0, 0, TexValue.Width, TexValue.Height);
 
             Vector2 origin = new Vector2(TexValue.Width / 2f, TexValue.Height / 2f);

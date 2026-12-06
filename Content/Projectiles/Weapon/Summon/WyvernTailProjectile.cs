@@ -1,6 +1,5 @@
 
 using System.Collections.Generic;
-using DestroyerTest.Content.Buffs.Whip;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon
+namespace Talid.Content.Projectiles.Weapon.Summon
 {
     public class WyvernTailProjectile : ModProjectile
     {
@@ -53,7 +52,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Summon
 
             for (int i = 0; i < Main.rand.Next(2, 7); i++)
             {
-                if (!DestroyerTestMod.EternityIsActive)
+                if (!TalidMod.EternityIsActive)
                 {
                     Projectile.NewProjectile(Projectile.GetSource_OnHit(target), AboveTarget, ToTarget * 18, ProjectileID.GoldenShowerFriendly, Projectile.damage / 3, 3, Projectile.owner);
                 }

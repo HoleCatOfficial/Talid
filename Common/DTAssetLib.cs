@@ -8,7 +8,7 @@ using Terraria.GameContent;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     /// <summary>
     /// The central repository from which most drawn textures in the mod are sourced. If a texture appears more than once in the mod, it will likely have its place here.
@@ -16,11 +16,11 @@ namespace DestroyerTest.Common
     /// </summary>
     public class DTAssetLib
     {
-        public const string ParticlePath = "DestroyerTest/Content/Particles";
-        public const string ExtrasPath = "DestroyerTest/Content/Extras";
-        public const string AudioPath = "DestroyerTest/Assets/Audio";
-        public const string EffectPath = "DestroyerTest/Assets/Effects";
-        public const string FontPath = "DestroyerTest/Assets/Fonts";
+        public const string ParticlePath = "Talid/Content/Particles";
+        public const string ExtrasPath = "Talid/Content/Extras";
+        public const string AudioPath = "Talid/Assets/Audio";
+        public const string EffectPath = "Talid/Assets/Effects";
+        public const string FontPath = "Talid/Assets/Fonts";
 
         public static Asset<SpriteFont> Arial = ModContent.Request<SpriteFont>(FontPath + "/arial", AssetRequestMode.ImmediateLoad);
         public static Asset<SpriteFont> Doxent = ModContent.Request<SpriteFont>(FontPath + "/doxent", AssetRequestMode.ImmediateLoad);
@@ -475,7 +475,7 @@ namespace DestroyerTest.Common
                     catch (Exception ex)
                     {
                         /*
-                        string filePath = @"DestroyerTest/Assets/Music/DTAssetLibError.wav";
+                        string filePath = @"Talid/Assets/Music/DTAssetLibError.wav";
 
                         #if WINDOWS
                                                 using (SoundPlayer player = new SoundPlayer(filePath))

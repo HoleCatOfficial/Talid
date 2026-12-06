@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems;
+namespace Talid.Common.Systems;
 
 internal class MusicDisplayCalls : ModSystem
 {
@@ -12,7 +12,7 @@ internal class MusicDisplayCalls : ModSystem
         if (!ModLoader.TryGetMod("MusicDisplay", out Mod display))
             return;
 
-        LocalizedText modName = Language.GetText("Mods.DestroyerTest.ModName");
+        LocalizedText modName = Language.GetText("Mods.Talid.ModName");
 
         Color[] FranciumColors = new Color[4]
         {
@@ -48,8 +48,8 @@ internal class MusicDisplayCalls : ModSystem
 
         void AddMusic(string path, string name, string AuthorName, Color[] colors)
         {
-            LocalizedText author = Language.GetText($"Mods.DestroyerTest.Music.{AuthorName}");
-            LocalizedText displayName = Language.GetText($"Mods.DestroyerTest.Music.{name}");
+            LocalizedText author = Language.GetText($"Mods.Talid.Music.{AuthorName}");
+            LocalizedText displayName = Language.GetText($"Mods.Talid.Music.{name}");
 
             display.Call("AddMusic", (short)MusicLoader.GetMusicSlot(Mod, path), displayName, author, modName, null, colors);
 
@@ -58,8 +58,8 @@ internal class MusicDisplayCalls : ModSystem
 
         void AddMusic_Rift(string path, string name, string AuthorName)
         {
-            LocalizedText author = Language.GetText($"Mods.DestroyerTest.Music.{AuthorName}");
-            LocalizedText displayName = Language.GetText($"Mods.DestroyerTest.Music.{name}");
+            LocalizedText author = Language.GetText($"Mods.Talid.Music.{AuthorName}");
+            LocalizedText displayName = Language.GetText($"Mods.Talid.Music.{name}");
             Color[] FranciumColorsRift = new Color[4]
             {
                 Color.White,

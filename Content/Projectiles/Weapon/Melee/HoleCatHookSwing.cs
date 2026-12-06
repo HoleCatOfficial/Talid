@@ -1,13 +1,13 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class HoleCatHookSwing : BaseBroadswordProjectile
@@ -28,7 +28,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             Glowmask = ModContent.Request<Texture2D>($"{Texture}");
         }
 
-        public override SoundStyle Swing => /*DTAssetLib.SwordSounds.TenebrisSwing*/ new SoundStyle("DestroyerTest/Assets/Audio/LCSlash") with { PitchVariance = 0.5f };
+        public override SoundStyle Swing => /*DTAssetLib.SwordSounds.TenebrisSwing*/ new SoundStyle("Talid/Assets/Audio/LCSlash") with { PitchVariance = 0.5f };
 
         public override void HitNPCEffects(NPC npc, NPC.HitInfo hit, int damageDone)
         {

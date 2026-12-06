@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class PrimitiveTest : ModProjectile
     {

@@ -1,4 +1,4 @@
-namespace DestroyerTest.Content.Particles.Orchestrated
+namespace Talid.Content.Particles.Orchestrated
 {
     public sealed class DTOrchestra
     {

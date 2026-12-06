@@ -1,11 +1,9 @@
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Scepter;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class TreasureBagModification : GlobalItem
     {

@@ -4,18 +4,18 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class UnionFireball : ModProjectile, IHomingProjectile, IDrawPixelated
     {
@@ -133,7 +133,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 }, Projectile.Center);
 
             for (int i = 0; i < 5; i++)
             {

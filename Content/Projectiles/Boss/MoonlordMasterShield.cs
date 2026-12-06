@@ -1,10 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
@@ -14,7 +8,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss
+namespace Talid.Content.Projectiles.Boss
 {
     public class MoonlordMasterShield : ModProjectile
     {
@@ -63,15 +57,15 @@ namespace DestroyerTest.Content.Projectiles.Boss
             }
             else
             {
-           
-                Projectile.Center = Main.npc[(int)Projectile.ai[0]].Center + ( new Vector2(150, 0).RotatedBy(Projectile.rotation) * Projectile.scale);
+
+                Projectile.Center = Main.npc[(int)Projectile.ai[0]].Center + (new Vector2(150, 0).RotatedBy(Projectile.rotation) * Projectile.scale);
 
                 if (!f1)
                 {
                     Projectile.rotation = Main.npc[(int)Projectile.ai[0]].Center.DirectionTo(Main.player[(int)Projectile.ai[1]].Center).ToRotation();
                     f1 = true;
                 }
-                
+
             }
 
             Vector2 Top = Projectile.Center + (new Vector2(0, -200).RotatedBy(Projectile.rotation) * Projectile.scale);

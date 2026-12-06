@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class StellarManuscript : PreHardmodeScroll
     {

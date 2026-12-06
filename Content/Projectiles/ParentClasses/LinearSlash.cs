@@ -6,11 +6,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.ParentClasses
+namespace Talid.Content.Projectiles.ParentClasses
 {
     public abstract class LinearSlash : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Extras/144Slash";
+        public override string Texture => "Talid/Content/Extras/144Slash";
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;

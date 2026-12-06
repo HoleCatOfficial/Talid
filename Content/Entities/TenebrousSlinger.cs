@@ -1,11 +1,4 @@
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Projectiles.AmmoProjectiles;
-using DestroyerTest.Content.Projectiles.Boss;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tools;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -15,7 +8,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     [AutoloadGlowmask]
     public class TenebrousSlinger : ModNPC
@@ -59,31 +52,31 @@ namespace DestroyerTest.Content.Entities
             });
         }
 
-        SoundStyle Shot = new SoundStyle("DestroyerTest/Assets/Audio/TenebrisSlinger/TenebrisSlingerShoot", 3)
+        SoundStyle Shot = new SoundStyle("Talid/Assets/Audio/TenebrisSlinger/TenebrisSlingerShoot", 3)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0,
         };
 
-        SoundStyle Stun = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Stun", 5)
+        SoundStyle Stun = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Stun", 5)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0,
         };
 
-        SoundStyle Idle = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Idle", 8)
+        SoundStyle Idle = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Idle", 8)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0,
         };
 
-        SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Kill", 3)
+        SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Kill", 3)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
         };
 
-        SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Hit", 5)
+        SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Hit", 5)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0

@@ -1,11 +1,8 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SHADEMANAGEMENT
+namespace Talid.Content.SHADEMANAGEMENT
 {
     public class ShadeSystem : ModSystem
     {

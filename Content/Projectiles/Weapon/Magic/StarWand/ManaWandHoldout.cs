@@ -1,12 +1,12 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic.StarWand
+namespace Talid.Content.Projectiles.Weapon.Magic.StarWand
 {
     public class ManaWandHoldout : HoldoutWand
     {

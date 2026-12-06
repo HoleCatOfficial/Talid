@@ -6,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class SharkronNecklaceMinion : ModProjectile
     {
@@ -175,7 +175,7 @@ namespace DestroyerTest.Content.Projectiles.player.Accessory
             Gore.NewGore(entitySource, Projectile.position, new Vector2(Projectile.velocity.X + Main.rand.Next(-2, 2), Main.rand.Next(-5, 0)), Gore1);
             Gore.NewGore(entitySource, Projectile.position, new Vector2(Projectile.velocity.X + Main.rand.Next(-2, 2), Main.rand.Next(-5, 0)), Gore2);
             Gore.NewGore(entitySource, Projectile.position, new Vector2(Projectile.velocity.X + Main.rand.Next(-2, 2), Main.rand.Next(-5, 0)), Gore3);
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BloodBlobKill") with { MaxInstances = 0 }, Projectile.position);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BloodBlobKill") with { MaxInstances = 0 }, Projectile.position);
         }
     }
 }

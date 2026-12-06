@@ -1,17 +1,17 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Dusts;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Fargos
+namespace Talid.Content.Projectiles.Fargos
 {
     [JITWhenModsEnabled(DTCrossMod.FargosSoulsName)]
     public class GaiaScepterThrown : ModProjectile
@@ -122,7 +122,7 @@ namespace DestroyerTest.Content.Projectiles.Fargos
         }
 
         public override SceneEffectPriority Priority => SceneEffectPriority.BiomeHigh;
-        public override int Music => MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/GaiaAmbience");
+        public override int Music => MusicLoader.GetMusicSlot("Talid/Assets/Music/GaiaAmbience");
     }
 }
 

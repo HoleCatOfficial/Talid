@@ -1,9 +1,5 @@
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -12,7 +8,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.EntitiesProjectiles
+namespace Talid.Content.Projectiles.EntitiesProjectiles
 {
     public class SunscorchedDjinnStar : ModProjectile
     {
@@ -221,7 +217,7 @@ namespace DestroyerTest.Content.Projectiles.EntitiesProjectiles
 
         public override void OnHitPlayer(Player target, Player.HurtInfo info)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/RiftCharge") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.25f }, target.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/RiftCharge") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.25f }, target.Center);
             target.AddBuff(ModContent.BuffType<HeliouricShock>(), 300);
         }
         public override void OnKill(int timeLeft)

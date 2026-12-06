@@ -1,14 +1,12 @@
 
 using System.Linq;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class WyvernSkullRose : ModItem
     {
@@ -148,7 +146,7 @@ namespace DestroyerTest.Content.Equips
                     // Here you'd be able to set an effect that happens when the dash first activates
                     // Some examples include:  the larger smoke effect from the Master Ninja Gear and Tabi
                     Dust.NewDust(newVelocity, 15, 15, DustID.Blood, 6f, 0f, 0, default, 10f);
-                    SoundEngine.PlaySound(new SoundStyle($"DestroyerTest/Assets/Audio/Corpse/FleshBombSpawn"));
+                    SoundEngine.PlaySound(new SoundStyle($"Talid/Assets/Audio/Corpse/FleshBombSpawn"));
 
                 }
 

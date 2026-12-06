@@ -1,12 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
 using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons.TwistedLineage
+namespace Talid.Content.MeleeWeapons.TwistedLineage
 {
     [AutoloadGlowmask]
     public class DarkFireSword : ModItem

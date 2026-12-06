@@ -1,11 +1,7 @@
-
-using DestroyerTest.Content.RiftBiome.RiftDesertResources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.RiftenDeck
+namespace Talid.Content.Equips.Cards.RiftenDeck
 {
     public class Vortex : ModItem
     {

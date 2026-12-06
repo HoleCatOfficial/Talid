@@ -1,7 +1,3 @@
-
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -9,7 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class ShadeBow : ModItem
     {
@@ -20,10 +16,10 @@ namespace DestroyerTest.Content.RangedItems
             Item.rare = ModContent.RarityType<ShimmeringRarity>();
 
             Item.useTime = 8;
-            Item.useAnimation = 8; 
+            Item.useAnimation = 8;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/ChargeBreak")
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/ChargeBreak")
             {
                 Volume = 0.9f,
                 PitchVariance = 0.2f,
@@ -34,9 +30,9 @@ namespace DestroyerTest.Content.RangedItems
             Item.knockBack = 5f;
             Item.noMelee = true;
 
-            Item.shoot = ProjectileID.PurificationPowder; 
+            Item.shoot = ProjectileID.PurificationPowder;
             Item.shootSpeed = 15f;
-            Item.useAmmo = AmmoID.Arrow; 
+            Item.useAmmo = AmmoID.Arrow;
         }
 
         public override void AddRecipes()
@@ -63,6 +59,6 @@ namespace DestroyerTest.Content.RangedItems
             Projectile.NewProjectile(source, position, velocity, ModContent.ProjectileType<TenebrisStarFriendly>(), Item.damage / 8, 2, player.whoAmI, ai2: 1);
             return true;
         }
-      
+
     }
 }

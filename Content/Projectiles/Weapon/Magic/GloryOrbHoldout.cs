@@ -1,6 +1,4 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class GloryOrbHoldout : ModProjectile
     {
@@ -77,7 +75,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
                 if (Projectile.ai[0] == 61)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasersCharge"), Projectile.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasersCharge"), Projectile.Center);
                 }
 
                 if (Projectile.ai[0] > 120)
@@ -93,7 +91,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
                             Fire.noGravity = true;
                         }
 
-                        SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasers") with { PitchVariance = 0.5f }, Projectile.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasers") with { PitchVariance = 0.5f }, Projectile.Center);
                         Projectile.ai[0] = 0;
                         Projectile.NewProjectile(Projectile.GetSource_FromAI(), Projectile.Center, toCursor * 0.1f, ModContent.ProjectileType<BlessedLaserFriendly>(), Projectile.damage, 10, player.whoAmI, 0f, 0f);
                     }

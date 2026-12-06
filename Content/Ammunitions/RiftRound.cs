@@ -1,11 +1,8 @@
-using DestroyerTest.Content.Projectiles.AmmoProjectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Ammunitions
+namespace Talid.Content.Ammunitions
 {
     public class RiftRound : ModItem
     {

@@ -1,8 +1,7 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity
+namespace Talid.Rarity
 {
     public class CelestialRarity : ModRarity
     {

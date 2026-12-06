@@ -1,8 +1,6 @@
-
-using DestroyerTest.Common;
 using Terraria;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class IchorScroll : LateHardmodeScroll
     {

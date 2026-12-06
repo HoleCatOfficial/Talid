@@ -1,10 +1,8 @@
-
-using DestroyerTest.Content.Buffs;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class BroochOfNight : ModItem
     {

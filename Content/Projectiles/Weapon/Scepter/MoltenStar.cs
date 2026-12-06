@@ -1,17 +1,17 @@
 ﻿using System.Linq;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class MoltenStar : ModProjectile, IHomingProjectile
     {

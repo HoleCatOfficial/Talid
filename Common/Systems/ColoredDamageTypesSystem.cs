@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class ColoredDamageTypesSystem : ModSystem
     {

@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftSurfaceResources
+namespace Talid.Content.RiftBiome.RiftSurfaceResources
 {
     public class Wall_RiftWall : ModWall
     {

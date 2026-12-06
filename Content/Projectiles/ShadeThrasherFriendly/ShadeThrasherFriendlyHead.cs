@@ -1,12 +1,11 @@
 using System;
 using System.IO;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.ShadeThrasherFriendly
+namespace Talid.Content.Projectiles.ShadeThrasherFriendly
 {
     public class ShadeThrasherFriendlyHead : ModProjectile
     {

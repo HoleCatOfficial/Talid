@@ -5,7 +5,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class FailedPotionGreenSmoke : ModProjectile
     {

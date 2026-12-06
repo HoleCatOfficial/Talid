@@ -4,7 +4,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
+namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
 {
     public class GoldenShowerNoGravity : ModProjectile
     {

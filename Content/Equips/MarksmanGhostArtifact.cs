@@ -1,11 +1,10 @@
-﻿using DestroyerTest.Content.Projectiles.player.Accessory;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class MarksmanGhostArtifact : ModItem
     {

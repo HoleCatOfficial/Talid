@@ -1,17 +1,5 @@
 
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Content.Consumables.Flasks;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Fargos.EternityDrops;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Content.ThrowerItems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -21,7 +9,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class ConstitutionLootBag : ModItem
     {
@@ -44,7 +32,7 @@ namespace DestroyerTest.Content.Consumables
 
         public override void PostDrawInWorld(SpriteBatch spriteBatch, Color lightColor, Color alphaColor, float rotation, float scale, int whoAmI)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Consumables/ConstitutionLootBag_Highlight", AssetRequestMode.ImmediateLoad).Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Consumables/ConstitutionLootBag_Highlight", AssetRequestMode.ImmediateLoad).Value;
             spriteBatch.Draw
             (
                 texture,
@@ -89,7 +77,7 @@ namespace DestroyerTest.Content.Consumables
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
             DTConfig cfg = ModContent.GetInstance<DTConfig>();
-            var pityText = Language.GetText("Mods.DestroyerTest.PitySystem.UsesPity");
+            var pityText = Language.GetText("Mods.Talid.PitySystem.UsesPity");
             int kPity = PitySystem.GetPity(Type, ModContent.ItemType<GalantineKnife>());
             int fPity = PitySystem.GetPity(Type, ModContent.ItemType<StellarFlamesFlask>());
 
@@ -97,8 +85,8 @@ namespace DestroyerTest.Content.Consumables
 
             if (cfg.EnableDebugMessages)
             {
-                tooltips.Add(new TooltipLine(Mod, "KnifePityDebug", $"[i:DestroyerTest/PityMarkSmall][i:DestroyerTest/GalantineKnife] Galantine Knife pity: {kPity}"));
-                tooltips.Add(new TooltipLine(Mod, "FlaskPityDebug", $"[i:DestroyerTest/PityMarkSmall][i:DestroyerTest/StellarFlamesFlask] Stellar Flames Flask pity: {fPity}"));
+                tooltips.Add(new TooltipLine(Mod, "KnifePityDebug", $"[i:Talid/PityMarkSmall][i:Talid/GalantineKnife] Galantine Knife pity: {kPity}"));
+                tooltips.Add(new TooltipLine(Mod, "FlaskPityDebug", $"[i:Talid/PityMarkSmall][i:Talid/StellarFlamesFlask] Stellar Flames Flask pity: {fPity}"));
             }
         }
     }

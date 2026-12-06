@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Gores;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -8,13 +6,13 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
+namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
 {
     // This Example shows how to implement a simple homing projectile with animation
     public class CorruptPetalHostile : ModProjectile
     {
         // Correct asset path
-        public override string Texture => "DestroyerTest/Content/Projectiles/Boss/NightmareRoseBoss/CorruptPetal";
+        public override string Texture => "Talid/Content/Projectiles/Boss/NightmareRoseBoss/CorruptPetal";
 
 
 

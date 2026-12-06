@@ -1,6 +1,6 @@
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SHADEMANAGEMENT
+namespace Talid.Content.SHADEMANAGEMENT
 {
     public class ShadeStyle : ModSurfaceBackgroundStyle
     {

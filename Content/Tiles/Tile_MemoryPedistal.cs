@@ -1,5 +1,4 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using Terraria;
@@ -12,11 +11,11 @@ using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.Utilities;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_MemoryPedistal : ModTile
     {
-        public override string Texture => "DestroyerTest/Content/Tiles/MemoryPedistal";
+        public override string Texture => "Talid/Content/Tiles/MemoryPedistal";
 
         public enum Variants
         {
@@ -44,7 +43,7 @@ namespace DestroyerTest.Content.Tiles
 
 
 
-            AddMapEntry(new Color(239, 216, 112), Language.GetText("Mods.DestroyerTest.Tiles.MemoryPedistal"));
+            AddMapEntry(new Color(239, 216, 112), Language.GetText("Mods.Talid.Tiles.MemoryPedistal"));
         }
 
         public override void MouseOver(int i, int j)

@@ -1,7 +1,4 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Resources;
 
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
@@ -9,7 +6,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.HandsOn)]
     public class ShimmeringGauntlet : ModItem

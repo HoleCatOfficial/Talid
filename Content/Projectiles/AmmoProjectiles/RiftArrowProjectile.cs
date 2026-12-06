@@ -1,10 +1,9 @@
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
+namespace Talid.Content.Projectiles.AmmoProjectiles
 {
     // This example is similar to the Wooden Arrow projectile
     public class RiftArrowProjectile : ModProjectile
@@ -41,7 +40,7 @@ namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
 
         public override void OnKill(int timeLeft)
         {
-            SoundStyle Killed = new SoundStyle("DestroyerTest/Assets/Audio/TB_Impact");
+            SoundStyle Killed = new SoundStyle("Talid/Assets/Audio/TB_Impact");
             SoundEngine.PlaySound(Killed, Projectile.position); // Plays the basic sound most projectiles make when hitting blocks.
             for (int i = 0; i < 5; i++) // Creates a splash of dust around the position the projectile dies.
             {

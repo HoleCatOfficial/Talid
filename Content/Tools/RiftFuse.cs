@@ -1,16 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Tools
+namespace Talid.Content.Tools
 {
 
 
@@ -49,7 +43,7 @@ namespace DestroyerTest.Content.Tools
 
         public override void RightClick(Player player)
         {
-            SoundStyle zapSound = new SoundStyle("DestroyerTest/Assets/Audio/RiftCharge") with { Volume = 0.7f, PitchVariance = 0.2f };
+            SoundStyle zapSound = new SoundStyle("Talid/Assets/Audio/RiftCharge") with { Volume = 0.7f, PitchVariance = 0.2f };
 
             if (player.HeldItem != null && player.HeldItem.type == ModContent.ItemType<RiftElectrifier>())
             {

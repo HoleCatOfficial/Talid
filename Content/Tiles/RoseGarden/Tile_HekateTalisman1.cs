@@ -9,7 +9,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Tile_HekateTalisman1 : ModTile
     {

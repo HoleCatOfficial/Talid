@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +8,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace DestroyerTest.Content.UI
+namespace Talid.Content.UI
 {
     // This custom UI will show whenever the player is holding the ExampleCustomResourceWeapon item and will display the player's custom resource amounts that are tracked in ExampleResourcePlayer
     internal class MeleeImmunityChargeBar : UIState
@@ -32,7 +31,7 @@ namespace DestroyerTest.Content.UI
             area.Width.Set(105, 0f);
             area.Height.Set(22, 0f);
 
-            barFrame = new UIImage(ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/MeleeImmunityChargeFrame")); // Frame of our resource bar
+            barFrame = new UIImage(ModContent.Request<Texture2D>("Talid/Assets/Textures/MeleeImmunityChargeFrame")); // Frame of our resource bar
             barFrame.Left.Set(22, 0f);
             barFrame.Top.Set(0, 0f);
             barFrame.Width.Set(72, 0f);
@@ -100,7 +99,7 @@ namespace DestroyerTest.Content.UI
 
             // Update the text to show the resource values
             float percentage = (float)modPlayer.Timer / modPlayer.ImmunityThreshold2 * 100;
-            text.SetText(Language.GetTextValue("Mods.DestroyerTest.UI.MeleeImmunity", percentage.ToString("0.##"), modPlayer.Timer, modPlayer.ImmunityThreshold2));
+            text.SetText(Language.GetTextValue("Mods.Talid.UI.MeleeImmunity", percentage.ToString("0.##"), modPlayer.Timer, modPlayer.ImmunityThreshold2));
 
             // Position the bar above the player's head
             Player player = Main.LocalPlayer;
@@ -156,7 +155,7 @@ namespace DestroyerTest.Content.UI
             if (resourceBarIndex != -1)
             {
                 layers.Insert(resourceBarIndex, new LegacyGameInterfaceLayer(
-                    "DestroyerTest: Melee Immunity Charge Bar",
+                    "Talid: Melee Immunity Charge Bar",
                     delegate
                     {
                         ResourceBarUserInterface.Draw(Main.spriteBatch, new GameTime());

@@ -1,11 +1,10 @@
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_HeliciteBrick : ModTile
     {
@@ -19,7 +18,7 @@ namespace DestroyerTest.Content.Tiles
             Main.tileShine2[Type] = true; // Modifies the draw color slightly.
             Main.tileShine[Type] = 975; // How often tiny dust appear off this tile. Larger is less frequently
             DustType = ModContent.DustType<HeliciteCrystalDust>();
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldHit", 3) with { PitchVariance = 0.5f };
+            HitSound = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldHit", 3) with { PitchVariance = 0.5f };
             MineResist = 1.5f;
             MinPick = 200;
 

@@ -1,9 +1,8 @@
-using DestroyerTest.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources.Cloths
+namespace Talid.Content.Resources.Cloths
 {
     public class OrangeCloth : ModItem
     {

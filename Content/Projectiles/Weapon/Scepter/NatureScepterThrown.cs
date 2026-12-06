@@ -1,11 +1,11 @@
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.player.Accessory;
 using Microsoft.Xna.Framework;
+using Talid.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.player.Accessory;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class NatureScepterThrown : ThrownScepter
     {

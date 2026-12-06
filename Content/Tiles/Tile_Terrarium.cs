@@ -7,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_Terrarium : ModTile
     {
@@ -21,7 +21,7 @@ namespace DestroyerTest.Content.Tiles
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(62, 121, 148), Language.GetText("Mods.DestroyerTest.Tiles.Terrarium"));
+            AddMapEntry(new Color(62, 121, 148), Language.GetText("Mods.Talid.Tiles.Terrarium"));
 
             DustType = DustID.WoodFurniture;
         }

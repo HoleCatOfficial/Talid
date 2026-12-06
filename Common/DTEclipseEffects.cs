@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class DTEclipseEffects : ModSceneEffect
     {
@@ -10,7 +10,7 @@ namespace DestroyerTest.Common
             return Main.eclipse && DTMusicConfig.instance.ReplaceVanillaTracks;
         }
 
-        public override int Music => MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/SolarEclipse");
+        public override int Music => MusicLoader.GetMusicSlot("Talid/Assets/Music/SolarEclipse");
 
         public override SceneEffectPriority Priority => SceneEffectPriority.Event;
 

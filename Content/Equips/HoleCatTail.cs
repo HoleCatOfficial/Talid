@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Back)]
     public class HoleCatTail : ModItem
@@ -141,7 +139,7 @@ namespace DestroyerTest.Content.Equips
                 DashTimer = DashDuration;
                 Player.velocity = newVelocity;
 
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatDash") { MaxInstances = 0, PitchVariance = 0.4f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatDash") { MaxInstances = 0, PitchVariance = 0.4f });
             }
 
             if (DashDelay > 0)

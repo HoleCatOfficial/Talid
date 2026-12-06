@@ -1,25 +1,24 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class GreatFlayerProjectile : BaseBroadswordProjectile
     {
-        public override string Texture => "DestroyerTest/Content/MeleeWeapons/GreatFlayer";
-        public override SoundStyle Swing => new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/Constitution/ConSwing", 6) with { MaxInstances = 0, PitchVariance = 0.3f, Pitch = -0.2f };
-        public SoundStyle Tooth = new SoundStyle("DestroyerTest/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0 };
+        public override string Texture => "Talid/Content/MeleeWeapons/GreatFlayer";
+        public override SoundStyle Swing => new SoundStyle("Talid/Assets/Audio/SwordSounds/Constitution/ConSwing", 6) with { MaxInstances = 0, PitchVariance = 0.3f, Pitch = -0.2f };
+        public SoundStyle Tooth = new SoundStyle("Talid/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0 };
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -54,7 +53,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
 
                 Opus.RingSpreadProjectile(ModContent.ProjectileType<ToothFriendly>(), 8, npc.Center, 200, Projectile.damage / 3, 2, -20, offset: Main.rand.NextFloat(MathHelper.TwoPi));
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0, PitchVariance = 0.4f }, npc.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0, PitchVariance = 0.4f }, npc.Center);
                 SoundEngine.PlaySound(DTAssetLib.Impacts.HellWeaponImpact with { MaxInstances = 0, PitchVariance = 0.4f, Pitch = -0.7f }, npc.Center);
             }
 
@@ -93,7 +92,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         {
             /*
             Player player = Main.player[Projectile.owner];
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash").Value;
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash").Value;
             float TexBasedMod = (Projectile.Size.Length() * 0.015f);
             float rOffset = 0f;
 

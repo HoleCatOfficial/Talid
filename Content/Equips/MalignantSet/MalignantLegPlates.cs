@@ -1,11 +1,11 @@
-﻿using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
+using Talid.Content.Resources;
+using Talid.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.MalignantSet
+namespace Talid.Content.Equips.MalignantSet
 {
     [AutoloadEquip(EquipType.Legs)]
     [AutoloadGlowmask]
@@ -31,7 +31,7 @@ namespace DestroyerTest.Content.Equips.MalignantSet
 
         public override void UpdateEquip(Player player)
         {
-            player.maxMinions += 2;
+            player.maxMinions += 1;
         }
 
         public override void AddRecipes()

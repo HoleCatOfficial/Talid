@@ -1,12 +1,10 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     // This Example show how to implement simple homing projectile
     // Can be tested with ExampleCustomAmmoGun
@@ -123,7 +121,7 @@ namespace DestroyerTest.Content.Projectiles
 
         public override void OnKill(int timeLeft)
         {
-            SoundStyle Impact = new SoundStyle("DestroyerTest/Assets/Audio/TB_Impact");
+            SoundStyle Impact = new SoundStyle("Talid/Assets/Audio/TB_Impact");
             SoundEngine.PlaySound(Impact);
 
             // Spawn a bunch of smoke dusts.

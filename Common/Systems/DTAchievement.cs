@@ -4,7 +4,7 @@ using Terraria.GameContent.Achievements;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class DTAchievement : ModSystem
     {

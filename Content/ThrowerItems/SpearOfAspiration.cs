@@ -1,12 +1,9 @@
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class SpearOfAspiration : ModItem
     {
@@ -22,7 +19,7 @@ namespace DestroyerTest.Content.ThrowerItems
             Item.width = 56;
             Item.height = 56;
             Item.maxStack = 1;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/MCTrident", 2) with { MaxInstances = 0, PitchVariance = 0.2f };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/MCTrident", 2) with { MaxInstances = 0, PitchVariance = 0.2f };
 
 
             Item.useAnimation = 30;

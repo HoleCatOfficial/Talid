@@ -1,10 +1,9 @@
 using System.Collections.Generic;
-using DestroyerTest.Content.UI;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Lorebooks
+namespace Talid.Content.Lorebooks
 {
     public class BloodGoddessLoreBook : BaseLoreBook
     {
@@ -21,10 +20,10 @@ namespace DestroyerTest.Content.Lorebooks
 
             var pages = new List<string>()
             {
-                Language.GetText("Mods.DestroyerTest.BookText.BloodGoddessLoreBook.Page1").Value,
-                Language.GetText("Mods.DestroyerTest.BookText.BloodGoddessLoreBook.Page2").Value,
-                Language.GetText("Mods.DestroyerTest.BookText.BloodGoddessLoreBook.Page3").Value,
-                Language.GetText("Mods.DestroyerTest.BookText.BloodGoddessLoreBook.Page4").Value,
+                Language.GetText("Mods.Talid.BookText.BloodGoddessLoreBook.Page1").Value,
+                Language.GetText("Mods.Talid.BookText.BloodGoddessLoreBook.Page2").Value,
+                Language.GetText("Mods.Talid.BookText.BloodGoddessLoreBook.Page3").Value,
+                Language.GetText("Mods.Talid.BookText.BloodGoddessLoreBook.Page4").Value,
             };
 
             ModContent.GetInstance<TextReaderSystem>().OpenLocalizedBook("BloodGoddessLoreBook", 2000, pages.Count);

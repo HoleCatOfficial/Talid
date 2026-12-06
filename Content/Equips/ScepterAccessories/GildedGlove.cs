@@ -1,13 +1,10 @@
-﻿
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
-using OpusLib.Content.Helpers;
+﻿using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     [AutoloadEquip(EquipType.HandsOn)]
     public class GildedGlove : ModItem

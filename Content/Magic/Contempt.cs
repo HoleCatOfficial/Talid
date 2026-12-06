@@ -1,13 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class Contempt : ModItem
     {

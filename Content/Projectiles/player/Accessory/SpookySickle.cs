@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class SpookySickle : ModProjectile
     {

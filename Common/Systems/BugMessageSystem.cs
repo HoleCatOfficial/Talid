@@ -1,4 +1,4 @@
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     /*
     public class BugMessageSystem : ModSystem
@@ -13,7 +13,7 @@ namespace DestroyerTest.Common.Systems
                 if (interfaceLayerIndex != -1)
                 {
                     layers.Insert(interfaceLayerIndex, new LegacyGameInterfaceLayer(
-                        "DestroyerTest: Bug Command Message",
+                        "Talid: Bug Command Message",
                         delegate
                         {
                             if (config.ShowBugCommandMessage)
@@ -30,7 +30,7 @@ namespace DestroyerTest.Common.Systems
 
         private void DrawAdvert(SpriteBatch spriteBatch)
         {
-            Texture2D Advert = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/BugCommandMessage", AssetRequestMode.ImmediateLoad).Value;  
+            Texture2D Advert = ModContent.Request<Texture2D>("Talid/Content/Extras/BugCommandMessage", AssetRequestMode.ImmediateLoad).Value;  
             spriteBatch.Draw(Advert, new Vector2((Main.screenWidth / 2) - Advert.Width / 2, (Main.screenHeight / 2) - Advert.Height / 2), Color.White);
         }
     }

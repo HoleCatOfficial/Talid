@@ -1,7 +1,5 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -13,11 +11,11 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class BlackDiamondShard : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/Weapon/Melee/BlackDiamondProjectile";
+        public override string Texture => "Talid/Content/Projectiles/Weapon/Melee/BlackDiamondProjectile";
         int StickIndex => (int)Projectile.ai[0];
 
         NPC StuckNPC => Main.npc[StickIndex];

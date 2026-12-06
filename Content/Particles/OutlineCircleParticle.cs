@@ -2,14 +2,13 @@
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class OutlineCircleParticle : BaseParticle<OutlineCircleParticle>
     {
@@ -52,7 +51,7 @@ namespace DestroyerTest.Content.Particles
             spritebatch.End();
             spritebatch.Begin(Cap);
 
-            Texture2D tinybloom = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/TinyBloom").Value;
+            Texture2D tinybloom = ModContent.Request<Texture2D>("Talid/Content/Particles/TinyBloom").Value;
             spritebatch.Draw(DTAssetLib.PointGlowPreMultiplied.Value, position - Main.screenPosition, null, color, 0f, DTAssetLib.PointGlow.Size() / 2f, scale * 1.5f, SpriteEffects.None, 0f);
             spritebatch.Draw(tinybloom, position - Main.screenPosition, null, Color.Black, 0f, tinybloom.Size() / 2f, scale, SpriteEffects.None, 0f);
 

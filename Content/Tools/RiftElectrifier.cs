@@ -1,11 +1,7 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tools
+namespace Talid.Content.Tools
 {
     public class RiftElectrifier : ModItem
     {

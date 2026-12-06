@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     public class LimusPet : ModProjectile
     {

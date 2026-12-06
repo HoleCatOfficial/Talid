@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Magic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -7,11 +5,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class ShadesRevengeHoldout : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Magic/ShadesRevenge";
+        public override string Texture => "Talid/Content/Magic/ShadesRevenge";
         public override void SetStaticDefaults()
         {
         }

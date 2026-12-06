@@ -8,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class ChargeBar
     {

@@ -1,11 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class ContainedRiftBiome : ModItem
     {

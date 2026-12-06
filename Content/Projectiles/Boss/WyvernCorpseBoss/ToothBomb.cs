@@ -1,6 +1,4 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
+namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
 {
     public class ToothBomb : ModProjectile
     {
@@ -49,7 +47,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
 
         public void TelegraphLine(SpriteBatch SB)
         {
-            Texture2D telegraphTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/FlowerBombTelegraphLine").Value;
+            Texture2D telegraphTexture = ModContent.Request<Texture2D>("Talid/Content/Extras/FlowerBombTelegraphLine").Value;
             Vector2 start = Projectile.Center;
 
             if (Projectile.active)

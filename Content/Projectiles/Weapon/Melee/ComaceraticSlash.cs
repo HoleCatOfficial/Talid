@@ -1,16 +1,15 @@
-﻿using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class ComaceraticSlash : SpinningSlash
     {
         public int UpDown => (int)Projectile.ai[0];
-        public override string Texture => "DestroyerTest/Content/Extras/144Slash";
+        public override string Texture => "Talid/Content/Extras/144Slash";
         public override void SetDefaults()
         {
             base.SetDefaults();

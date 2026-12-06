@@ -2,13 +2,13 @@
 using Terraria.GameContent.UI;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     // This abstract class is used for town NPC emotes quick setup.
     public abstract class ModTownEmote : ModEmoteBubble
     {
         // Redirecting texture path.
-        public override string Texture => "DestroyerTest/Common/NPCEmotes";
+        public override string Texture => "Talid/Common/NPCEmotes";
 
         public override void SetStaticDefaults()
         {

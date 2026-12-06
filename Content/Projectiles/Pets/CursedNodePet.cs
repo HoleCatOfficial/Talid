@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +11,7 @@ using Terraria.GameContent;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     [AutoloadGlowmask]
     public class CursedNodePet : ModProjectile
@@ -22,7 +20,7 @@ namespace DestroyerTest.Content.Projectiles.Pets
         {
             Main.projPet[Type] = true;
         }
-        public SoundStyle TP = new SoundStyle("DestroyerTest/Assets/Audio/ChargeBreak")
+        public SoundStyle TP = new SoundStyle("Talid/Assets/Audio/ChargeBreak")
         {
             PitchRange = (0.25f, 0.75f),
             MaxInstances = 0

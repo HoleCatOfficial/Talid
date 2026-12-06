@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class Chroma : ModItem
     {
@@ -18,7 +16,7 @@ namespace DestroyerTest.Content.ThrowerItems
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useAnimation = 30;
             Item.useTime = 30;
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/Chroma_Throw")
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/Chroma_Throw")
             {
                 Volume = 1.0f,
                 Pitch = 0.0f,

@@ -1,10 +1,8 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.RiftArsenal;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class RiftClaymoreSlashEnergized : ModProjectile
     {
@@ -59,7 +57,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/RiftClaymorePowerStrike") with { PitchVariance = 0.2f }, target.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/RiftClaymorePowerStrike") with { PitchVariance = 0.2f }, target.Center);
             target.AddBuff(ModContent.BuffType<HeliouricShock>(), 300);
         }
     }

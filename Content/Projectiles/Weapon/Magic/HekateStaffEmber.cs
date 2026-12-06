@@ -1,12 +1,10 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class HekateStaffEmber : ModProjectile
     {
@@ -41,7 +39,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/SeedStick") { PitchVariance = 0.2f, MaxInstances = 0 });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/SeedStick") { PitchVariance = 0.2f, MaxInstances = 0 });
             Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<HekateStaffExplosion>(), Projectile.damage, 12, Projectile.owner);
         }
 

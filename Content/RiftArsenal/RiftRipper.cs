@@ -1,16 +1,11 @@
-﻿using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public class RiftRipper : ModItem, IRechargeFunctionality
     {
@@ -33,7 +28,7 @@ namespace DestroyerTest.Content.RiftArsenal
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
 
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/RiftRipperShot")
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/RiftRipperShot")
             {
                 PitchVariance = 0.2f,
                 MaxInstances = 3,
@@ -67,7 +62,7 @@ namespace DestroyerTest.Content.RiftArsenal
         {
             if (Main.rand.NextBool(16) && Energized)
             {
-                SoundEngine.PlaySound(new SoundStyle($"DestroyerTest/Assets/Audio/RiftRipperBoom") { Volume = 0.6f, PitchVariance = 0.2f, MaxInstances = 3 }, position);
+                SoundEngine.PlaySound(new SoundStyle($"Talid/Assets/Audio/RiftRipperBoom") { Volume = 0.6f, PitchVariance = 0.2f, MaxInstances = 3 }, position);
                 for (int i = 0; i < 4; i++)
                 {
                     Projectile.NewProjectile(source, position, (velocity * 0.25f).RotatedByRandom(0.1f), ModContent.ProjectileType<RiftBolt2>(), damage / 4, knockback, player.whoAmI);

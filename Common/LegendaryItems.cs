@@ -10,7 +10,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class LegendaryItems : GlobalItem
     {
@@ -55,17 +55,17 @@ namespace DestroyerTest.Common
         {
             bool ShiftKey = (Main.keyState.IsKeyDown(Keys.LeftShift) && Main.oldKeyState.IsKeyDown(Keys.LeftShift)) || (Main.keyState.IsKeyDown(Keys.RightShift) && Main.oldKeyState.IsKeyDown(Keys.RightShift));
 
-            TooltipLine Title = new TooltipLine(Mod, "RelicOfNepostriaTitle", Language.GetTextValue("Mods.DestroyerTest.Extras.LegendaryItems.Title"));
+            TooltipLine Title = new TooltipLine(Mod, "RelicOfNepostriaTitle", Language.GetTextValue("Mods.Talid.Extras.LegendaryItems.Title"));
             int TitleIndex = tooltips.IndexOf(tooltips.Find(t => t.Name == "ItemName"));
             tooltips.Insert(TitleIndex + 1, Title);
 
-            TooltipLine Hint = new TooltipLine(Mod, "RelicOfNepostriaHint", Language.GetTextValue("Mods.DestroyerTest.Extras.LegendaryItems.Clue"));
+            TooltipLine Hint = new TooltipLine(Mod, "RelicOfNepostriaHint", Language.GetTextValue("Mods.Talid.Extras.LegendaryItems.Clue"));
             int HintIndex = tooltips.IndexOf(tooltips.Find(t => t.Name == Hint.Name));
 
-            TooltipLine ExtraLore = new TooltipLine(Mod, "RelicOfNepostriaExtraLore", Language.GetTextValue($"Mods.DestroyerTest.Items.{item.ModItem.Name}.NepostriaTooltip"));
+            TooltipLine ExtraLore = new TooltipLine(Mod, "RelicOfNepostriaExtraLore", Language.GetTextValue($"Mods.Talid.Items.{item.ModItem.Name}.NepostriaTooltip"));
             int ExtraLoreIndex = tooltips.IndexOf(tooltips.Find(t => t.Name == ExtraLore.Name));
 
-            TooltipLine Standard = new TooltipLine(Mod, "RelicOfNepostriaStandardTooltip", Language.GetTextValue("Mods.DestroyerTest.Extras.LegendaryItems.StandardTooltip")) { OverrideColor = Colors.CoinGold };
+            TooltipLine Standard = new TooltipLine(Mod, "RelicOfNepostriaStandardTooltip", Language.GetTextValue("Mods.Talid.Extras.LegendaryItems.StandardTooltip")) { OverrideColor = Colors.CoinGold };
             int StandardIndex = tooltips.IndexOf(tooltips.Find(t => t.Name == Standard.Name));
 
             tooltips.Add(Hint);

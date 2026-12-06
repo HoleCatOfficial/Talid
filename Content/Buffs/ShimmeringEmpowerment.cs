@@ -1,4 +1,3 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -8,20 +7,20 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class ShimmeringEmpowerment : ModBuff
     {
         // Some constants we define to make our life easier.
         public static readonly int FrameCount = 9; // Amount of frames we have on our animation spritesheet.
         public static readonly int AnimationSpeed = 4; // In ticks.
-        public static readonly string AnimationSheetPath = "DestroyerTest/Content/Buffs/ShimmeringEmpowermentAnim";
+        public static readonly string AnimationSheetPath = "Talid/Content/Buffs/ShimmeringEmpowermentAnim";
 
         public static readonly int DamageBonus = 10;
 
         private Asset<Texture2D> animatedTexture;
 
-        public override LocalizedText Description => Language.GetText("Mods.DestroyerTest.Buffs.ShimmeringEmpowerment.Description");
+        public override LocalizedText Description => Language.GetText("Mods.Talid.Buffs.ShimmeringEmpowerment.Description");
 
         public override string ToString()
         {
@@ -30,7 +29,7 @@ namespace DestroyerTest.Content.Buffs
 
         public override void ModifyBuffText(ref string buffName, ref string tip, ref int rare)
         {
-            tip = string.Format(Language.GetTextValue("Mods.DestroyerTest.Buffs.ShimmeringEmpowerment.Description"), CrazyText.scrambledString);
+            tip = string.Format(Language.GetTextValue("Mods.Talid.Buffs.ShimmeringEmpowerment.Description"), CrazyText.scrambledString);
         }
 
 

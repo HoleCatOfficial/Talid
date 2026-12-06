@@ -1,10 +1,9 @@
-﻿using DestroyerTest.Content.Buffs;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     // This Example show how to implement simple homing projectile
     // Can be tested with ExampleCustomAmmoGun

@@ -1,4 +1,3 @@
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -8,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RiftConfigurator
+namespace Talid.Content.Tiles.RiftConfigurator
 {
     public class Tile_RiftConfigurator : ModTile
     {
@@ -27,7 +26,7 @@ namespace DestroyerTest.Content.Tiles.RiftConfigurator
             LocalizedText name = CreateMapEntryName();
             AddMapEntry(new Color(255, 155, 0), name);
 
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Hit", 5)
+            HitSound = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Hit", 5)
             {
                 PitchVariance = 0.2f,
                 MaxInstances = 0

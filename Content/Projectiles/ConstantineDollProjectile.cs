@@ -1,14 +1,12 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class ConstantineDollProjectile : ModProjectile
     {

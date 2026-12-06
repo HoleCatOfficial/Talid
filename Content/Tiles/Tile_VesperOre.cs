@@ -1,10 +1,6 @@
 using System.Collections.Generic;
 using System.Threading;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -16,7 +12,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_VesperOre : ModTile
     {
@@ -48,7 +44,7 @@ namespace DestroyerTest.Content.Tiles
 
         public override void PostDraw(int i, int j, SpriteBatch spriteBatch)
         {
-            Texture2D Glow = ModContent.Request<Texture2D>("DestroyerTest/Content/Tiles/Tile_VesperOre_Glow").Value;
+            Texture2D Glow = ModContent.Request<Texture2D>("Talid/Content/Tiles/Tile_VesperOre_Glow").Value;
             Tile tile = Main.tile[i, j];
             Vector2 zero = new Vector2(Main.offScreenRange, Main.offScreenRange);
             if (Main.drawToScreen)

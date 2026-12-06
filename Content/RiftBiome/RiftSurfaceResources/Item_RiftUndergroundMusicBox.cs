@@ -1,7 +1,7 @@
 ﻿using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftSurfaceResources
+namespace Talid.Content.RiftBiome.RiftSurfaceResources
 {
     public class Item_RiftUndergroundMusicBox : ModItem
     {

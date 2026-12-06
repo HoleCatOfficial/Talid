@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -15,7 +13,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace DestroyerTest.Content.UI
+namespace Talid.Content.UI
 {
 
     public class NightmareRoseHealthBar : UIState
@@ -41,16 +39,16 @@ namespace DestroyerTest.Content.UI
             area.VAlign = 0.2f;
 
 
-            barBack = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBarBack");
-            barFront = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBarFront");
-            barCaps = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBarCaps");
+            barBack = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBarBack");
+            barFront = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBarFront");
+            barCaps = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBarCaps");
 
-            barBack_Fables = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/FablesBossBarBack");
-            barFront_Fables = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/FablesBossBarFront");
+            barBack_Fables = ModContent.Request<Texture2D>("Talid/Assets/Textures/FablesBossBarBack");
+            barFront_Fables = ModContent.Request<Texture2D>("Talid/Assets/Textures/FablesBossBarFront");
 
-            NodeLock = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBar_NodeLock");
+            NodeLock = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBar_NodeLock");
 
-            NodeLock_Fables = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBar_NodeLock_Fables");
+            NodeLock_Fables = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBar_NodeLock_Fables");
 
             Append(area);
         }
@@ -128,7 +126,7 @@ namespace DestroyerTest.Content.UI
 
                 if (NR.ModNPC is NightmareRoseBoss nightmareRose)
                 {
-                    Color BarFrontColor = !DTCrossMod.FablesIsLoaded ? (!DestroyerTestMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient.Inverse(), ColorLib.WretchedColorMap) : ColorLib.TenebrisGradient) : (!DestroyerTestMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient.Inverse(), ColorLib.WretchedColorMap) : ColorLib.TenebrisGradient) with { A = 0 };
+                    Color BarFrontColor = !DTCrossMod.FablesIsLoaded ? (!TalidMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient.Inverse(), ColorLib.WretchedColorMap) : ColorLib.TenebrisGradient) : (!TalidMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient.Inverse(), ColorLib.WretchedColorMap) : ColorLib.TenebrisGradient) with { A = 0 };
 
                     if (!DTCrossMod.FablesIsLoaded)
                     {
@@ -216,7 +214,7 @@ namespace DestroyerTest.Content.UI
 
 
 
-                    var TEXT = Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.BossBarDisplayName");
+                    var TEXT = Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.BossBarDisplayName");
                     spriteBatch.DrawString(DTAssetLib.Doxent.Value, TEXT, drawPos + new Vector2(0, -24f * DTUIConfig.instance.CustomBossBarScaleModifier), Color.White * BarOpacity, 0f, DTAssetLib.Doxent.Value.MeasureString(TEXT) * 0.5f, Main.UIScale * ((DTUIConfig.instance.CustomBossBarScaleModifier / 2.5f) * 0.7f), SpriteEffects.None, 0f);
 
                     string DefText = $"Defense: {NR.defense}";
@@ -263,7 +261,7 @@ namespace DestroyerTest.Content.UI
             if (resourceBarIndex != -1)
             {
                 layers.Insert(resourceBarIndex, new LegacyGameInterfaceLayer(
-                    "DestroyerTest: Nightmare Rose Boss Bar",
+                    "Talid: Nightmare Rose Boss Bar",
                     delegate
                     {
                         ResourceBarUserInterface.Draw(Main.spriteBatch, new GameTime());
@@ -298,16 +296,16 @@ namespace DestroyerTest.Content.UI
             area.VAlign = 0.2f;
 
 
-            barBack = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBarBack");
-            barFront = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBarFront");
-            barCaps = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightmareRoseBarCaps");
+            barBack = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBarBack");
+            barFront = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBarFront");
+            barCaps = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightmareRoseBarCaps");
 
-            barBack_Fables = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/FablesBossBarBack");
-            barFront_Fables = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/FablesBossBarFront");
+            barBack_Fables = ModContent.Request<Texture2D>("Talid/Assets/Textures/FablesBossBarBack");
+            barFront_Fables = ModContent.Request<Texture2D>("Talid/Assets/Textures/FablesBossBarFront");
 
-            NodeLock = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/WyvernCorpseBar_NodeLock");
+            NodeLock = ModContent.Request<Texture2D>("Talid/Assets/Textures/WyvernCorpseBar_NodeLock");
 
-            NodeLock_Fables = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/WyvernCorpseBar_NodeLock_Fables");
+            NodeLock_Fables = ModContent.Request<Texture2D>("Talid/Assets/Textures/WyvernCorpseBar_NodeLock_Fables");
 
             Append(area);
         }
@@ -386,7 +384,7 @@ namespace DestroyerTest.Content.UI
 
                 if (WC.ModNPC is WyvernCorpseHead Head)
                 {
-                    Color BarFrontColor = !DTCrossMod.FablesIsLoaded ? (!DestroyerTestMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient, ColorLib.IchorCrystalColorMap) : ColorLib.Soul) : (!DestroyerTestMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient, ColorLib.IchorCrystalColorMap) : ColorLib.Soul) with { A = 0 };
+                    Color BarFrontColor = !DTCrossMod.FablesIsLoaded ? (!TalidMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient, ColorLib.IchorCrystalColorMap) : ColorLib.Soul) : (!TalidMod.MasochistIsActive ? OpusColorUtils.MultiLerp(quotient, ColorLib.IchorCrystalColorMap) : ColorLib.Soul) with { A = 0 };
 
                     if (!DTCrossMod.FablesIsLoaded)
                     {
@@ -477,9 +475,9 @@ namespace DestroyerTest.Content.UI
 
 
 
-                    var TEXT = Language.GetTextValue("Mods.DestroyerTest.NPCs.WyvernCorpseHead.BossBarDisplayName");
+                    var TEXT = Language.GetTextValue("Mods.Talid.NPCs.WyvernCorpseHead.BossBarDisplayName");
                     //Color[] EternShadowColors = ColorLib.SoulColorMap.Select(n => { n.A = 0; return n; }).ToArray();
-                    if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && DTAssetLib.DoxentDynamic != null)
+                    if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && DTAssetLib.DoxentDynamic != null)
                     {
                         eternityShadowRot += 0.2f;
                         for (int i = 0; i < 4; i++)
@@ -535,7 +533,7 @@ namespace DestroyerTest.Content.UI
             if (resourceBarIndex != -1)
             {
                 layers.Insert(resourceBarIndex, new LegacyGameInterfaceLayer(
-                    "DestroyerTest: Wyvern Corpse Boss Bar",
+                    "Talid: Wyvern Corpse Boss Bar",
                     delegate
                     {
                         ResourceBarUserInterface.Draw(Main.spriteBatch, new GameTime());

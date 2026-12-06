@@ -1,7 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,12 +8,12 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
+namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
 {
     public class FleshBomb : ModProjectile
     {
         public SoundStyle BombPlant = SoundID.Item50;
-        public SoundStyle BombBlow = new SoundStyle("DestroyerTest/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 };
+        public SoundStyle BombBlow = new SoundStyle("Talid/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 };
 
         public override void SetStaticDefaults()
         {
@@ -43,7 +40,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
             Main.EntitySpriteDraw(DTAssetLib.Circle.Value, Projectile.Center - Main.screenPosition, null, (Color.Red * GlowOpacity * Projectile.Opacity) * 0.5f, 0f, DTAssetLib.Circle.Size() / 2, DTAssetLib.Circle.Value.ScaleRingTextureToMatchRadius(100, 300), SpriteEffects.None);
 
             Main.EntitySpriteDraw(glow, Projectile.Center - Main.screenPosition, null, Color.Red * GlowOpacity * Projectile.Opacity, Projectile.rotation, glow.Size() / 2, Projectile.scale, SpriteEffects.None);
-            
+
 
             Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, Color.White));
 
@@ -68,7 +65,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
             Projectile.rotation += Main.rand.NextFloat(-1f, 1.1f) * 0.1f;
             Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.Blood, 0, 0, 0, default, 1.0f);
 
-            
+
             if (Projectile.timeLeft < 20)
             {
                 Vector2 dustPos = Projectile.Center;

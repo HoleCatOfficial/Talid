@@ -1,5 +1,3 @@
-
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class ShimmeringMushroom : ModProjectile
     {
@@ -182,8 +180,8 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
         public override void OnKill(int timeLeft)
         {
             Explosion();
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Thud1") with { PitchVariance = 0.4f, MaxInstances = 0 }, Projectile.Center);
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossJab") with { PitchVariance = 0.4f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Thud1") with { PitchVariance = 0.4f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossJab") with { PitchVariance = 0.4f, MaxInstances = 0 }, Projectile.Center);
             Opus.RadialSpreadProjectile(projType, 10, Projectile.Center, Projectile.damage / 4, 0, 2, offset: Projectile.rotation);
         }
     }

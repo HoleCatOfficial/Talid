@@ -2,7 +2,7 @@
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Localization;
 
-namespace DestroyerTest.Common.DropRules
+namespace Talid.Common.DropRules
 {
     //See also
     //Example Drop Condition: https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/ItemDropRules/DropConditions/ExampleDropCondition.cs
@@ -13,7 +13,7 @@ namespace DestroyerTest.Common.DropRules
 
         public ExpertOnlyDropRuleCondition()
         {
-            Description ??= Language.GetOrRegister("Mods.DestroyerTest.DropConditions.ExpertOnly");
+            Description ??= Language.GetOrRegister("Mods.Talid.DropConditions.ExpertOnly");
         }
 
         public bool CanDrop(DropAttemptInfo info)
@@ -38,7 +38,7 @@ namespace DestroyerTest.Common.DropRules
 
         public NotExpertDropRuleCondition()
         {
-            Description ??= Language.GetOrRegister("Mods.DestroyerTest.DropConditions.NotExpert");
+            Description ??= Language.GetOrRegister("Mods.Talid.DropConditions.NotExpert");
         }
 
         public bool CanDrop(DropAttemptInfo info)

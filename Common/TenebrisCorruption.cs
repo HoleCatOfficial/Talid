@@ -1,11 +1,9 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class TenebrisCorruption : ModSceneEffect
     {
@@ -14,7 +12,7 @@ namespace DestroyerTest.Common
             return DTFlags.TenebrisCanSpawnInWorldEvilBiome && player.ZoneCorrupt;
         }
 
-        public override int Music => MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/TenebrisCorruption");
+        public override int Music => MusicLoader.GetMusicSlot("Talid/Assets/Music/TenebrisCorruption");
 
         public override SceneEffectPriority Priority => SceneEffectPriority.BiomeHigh;
         public override float GetWeight(Player player)

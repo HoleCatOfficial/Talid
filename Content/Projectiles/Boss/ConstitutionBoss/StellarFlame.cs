@@ -1,13 +1,10 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
+namespace Talid.Content.Projectiles.Boss.ConstitutionBoss
 {
     public class StellarFlameHostile : ModProjectile
     {

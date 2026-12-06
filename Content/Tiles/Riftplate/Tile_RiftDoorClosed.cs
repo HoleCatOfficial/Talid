@@ -1,4 +1,3 @@
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -8,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.Riftplate
+namespace Talid.Content.Tiles.Riftplate
 {
     // You might have noticed that ExampleDoorClosed.png has 3 copies of the same sprite. These allow for random variation.
     // Each time a door is closed, the game logic randomly chooses a random sprite for each of the 3 tiles.
@@ -31,7 +30,7 @@ namespace DestroyerTest.Content.Tiles.Riftplate
 
             AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
 
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Hit", 5)
+            HitSound = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Hit", 5)
             {
                 PitchVariance = 0.2f,
                 MaxInstances = 0

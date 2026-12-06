@@ -1,17 +1,16 @@
-using DestroyerTest.Content.Tiles;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.CheatItems
+namespace Talid.Content.CheatItems
 {
     // ExampleStaff is a typical staff. Staffs and other shooting weapons are very similar, this example serves mainly to show what makes staffs unique from other items.
     // Staff sprites, by convention, are angled to point up and to the right. "Item.staff[Type] = true;" is essential for correctly drawing staffs.
     // Staffs use mana and shoot a specific projectile instead of using ammo. Item.DefaultToStaff takes care of that.
     public class BewitchingScepter : ModItem
     {
-        public override string Texture => "DestroyerTest/Content/CheatItems/BewitchingScepter";
+        public override string Texture => "Talid/Content/CheatItems/BewitchingScepter";
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true; // This makes the useStyle animate as a staff instead of as a gun.

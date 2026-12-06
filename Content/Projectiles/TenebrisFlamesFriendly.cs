@@ -1,18 +1,17 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class TenebrisFlamesFriendly : ModProjectile, IHomingProjectile
     {

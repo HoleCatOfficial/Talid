@@ -1,6 +1,4 @@
 using System.IO;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -10,7 +8,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class DamageTrackerGlobalProjectile : GlobalProjectile
     {
@@ -304,103 +302,103 @@ namespace DestroyerTest.Common
                 switch (npc.type)
                 {
                     case NPCID.EyeofCthulhu:
-                        HandleBossDefeat(ref DownedBossSystem.downedEoCBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/EyeofCuthuluDefeat_TT", "TenebrousTrial.EyeofCuthuluDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedEoCBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/EyeofCuthuluDefeat_TT", "TenebrousTrial.EyeofCuthuluDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 20;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.KingSlime:
-                        HandleBossDefeat(ref DownedBossSystem.downedKingSlimeBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/KingQueenSlimeDefeat_TT", "TenebrousTrial.KingSlimeDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedKingSlimeBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/KingQueenSlimeDefeat_TT", "TenebrousTrial.KingSlimeDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.BrainofCthulhu:
-                        HandleBossDefeat(ref DownedBossSystem.downedBoCBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/BrainofCuthuluDefeat_TT", "TenebrousTrial.BrainofCuthuluDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedBoCBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/BrainofCuthuluDefeat_TT", "TenebrousTrial.BrainofCuthuluDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 20;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.EaterofWorldsHead:
-                        HandleBossDefeat(ref DownedBossSystem.downedEoWBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/EaterofWorldsDefeat_TT", "TenebrousTrial.EaterofWorldsDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedEoWBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/EaterofWorldsDefeat_TT", "TenebrousTrial.EaterofWorldsDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 20;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.Deerclops:
-                        HandleBossDefeat(ref DownedBossSystem.downedDeerclopsMiniBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/DeerclopsDefeat_TT", "TenebrousTrial.DeerclopsDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedDeerclopsMiniBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/DeerclopsDefeat_TT", "TenebrousTrial.DeerclopsDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.QueenBee:
-                        HandleBossDefeat(ref DownedBossSystem.downedQueenBeeBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/QueenBeeDefeat_TT", "TenebrousTrial.QueenBeeDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedQueenBeeBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/QueenBeeDefeat_TT", "TenebrousTrial.QueenBeeDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.SkeletronHead:
-                        HandleBossDefeat(ref DownedBossSystem.downedSkeletronBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/SkeletronDefeat_TT", "TenebrousTrial.SkeletronDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedSkeletronBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/SkeletronDefeat_TT", "TenebrousTrial.SkeletronDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.WallofFlesh:
-                        HandleBossDefeat(ref DownedBossSystem.downedWallBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/WallofFleshDefeat_TT", "TenebrousTrial.WallofFleshDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedWallBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/WallofFleshDefeat_TT", "TenebrousTrial.WallofFleshDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 50;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.QueenSlimeBoss:
-                        HandleBossDefeat(ref DownedBossSystem.downedQueenSlimeBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/KingQueenSlimeDefeat_TT", "TenebrousTrial.QueenSlimeDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedQueenSlimeBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/KingQueenSlimeDefeat_TT", "TenebrousTrial.QueenSlimeDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.TheDestroyer:
-                        HandleBossDefeat(ref DownedBossSystem.downedDestroyerBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/MechBossDefeat_TT", "TenebrousTrial.DestroyerDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedDestroyerBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/MechBossDefeat_TT", "TenebrousTrial.DestroyerDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.Retinazer:
-                        HandleBossDefeat(ref DownedBossSystem.downedTwinsBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/MechBossDefeat_TT", "TenebrousTrial.TwinsDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedTwinsBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/MechBossDefeat_TT", "TenebrousTrial.TwinsDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.SkeletronPrime:
-                        HandleBossDefeat(ref DownedBossSystem.downedSkeletronPrimeBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/MechBossDefeat_TT", "TenebrousTrial.SkeletronPrimeDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedSkeletronPrimeBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/MechBossDefeat_TT", "TenebrousTrial.SkeletronPrimeDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.BloodNautilus:
-                        HandleBossDefeat(ref DownedBossSystem.downedNautilusMiniBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/DreadnautilusDefeat_TT", "TenebrousTrial.NautilusDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedNautilusMiniBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/DreadnautilusDefeat_TT", "TenebrousTrial.NautilusDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.Plantera:
-                        HandleBossDefeat(ref DownedBossSystem.downedPlanteraBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/PlanteraDefeat_TT", "TenebrousTrial.PlanteraDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedPlanteraBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/PlanteraDefeat_TT", "TenebrousTrial.PlanteraDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 30;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.Golem:
-                        HandleBossDefeat(ref DownedBossSystem.downedGolemBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/GolemDefeat_TT", "TenebrousTrial.GolemDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedGolemBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/GolemDefeat_TT", "TenebrousTrial.GolemDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 20;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.DukeFishron:
-                        HandleBossDefeat(ref DownedBossSystem.downedFishronBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/FishronDefeat_TT", "TenebrousTrial.FishronDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedFishronBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/FishronDefeat_TT", "TenebrousTrial.FishronDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.HallowBoss:
-                        HandleBossDefeat(ref DownedBossSystem.downedEmpressBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/EmpressDefeat_TT", "TenebrousTrial.EmpressDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedEmpressBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/EmpressDefeat_TT", "TenebrousTrial.EmpressDefeated");
                         TenebrousTrialModDifficulty.VisionRadius += 10;
                         TTDifficulty.MaxDamageperHit += 8;
                         TTDifficulty.MaxDPS += 10;
@@ -412,7 +410,7 @@ namespace DestroyerTest.Common
                         TTDifficulty.MaxDPS += 10;
                         break;
                     case NPCID.MoonLordCore:
-                        HandleBossDefeat(ref DownedBossSystem.downedLunarBoss, "DestroyerTest/Assets/Audio/TenebrousTrialBossDefeats/LightRestored_TT", "TenebrousTrial.LunarBossDefeated");
+                        HandleBossDefeat(ref DownedBossSystem.downedLunarBoss, "Talid/Assets/Audio/TenebrousTrialBossDefeats/LightRestored_TT", "TenebrousTrial.LunarBossDefeated");
                         TTDifficulty.MaxDamageperHit += 160000;
                         TTDifficulty.MaxDPS += 1200000;
                         break;

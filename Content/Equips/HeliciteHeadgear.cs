@@ -1,11 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
@@ -13,7 +6,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class HeliciteHeadgear : ModItem
@@ -69,7 +62,7 @@ namespace DestroyerTest.Content.Equips
         {
             if (Active)
             {
-                if (DestroyerTestMod.ArmorSetBonusHotKey.Current && Player.statLife < Player.statLifeMax2 && Player.CheckMana(5, true))
+                if (TalidMod.ArmorSetBonusHotKey.Current && Player.statLife < Player.statLifeMax2 && Player.CheckMana(5, true))
                 {
                     if (Player.gravity > 0f)
                     {

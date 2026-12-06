@@ -1,11 +1,10 @@
-﻿using DestroyerTest.Content.Tiles;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class DreamstoneConversionSystem : ModSystem
     {

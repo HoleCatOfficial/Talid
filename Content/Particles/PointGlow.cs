@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class PointGlow : BaseParticle<PointGlow>
     {
@@ -28,7 +28,7 @@ namespace DestroyerTest.Content.Particles
             this.velocity = Velocity;
             this.color = Color;
             this.scale = this.InitScale = Scale;
-            
+
         }
 
         public void Initialize(Vector2 Position, Vector2 Velocity, Color Color, float Scale, int Lifetime)
@@ -84,7 +84,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/PointGlow").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/PointGlow").Value;
             Vector2 origin = texture.Size() / 2f;
 
             var Cap = spriteBatch.Capture();
@@ -105,7 +105,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/PointGlowPreMultiplied").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/PointGlowPreMultiplied").Value;
             Vector2 origin = texture.Size() / 2f;
 
             spriteBatch.Draw(texture, position - Main.screenPosition, null, color with { A = 0 }, 0f, origin, scale, SpriteEffects.None, 0f);

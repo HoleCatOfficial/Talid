@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -7,7 +5,7 @@ using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     // This projectile demonstrates exploding tiles (like a bomb or dynamite), spawning child projectiles, and explosive visual effects.
     public class StellarPipeBomb : ModProjectile
@@ -77,7 +75,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
             if (Projectile.soundDelay == 0)
             {
                 // We adjust Volume since the sound is a bit too loud. PitchVariance gives the sound some random pitch variance.
-                SoundStyle impactSound = new SoundStyle("DestroyerTest/Assets/Audio/MetalPipe") with
+                SoundStyle impactSound = new SoundStyle("Talid/Assets/Audio/MetalPipe") with
                 {
                     Volume = 0.7f,
                     PitchVariance = 0.5f,
@@ -155,7 +153,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
                 ParticleOrchestrator.RequestParticleSpawn(false, ParticleOrchestraType.RainbowRodHit, new ParticleOrchestraSettings { PositionInWorld = Projectile.Center });
                 Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, launchVelocity, ModContent.ProjectileType<GalantineLanceFriendly>(), 35, 1);
             }
-            SoundStyle BurstSound = new SoundStyle("DestroyerTest/Assets/Audio/MetalPipe") with
+            SoundStyle BurstSound = new SoundStyle("Talid/Assets/Audio/MetalPipe") with
             {
                 Volume = 0.7f,
                 PitchVariance = 0.5f,

@@ -32,5 +32,5 @@ Tile_CerebralChest: {
 	Locked: Locked Cerebral Chest
 }
 
-Tile_SanctifiedBrick.MapEntry: Mods.DestroyerTest.Tiles.Tile_SanctifiedBrick.MapEntry
-Tile_DecoCrate.MapEntry: Mods.DestroyerTest.Tiles.Tile_DecoCrate.MapEntry
+Tile_SanctifiedBrick.MapEntry: Mods.Talid.Tiles.Tile_SanctifiedBrick.MapEntry
+Tile_DecoCrate.MapEntry: Mods.Talid.Tiles.Tile_DecoCrate.MapEntry

@@ -1,12 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class BeeHeadress : ModItem
@@ -35,9 +33,13 @@ namespace DestroyerTest.Content.Equips
             player.ScepterClass().Range += 2;
             var modPlayer = player.GetModPlayer<BeeScepterPlayer>();
             modPlayer.Active = true;
-            player.setBonus = Language.GetText("Mods.DestroyerTest.Items.BeeHeadress.SetBonus").Value;
+            player.setBonus = Language.GetText("Mods.Talid.Items.BeeHeadress.SetBonus").Value;
         }
 
+        public override void UpdateEquip(Player player)
+        {
+
+        }
         public override void AddRecipes()
         {
             CreateRecipe()

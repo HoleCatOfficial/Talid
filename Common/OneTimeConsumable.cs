@@ -3,9 +3,8 @@ using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
-using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public abstract class OneTimeConsumable : ModItem
     {
@@ -28,7 +27,7 @@ namespace DestroyerTest.Common
         public override void OnConsumeItem(Player player)
         {
             OnConsume(player);
-            
+
         }
         public override bool CanUseItem(Player player)
         {
@@ -37,7 +36,7 @@ namespace DestroyerTest.Common
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            TooltipLine Info = new TooltipLine(Mod, "AlreadyConsumed", Language.GetTextValue("Mods.DestroyerTest.Extras.OneTimeConsumableInfo")) { OverrideColor = Colors.CoinGold };
+            TooltipLine Info = new TooltipLine(Mod, "AlreadyConsumed", Language.GetTextValue("Mods.Talid.Extras.OneTimeConsumableInfo")) { OverrideColor = Colors.CoinGold };
 
             if (Consumed())
             {

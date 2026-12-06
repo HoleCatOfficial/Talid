@@ -4,7 +4,7 @@ using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class SoulLifeOverlay : ModResourceOverlay
     {
@@ -27,7 +27,7 @@ namespace DestroyerTest.Common
             // Overwrite all life UI textures with your overlay
             // You can pick which texture you want to force here – I’m using the heart overlay as the default
 
-            context.texture = heartTexture ??= ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/SoulLifeOverlay");
+            context.texture = heartTexture ??= ModContent.Request<Texture2D>("Talid/Assets/Textures/SoulLifeOverlay");
             context.source = context.texture.Frame();
             context.Draw();
         }
@@ -43,26 +43,26 @@ namespace DestroyerTest.Common
 
         private void DrawClassicFancyOverlay(ResourceOverlayDrawContext context)
         {
-            context.texture = heartTexture ??= ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/SoulLifeOverlay");
+            context.texture = heartTexture ??= ModContent.Request<Texture2D>("Talid/Assets/Textures/SoulLifeOverlay");
             context.Draw();
         }
 
         private void DrawFancyPanelOverlay(ResourceOverlayDrawContext context)
         {
-            context.texture = fancyPanelTexture ??= ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/SoulLifeOverlay_Panel");
+            context.texture = fancyPanelTexture ??= ModContent.Request<Texture2D>("Talid/Assets/Textures/SoulLifeOverlay_Panel");
             context.source = context.texture.Frame();
             context.Draw();
         }
 
         private void DrawBarsOverlay(ResourceOverlayDrawContext context)
         {
-            context.texture = barsFillingTexture ??= ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/BarSoulLifeOverlay_Fill");
+            context.texture = barsFillingTexture ??= ModContent.Request<Texture2D>("Talid/Assets/Textures/BarSoulLifeOverlay_Fill");
             context.Draw();
         }
 
         private void DrawBarsPanelOverlay(ResourceOverlayDrawContext context)
         {
-            context.texture = barsPanelTexture ??= ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/BarSoulLifeOverlay_Panel");
+            context.texture = barsPanelTexture ??= ModContent.Request<Texture2D>("Talid/Assets/Textures/BarSoulLifeOverlay_Panel");
             context.source = context.texture.Frame();
             context.position.Y += 6;
             context.Draw();

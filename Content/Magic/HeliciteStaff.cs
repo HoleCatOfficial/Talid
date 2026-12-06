@@ -1,14 +1,8 @@
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class HeliciteStaff : ModItem
     {

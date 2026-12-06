@@ -1,13 +1,10 @@
-﻿using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Fargos;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Fargos.EternityDrops
+namespace Talid.Content.Fargos.EternityDrops
 {
     public class LittleBuggy : ModItem
     {

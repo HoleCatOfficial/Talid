@@ -1,14 +1,8 @@
 ﻿using System;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
-using OpusLib.Content.Helpers;
 using ReLogic.Content;
 using ReLogic.Utilities;
 using Terraria;
@@ -18,7 +12,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class GhostBoaHoldout : ModProjectile
     {
@@ -90,7 +84,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
             Main.EntitySpriteDraw(DTAssetLib.ShineFlare.Value, PT - Main.screenPosition, null, Color.White with { A = 0 }, 0f, DTAssetLib.ShineFlare.Value.Size() / 2, Opus.Sine(0.4f, 0.7f, 0.4f) * glowScale, SpriteEffects.None);
         }
-    
+
         public override void OnSpawn(IEntitySource source)
         {
             Vector2 Dir = Main.MouseWorld - Projectile.Center;
@@ -117,10 +111,10 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
         public override void AI()
         {
-            ChargeProgress = (float)time / (float)Maxtime;
+            ChargeProgress = time / (float)Maxtime;
 
             fireAmount = (int)MathHelper.Lerp(1f, 5f, ChargeProgress);
-            
+
             Vector2 Dir = Main.MouseWorld - Projectile.Center;
             Dir.Normalize();
 
@@ -210,7 +204,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
                 {
                     Projectile.ai[1]++;
 
-                    
+
                     SoundEngine.PlaySound(DTAssetLib.Impacts.HellWeaponImpact, PT);
                     SoundEngine.PlaySound(DTAssetLib.Impacts.WindHit, PT);
 
@@ -249,9 +243,9 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
                         }
                     }
                 }
-                
+
             }
-            
+
         }
 
 

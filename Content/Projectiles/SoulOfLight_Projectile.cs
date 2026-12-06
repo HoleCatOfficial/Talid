@@ -1,18 +1,17 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
+using Talid.Content.Dusts;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class SoulOfLight_Projectile : ModProjectile, IHomingProjectile
     {
@@ -138,7 +137,7 @@ namespace DestroyerTest.Content.Projectiles
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StarBurst2") with { MaxInstances = 0 });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StarBurst2") with { MaxInstances = 0 });
 
             var P = Polar.GenerateCurvedStar(4, 3, 200f, Projectile.Center, 10, 0.4f, 0f);
 

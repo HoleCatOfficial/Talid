@@ -1,6 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.WyvernSoul;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +6,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class KeeperSoulProj : ModProjectile
     {
@@ -45,7 +42,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
         public override void OnSpawn(IEntitySource source)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/Desperation"));
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/Desperation"));
             Projectile.NewProjectile(Entity.GetSource_FromThis(), Projectile.Center, new Vector2(0.2f, 0.2f), ModContent.ProjectileType<WyvernSoulHead>(), Projectile.damage, 3, ai2: 0);
         }
 

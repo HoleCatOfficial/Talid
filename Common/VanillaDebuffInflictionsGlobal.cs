@@ -1,11 +1,9 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class ModdedDebuffInfliction : GlobalProjectile
     {

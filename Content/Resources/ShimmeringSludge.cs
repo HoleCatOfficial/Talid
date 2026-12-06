@@ -1,9 +1,8 @@
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources
+namespace Talid.Content.Resources
 {
     public class ShimmeringSludge : ModItem
     {

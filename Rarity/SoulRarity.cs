@@ -1,9 +1,9 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using Talid.Common;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity
+namespace Talid.Rarity
 {
     public class SoulRarity : ModRarity
     {

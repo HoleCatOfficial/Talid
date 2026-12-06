@@ -1,13 +1,6 @@
 
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -16,7 +9,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Wings)]
     [AutoloadGlowmask]
@@ -72,7 +65,7 @@ namespace DestroyerTest.Content.Equips
         public bool Active = false;
         bool HasRiftPropulsionEquipped()
         {
-          
+
             return Active;
         }
         // These indicate what direction is what in the timer arrays used
@@ -160,7 +153,7 @@ namespace DestroyerTest.Content.Equips
                     ParticleEngine.Particles.Add(particle);
                 }
 
-                SoundEngine.PlaySound(new SoundStyle($"DestroyerTest/Assets/Audio/RiftDash"));
+                SoundEngine.PlaySound(new SoundStyle($"Talid/Assets/Audio/RiftDash"));
 
             }
 

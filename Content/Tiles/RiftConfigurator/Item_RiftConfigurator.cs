@@ -1,12 +1,9 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.RiftConfigurator
+namespace Talid.Content.Tiles.RiftConfigurator
 {
     public class Item_RiftConfigurator : ModItem
     {

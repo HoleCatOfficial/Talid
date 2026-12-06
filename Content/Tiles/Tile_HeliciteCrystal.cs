@@ -1,9 +1,5 @@
 using System.Threading;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
@@ -17,7 +13,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_HeliciteCrystal : ModTile
     {
@@ -36,7 +32,7 @@ namespace DestroyerTest.Content.Tiles
             AddMapEntry(new Color(200, 200, 200), name);
 
             //DustType = ModContent.DustType<HeliciteCrystalDust>();
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldHit", 3) with { Pitch = 1.6f, PitchVariance = 0.2f, MaxInstances = 0 };
+            HitSound = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldHit", 3) with { Pitch = 1.6f, PitchVariance = 0.2f, MaxInstances = 0 };
             MineResist = 1.5f;
             MinPick = 200;
         }

@@ -3,12 +3,12 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class ToothFriendly : ModProjectile
     {
-        public override string GlowTexture => "DestroyerTest/Content/Projectiles/Boss/WyvernCorpseBoss/Tooth";
-        public override string Texture => "DestroyerTest/Content/Projectiles/Boss/WyvernCorpseBoss/Tooth";
+        public override string GlowTexture => "Talid/Content/Projectiles/Boss/WyvernCorpseBoss/Tooth";
+        public override string Texture => "Talid/Content/Projectiles/Boss/WyvernCorpseBoss/Tooth";
 
         public override void SetStaticDefaults()
         {

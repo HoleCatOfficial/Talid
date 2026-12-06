@@ -1,15 +1,11 @@
 using System.Reflection;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Graphics.Capture;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome
+namespace Talid.Content.RiftBiome
 {
     public class RiftUnderground : ModBiome
     {
@@ -81,7 +77,7 @@ namespace DestroyerTest.Content.RiftBiome
         // public override int BiomeCampfireItemType => ModContent.ItemType<ExampleCampfire>();
 
         // Populate the Bestiary Filter
-        public override string BestiaryIcon => "DestroyerTest/Assets/Textures/RiftIcon";
+        public override string BestiaryIcon => "Talid/Assets/Textures/RiftIcon";
         public override string BackgroundPath => base.BackgroundPath;
         public override Color? BackgroundColor => base.BackgroundColor;
         public override string MapBackground => BackgroundPath; // Re-uses Bestiary Background for Map Background

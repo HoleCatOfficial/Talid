@@ -1,11 +1,10 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public class RiftSwordMinionHusk : ModProjectile
     {

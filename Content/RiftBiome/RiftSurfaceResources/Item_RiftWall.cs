@@ -1,9 +1,7 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.Riftplate;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftSurfaceResources
+namespace Talid.Content.RiftBiome.RiftSurfaceResources
 {
     public class Item_RiftWall : ModItem
     {

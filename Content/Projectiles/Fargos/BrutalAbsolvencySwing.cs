@@ -1,15 +1,15 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Fargos
+namespace Talid.Content.Projectiles.Fargos
 {
     public class BrutalAbsolvencySwing : BaseBroadswordProjectile
     {

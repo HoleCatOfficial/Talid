@@ -1,11 +1,11 @@
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class RiftBestiary : ModBiome
     {
-        public override string BestiaryIcon => "DestroyerTest/Assets/Textures/RiftIcon";
+        public override string BestiaryIcon => "Talid/Assets/Textures/RiftIcon";
 
-        public override string MapBackground => "DestroyerTest/Assets/Textures/Rift";
+        public override string MapBackground => "Talid/Assets/Textures/Rift";
     }
 }

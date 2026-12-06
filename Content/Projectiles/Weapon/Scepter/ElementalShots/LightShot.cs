@@ -1,11 +1,11 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter.ElementalShots
+namespace Talid.Content.Projectiles.Weapon.Scepter.ElementalShots
 {
     public class LightShot : ElementalScepterShot
     {

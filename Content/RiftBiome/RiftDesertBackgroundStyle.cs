@@ -1,6 +1,6 @@
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome
+namespace Talid.Content.RiftBiome
 {
     public class RiftDesertBackgroundStyle : ModSurfaceBackgroundStyle
     {

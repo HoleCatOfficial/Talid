@@ -1,14 +1,11 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Classless;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ClasslessItems
+namespace Talid.Content.ClasslessItems
 {
     public class TheBookofLifeAndDeath : ModItem
     {
@@ -38,7 +35,7 @@ namespace DestroyerTest.Content.ClasslessItems
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            TooltipLine line = new(Mod, "ThankYouMessage", Language.GetTextValue("Mods.DestroyerTest.Extras.ThankYouMessage")) { OverrideColor = Main.DiscoColor };
+            TooltipLine line = new(Mod, "ThankYouMessage", Language.GetTextValue("Mods.Talid.Extras.ThankYouMessage")) { OverrideColor = Main.DiscoColor };
             tooltips.Add(line);
         }
 

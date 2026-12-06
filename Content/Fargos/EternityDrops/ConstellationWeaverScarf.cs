@@ -1,12 +1,10 @@
-﻿using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Fargos.EternityDrops
+namespace Talid.Content.Fargos.EternityDrops
 {
     [AutoloadEquip(EquipType.Neck)]
     public class ConstellationWeaverScarf : ModItem
@@ -51,7 +49,7 @@ namespace DestroyerTest.Content.Fargos.EternityDrops
                 }
                 else
                 {
-                    if (DestroyerTestMod.ConstellationKeybind.JustPressed)
+                    if (TalidMod.ConstellationKeybind.JustPressed)
                     {
                         SoundEngine.PlaySound(SoundID.DD2_GhastlyGlaivePierce);
                         Projectile.NewProjectile(Player.GetSource_FromThis(), Player.Center, Vector2.Zero, ModContent.ProjectileType<ConstellationSpawner>(), 0, 0, Player.whoAmI);

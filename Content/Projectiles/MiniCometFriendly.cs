@@ -1,19 +1,17 @@
-using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using ReLogic.Content;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class MiniCometFriendly : ModProjectile, IHomingProjectile
     {
@@ -92,7 +90,7 @@ namespace DestroyerTest.Content.Projectiles
             Lighting.AddLight(Projectile.Center, ColorLib.StellarFire1.ToVector3() * 0.2f);
 
         }
-     
+
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(ModContent.BuffType<GalantineBurn>(), 300);

@@ -1,12 +1,9 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class MythrilVisage : ModItem

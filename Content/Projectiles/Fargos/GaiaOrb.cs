@@ -1,12 +1,12 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Fargos
+namespace Talid.Content.Projectiles.Fargos
 {
     [JITWhenModsEnabled(DTCrossMod.FargosSoulsName)]
     public class GaiaOrb : ModProjectile

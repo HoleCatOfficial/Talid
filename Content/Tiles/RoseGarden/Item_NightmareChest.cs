@@ -1,7 +1,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Item_NightmareChest : ModItem
     {

@@ -1,11 +1,5 @@
 ﻿
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome.RiftDesertResources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
-using DestroyerTest.Content.RiftBiome.RiftTundraResources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -13,7 +7,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiomeSpread
+namespace Talid.Content.RiftBiomeSpread
 {
     public class RiftSolution : ModItem
     {
@@ -37,7 +31,7 @@ namespace DestroyerTest.Content.RiftBiomeSpread
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
             DTConfig cfg = ModContent.GetInstance<DTConfig>();
-            var RW = Language.GetText("Mods.DestroyerTest.Items.RiftSolution.RiftWarning");
+            var RW = Language.GetText("Mods.Talid.Items.RiftSolution.RiftWarning");
             var riftTip = new TooltipLine(Mod, "Rift Warning", RW.Value) { OverrideColor = ColorLib.Rift };
             tooltips.Add(riftTip);
         }

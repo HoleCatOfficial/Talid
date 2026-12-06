@@ -1,18 +1,10 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using GlowmaskHelper.Content;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class HellDisc : ModItem
     {
@@ -53,8 +45,8 @@ namespace DestroyerTest.Content.ThrowerItems
             {
                 ThrowCount++;
             }
-            
-        
+
+
             Projectile proj = Projectile.NewProjectileDirect(source, position, velocity, type, damage, knockback, player.whoAmI);
             if (proj.ModProjectile is HellDiscThrown main)
             {
@@ -69,7 +61,7 @@ namespace DestroyerTest.Content.ThrowerItems
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
-            
+
             if (player.altFunctionUse != 2)
             {
                 type = ModContent.ProjectileType<HellDiscThrown>();
@@ -93,6 +85,6 @@ namespace DestroyerTest.Content.ThrowerItems
                 .AddIngredient<HellArmorScrap>(6)
                 .Register();
         }
-        
+
     }
 }

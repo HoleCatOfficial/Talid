@@ -1,14 +1,12 @@
 ﻿
 using System.IO;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Tiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class KenomaiciCrystal : ModItem
     {
@@ -69,7 +67,7 @@ namespace DestroyerTest.Content.Consumables
     public class HeliciteManaPlayer : ModPlayer
     {
         public int KCrystals = 0;
-        byte HeliciteManaSyncMSG = (byte)DestroyerTestMod.MessageType.HeliciteManaSync;
+        byte HeliciteManaSyncMSG = (byte)TalidMod.MessageType.HeliciteManaSync;
 
         public override void ModifyMaxStats(out StatModifier health, out StatModifier mana)
         {

@@ -1,15 +1,15 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
 using Microsoft.Xna.Framework;
+using Talid.Content.Buffs;
+using Talid.Content.Projectiles.Weapon.Magic;
 using Terraria;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.WyvernSoul
+namespace Talid.Content.Projectiles.WyvernSoul
 {
     public class WyvernSoulHead : ModProjectile
     {

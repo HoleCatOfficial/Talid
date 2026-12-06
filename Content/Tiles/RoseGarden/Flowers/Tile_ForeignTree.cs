@@ -8,7 +8,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden.Flowers
+namespace Talid.Content.Tiles.RoseGarden.Flowers
 {
     [AutoloadGlowmask]
     public class Tile_ForeignTree : ModTile
@@ -33,7 +33,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden.Flowers
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(110, 8, 149), Language.GetText("Mods.DestroyerTest.Garden.ForeignTreeMap"));
+            AddMapEntry(new Color(110, 8, 149), Language.GetText("Mods.Talid.Garden.ForeignTreeMap"));
 
             DustType = DustID.SpookyWood;
             MinPick = 300;

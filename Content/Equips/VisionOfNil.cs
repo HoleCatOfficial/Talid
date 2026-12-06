@@ -3,25 +3,19 @@ using CalamityEntropy;
 using CalamityEntropy.Content.Buffs;
 using CalamityEntropy.Content.Items;
 using CalamityEntropy.Content.Items.Accessories;
-using CalamityEntropy.Content.Particles;
 using CalamityEntropy.Content.Projectiles;
 using CalamityEntropy.Content.Rarities;
 using CalamityEntropy.Content.Tiles;
 using CalamityEntropy.Core.Weapons;
-using DestroyerTest.Common;
-using DestroyerTest.Common.NPC_Folder;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using GlowmaskHelper.Content;
-using InnoVault.PRT;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
 using OpusLib;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.NPC_Folder;
+using Talid.Content.Buffs;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -29,7 +23,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [JITWhenModsEnabled(DTCrossMod.CallOfVoidName)]
     [ExtendsFromMod(DTCrossMod.CallOfVoidName)]
@@ -56,7 +50,7 @@ namespace DestroyerTest.Content.Equips
             }
             Item.expertOnly = true;
             Item.expert = true;
-            
+
         }
 
         public bool Pet = true;

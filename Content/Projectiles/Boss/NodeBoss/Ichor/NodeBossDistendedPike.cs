@@ -1,6 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +9,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
+namespace Talid.Content.Projectiles.Boss.NodeBoss.Ichor
 {
     public class NodeBossDistendedPike : ModProjectile
     {
@@ -89,7 +87,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
 
             if (Timer == 1f) // first tick of dashing phase
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) with { PitchVariance = 0.4f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) with { PitchVariance = 0.4f });
                 Vector2 direction = (target.Center - Projectile.Center).SafeNormalize(Vector2.Zero);
                 Projectile.velocity = direction * 38f;
                 Projectile.netUpdate = true;
@@ -119,7 +117,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Impacts/IceImpact", 3) with { PitchVariance = 0.4f });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Impacts/IceImpact", 3) with { PitchVariance = 0.4f });
 
             LerpingBloomRingSharp Ring = new();
             Ring.Prepare(Projectile.Center, Vector2.Zero, ColorLib.IchorCrystalColorMap, 0.06f, 0.01f, 1f);
@@ -139,7 +137,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
 
     public class NodeBossDistendedPike2 : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/Boss/NodeBoss/Ichor/NodeBossDistendedPike";
+        public override string Texture => "Talid/Content/Projectiles/Boss/NodeBoss/Ichor/NodeBossDistendedPike";
         private enum AIState
         {
             Slowing,
@@ -213,7 +211,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
 
             if (Timer == 1f) // first tick of dashing phase
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) with { PitchVariance = 0.4f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) with { PitchVariance = 0.4f });
                 Vector2 direction = (target.Center - Projectile.Center).SafeNormalize(Vector2.Zero);
                 Projectile.velocity = direction * 38f;
                 Projectile.netUpdate = true;

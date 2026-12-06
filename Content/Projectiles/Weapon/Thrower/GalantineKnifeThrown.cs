@@ -1,8 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles.Stellar;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
 using GlowmaskHelper.Content;
 
 using Microsoft.Xna.Framework;
@@ -14,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     [AutoloadGlowmask]
     public class GalantineKnifeThrown : ModProjectile
@@ -141,7 +137,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StellarBow/StellarBowEmpoweredShoot", 3)
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StellarBow/StellarBowEmpoweredShoot", 3)
             {
                 PitchVariance = 0.4f,
                 MaxInstances = 0

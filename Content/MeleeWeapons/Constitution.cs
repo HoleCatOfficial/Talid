@@ -1,14 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
     public class Constitution : ModItem
     {

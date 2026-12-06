@@ -1,6 +1,4 @@
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class GhoulProjectile : ModProjectile
     {
@@ -42,7 +40,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
 
             SpriteBatch spriteBatch = Main.spriteBatch;
             DTUtils Utility = new DTUtils();
-            Asset<Texture2D> strip = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/GhoulStreak");
+            Asset<Texture2D> strip = ModContent.Request<Texture2D>("Talid/Content/Extras/GhoulStreak");
 
             Opus.StartSpriteBatchForTrails(spriteBatch, BlendState.AlphaBlend, SpriteSortMode.Immediate);
 

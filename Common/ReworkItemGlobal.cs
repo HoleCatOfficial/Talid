@@ -1,17 +1,14 @@
-﻿using DestroyerTest.Content.Buffs.Imbues;
-using DestroyerTest.Content.Projectiles.Vanilla;
-using DestroyerTest.Content.Scepter;
-using Microsoft.Xna.Framework.Graphics;
+﻿using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class ReworkItemGlobal : GlobalItem
     {
-        public static string VanillaOverridePath = "DestroyerTest/Content/Extras/VanillaTextures";
+        public static string VanillaOverridePath = "Talid/Content/Extras/VanillaTextures";
         public override void Load()
         {
 

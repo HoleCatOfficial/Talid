@@ -5,7 +5,7 @@ using Terraria.GameContent;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class MeleeScaleTooltip : GlobalItem
     {
@@ -19,7 +19,7 @@ namespace DestroyerTest.Common
         {
             if (DTUtils.isSpecialSwingSword[item.type])
             {
-                var ScaleText = Language.GetText("Mods.DestroyerTest.Tooltips.MeleeScaleTooltip").Format(DTUtils.TooltipScaleMult[item.type]);
+                var ScaleText = Language.GetText("Mods.Talid.Tooltips.MeleeScaleTooltip").Format(DTUtils.TooltipScaleMult[item.type]);
                 TooltipLine Line = new TooltipLine(Mod, "SpecialMeleeScale", ScaleText);
                 tooltips.Add(Line);
             }

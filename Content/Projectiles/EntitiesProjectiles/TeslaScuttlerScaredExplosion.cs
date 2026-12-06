@@ -1,11 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.EntitiesProjectiles
+namespace Talid.Content.Projectiles.EntitiesProjectiles
 {
     public class TeslaScuttlerScaredExplosion : ModProjectile
     {

@@ -1,9 +1,6 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Remnants;
 using Terraria;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class GalantineScroll : PreHardmodeScroll
     {

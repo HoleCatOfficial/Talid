@@ -7,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace DestroyerTest.Content.UI
+namespace Talid.Content.UI
 {
     public class PageReader : UIState
     {
@@ -57,7 +57,7 @@ namespace DestroyerTest.Content.UI
             pageNumberText.Left.Set(260f, 0f);
             panel.Append(pageNumberText);
 
-            nextButton = new UIImageButton(ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/ArrowRight"));
+            nextButton = new UIImageButton(ModContent.Request<Texture2D>("Talid/Content/Extras/ArrowRight"));
             nextButton.Width.Set(24f, 0f);
             nextButton.Height.Set(24f, 0f);
             nextButton.Left.Set(560f, 0f);
@@ -65,7 +65,7 @@ namespace DestroyerTest.Content.UI
             nextButton.OnLeftClick += NextPage;
             panel.Append(nextButton);
 
-            prevButton = new UIImageButton(ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/ArrowLeft"));
+            prevButton = new UIImageButton(ModContent.Request<Texture2D>("Talid/Content/Extras/ArrowLeft"));
             prevButton.Width.Set(24f, 0f);
             prevButton.Height.Set(24f, 0f);
             prevButton.Left.Set(10f, 0f);
@@ -73,7 +73,7 @@ namespace DestroyerTest.Content.UI
             prevButton.OnLeftClick += PrevPage;
             panel.Append(prevButton);
 
-            CloseButton = new UIImageButton(ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CloseButton"));
+            CloseButton = new UIImageButton(ModContent.Request<Texture2D>("Talid/Content/Extras/CloseButton"));
             CloseButton.Width.Set(24f, 0f);
             CloseButton.Height.Set(24f, 0f);
             CloseButton.Left.Set(8f, 0f);
@@ -104,7 +104,7 @@ namespace DestroyerTest.Content.UI
                 // Static page count: load each page by key
                 for (int i = 1; i <= pageCount.Value; i++)
                 {
-                    string localizationKey = $"Mods.DestroyerTest.BookText.{bookKey}.Page{i}";
+                    string localizationKey = $"Mods.Talid.BookText.{bookKey}.Page{i}";
                     if (Language.Exists(localizationKey))
                         pages.Add(Language.GetTextValue(localizationKey));
                     else
@@ -114,7 +114,7 @@ namespace DestroyerTest.Content.UI
             else
             {
                 // Dynamic: load all text and split
-                string localizationKey = $"Mods.DestroyerTest.BookText.{bookKey}";
+                string localizationKey = $"Mods.Talid.BookText.{bookKey}";
                 string rawText = Language.Exists(localizationKey) ? Language.GetTextValue(localizationKey) : "No content found.";
                 LoadText(rawText, maxCharsPerPage);
                 return;
@@ -278,7 +278,7 @@ namespace DestroyerTest.Content.UI
             int pageIndex = 1;
             while (true)
             {
-                string localizationKey = $"Mods.DestroyerTest.BookText.{bookKey}.Page{pageIndex}";
+                string localizationKey = $"Mods.Talid.BookText.{bookKey}.Page{pageIndex}";
                 if (!Language.Exists(localizationKey))
                     break;
 

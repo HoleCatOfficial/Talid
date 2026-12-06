@@ -2,7 +2,7 @@
 using Terraria.GameContent.ItemDropRules;
 using Terraria.Localization;
 
-namespace DestroyerTest.Common.DropRules
+namespace Talid.Common.DropRules
 {
     //See also
     //Example Drop Condition: https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/ItemDropRules/DropConditions/ExampleDropCondition.cs
@@ -16,7 +16,7 @@ namespace DestroyerTest.Common.DropRules
         public EvilBiomeDropRule(bool Crimson)
         {
             crimson = Crimson;
-            Description ??= Language.GetOrRegister("Mods.DestroyerTest.DropConditions.EvilBiome");
+            Description ??= Language.GetOrRegister("Mods.Talid.DropConditions.EvilBiome");
         }
 
         bool IItemDropRuleCondition.CanDrop(DropAttemptInfo info)

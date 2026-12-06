@@ -1,10 +1,10 @@
-﻿using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
+﻿using Talid.Content.Resources;
+using Talid.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.MalignantSet
+namespace Talid.Content.Equips.MalignantSet
 {
     [AutoloadEquip(EquipType.Body)]
     public class MalignantBodyArmor : ModItem

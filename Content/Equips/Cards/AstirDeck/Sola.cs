@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.AstirDeck
+namespace Talid.Content.Equips.Cards.AstirDeck
 {
     public class Sola : ModItem
     {

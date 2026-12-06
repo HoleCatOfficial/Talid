@@ -1,10 +1,4 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
 
 using Microsoft.Xna.Framework;
@@ -19,7 +13,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadGlowmask]
     public class ShadeHeart : ModItem
@@ -277,12 +271,12 @@ namespace DestroyerTest.Content.Equips
             {
                 if (Heart.Active && drawInfo.shadow == 0)
                 {
-                   
+
                 }
             }
 
         }
 
-       
+
     }
 }

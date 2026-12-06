@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Content.Resources;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.HellSet
+namespace Talid.Content.Equips.HellSet
 {
     [AutoloadEquip(EquipType.Body)]
     public class HellPlatemail : ModItem

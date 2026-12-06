@@ -1,10 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
+namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
 {
     public class SoulExplosion : ModProjectile
     {

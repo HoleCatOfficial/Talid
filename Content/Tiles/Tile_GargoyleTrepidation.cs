@@ -5,7 +5,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     // ExampleStatue shows off correctly using wiring to spawn items and NPC.
     // See StatueWorldGen to see how ExampleStatue is added as an option for naturally spawning statues during worldgen.

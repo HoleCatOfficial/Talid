@@ -1,6 +1,4 @@
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss
+namespace Talid.Content.Projectiles.Boss
 {
     public class TenebrisDart : ModProjectile
     {
@@ -99,7 +97,7 @@ namespace DestroyerTest.Content.Projectiles.Boss
                 {
                     if (!SoundFlag)
                     {
-                        SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ManaBurst") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.15f }, Projectile.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ManaBurst") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.15f }, Projectile.Center);
                         SoundFlag = true;
                     }
                     Projectile.velocity *= 1.2f;

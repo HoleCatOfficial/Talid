@@ -1,7 +1,4 @@
-using System;
 using System.Collections.Generic;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.Altar;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
@@ -10,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class MiscWorldGenSystem : ModSystem
     {
@@ -19,8 +16,8 @@ namespace DestroyerTest.Common.Systems
 
         public override void SetStaticDefaults()
         {
-            BeachGrassPassMessage = Language.GetText("Mods.DestroyerTest.WorldGen.BeachGrassPass");
-            AltarPassMessage = Language.GetText("Mods.DestroyerTest.WorldGen.AltarPass");
+            BeachGrassPassMessage = Language.GetText("Mods.Talid.WorldGen.BeachGrassPass");
+            AltarPassMessage = Language.GetText("Mods.Talid.WorldGen.AltarPass");
         }
 
         // 4. We use the ModifyWorldGenTasks method to tell the game the order that our world generation code should run
@@ -62,7 +59,7 @@ namespace DestroyerTest.Common.Systems
 
             for (int num153 = 5; num153 < Main.maxTilesX - 5; num153++)
             {
-                for (int num154 = 0; (double)num154 < Main.worldSurface + 20.0; num154++)
+                for (int num154 = 0; num154 < Main.worldSurface + 20.0; num154++)
                 {
                     if (Main.tile[num153, num154].HasTile && Main.tile[num153, num154].TileType == 60)
                     {
@@ -80,7 +77,7 @@ namespace DestroyerTest.Common.Systems
 
             for (int num155 = Main.maxTilesX - 5; num155 > 5; num155--)
             {
-                for (int num156 = 0; (double)num156 < Main.worldSurface + 20.0; num156++)
+                for (int num156 = 0; num156 < Main.worldSurface + 20.0; num156++)
                 {
                     if (Main.tile[num155, num156].HasTile && Main.tile[num155, num156].TileType == 60)
                     {
@@ -173,7 +170,7 @@ namespace DestroyerTest.Common.Systems
             }
         }
     }
-    
+
 
     public class AltarIslandPass : GenPass
     {

@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using Talid.Common;
+using Talid.Common.Systems;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class TCTitle : BossTitle
     {
@@ -25,18 +25,18 @@ namespace DestroyerTest.Content.Entities
 
         public override string MusicArtist()
         {
-            return Language.GetTextValue("Mods.DestroyerTest.Music.Author1");
+            return Language.GetTextValue("Mods.Talid.Music.Author1");
         }
 
         public override string MusicTitle()
         {
-            return Language.GetTextValue("Mods.DestroyerTest.Music.TenebrousConstruct");
+            return Language.GetTextValue("Mods.Talid.Music.TenebrousConstruct");
 
         }
 
         public override string Name()
         {
-            return Language.GetTextValue("Mods.DestroyerTest.NPCs.TenebrousConstruct.Fables.Name");
+            return Language.GetTextValue("Mods.Talid.NPCs.TenebrousConstruct.Fables.Name");
         }
 
         public override Color TextAbberationColor1()
@@ -56,12 +56,12 @@ namespace DestroyerTest.Content.Entities
 
         public override string Title()
         {
-            return Language.GetTextValue("Mods.DestroyerTest.NPCs.TenebrousConstruct.Fables.Title");
+            return Language.GetTextValue("Mods.Talid.NPCs.TenebrousConstruct.Fables.Title");
         }
     }
     public class TenebrousConstructSpawn : ModNPC
     {
-        public override string Texture => "DestroyerTest/Content/Entities/TenebrousConstruct";
+        public override string Texture => "Talid/Content/Entities/TenebrousConstruct";
         public static List<string> Dialogue;
         public readonly int NumDialogueLines = 6;
 
@@ -95,7 +95,7 @@ namespace DestroyerTest.Content.Entities
 
             for (int i = 0; i < 5; i++)
             {
-                Dialogue.Add(Language.GetTextValue($"Mods.DestroyerTest.NPCs.TenebrousConstruct.SpawnDialogue{i}"));
+                Dialogue.Add(Language.GetTextValue($"Mods.Talid.NPCs.TenebrousConstruct.SpawnDialogue{i}"));
             }
         }
 
@@ -131,8 +131,8 @@ namespace DestroyerTest.Content.Entities
                 return true;
             }
 
-            Asset<Texture2D> WingLeft = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructWingLeft");
-            Asset<Texture2D> WingRight = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructWingRight");
+            Asset<Texture2D> WingLeft = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructWingLeft");
+            Asset<Texture2D> WingRight = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructWingRight");
 
             Vector2 originLeft = new Vector2(WingLeft.Width(), WingLeft.Height() / 2);
             Main.EntitySpriteDraw(
@@ -199,7 +199,7 @@ namespace DestroyerTest.Content.Entities
             }
         }
 
-        SoundStyle Roar = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Stun", 5)
+        SoundStyle Roar = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Stun", 5)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0,

@@ -8,7 +8,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles.Comaceratic
+namespace Talid.Content.Particles.Comaceratic
 {
     public class ComaceraticParticle : BaseParticle<ComaceraticParticle>
     {
@@ -55,7 +55,7 @@ namespace DestroyerTest.Content.Particles.Comaceratic
         {
             Opus.StartSpriteBatchWithBlending(spriteBatch, BlendState.AlphaBlend, SpriteSortMode.Immediate);
 
-            Texture2D texture = ModContent.Request<Texture2D>($"DestroyerTest/Content/Particles/Comaceratic/ComaceraticParticle{variant}").Value;
+            Texture2D texture = ModContent.Request<Texture2D>($"Talid/Content/Particles/Comaceratic/ComaceraticParticle{variant}").Value;
             Vector2 origin = texture.Size() / 2f;
             spriteBatch.Draw(
                 texture,

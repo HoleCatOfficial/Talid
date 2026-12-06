@@ -2,22 +2,6 @@ using System;
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Consumables;
-using DestroyerTest.Content.Consumables.Flasks;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles.Stellar;
-using DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Content.Tiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -31,7 +15,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class ConstitutionDamageValues
     {
@@ -157,9 +141,9 @@ namespace DestroyerTest.Content.Entities
 
     public class ConstitutionSounds
     {
-        public static SoundStyle Shoot1 = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossShootStars3");
-        public static SoundStyle StellarVolley = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/StellarVolley");
-        public static SoundStyle WallWarn = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/CursedFlamesWarn");
+        public static SoundStyle Shoot1 = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossShootStars3");
+        public static SoundStyle StellarVolley = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/StellarVolley");
+        public static SoundStyle WallWarn = new SoundStyle("Talid/Assets/Audio/NightmareRose/CursedFlamesWarn");
         public static SoundStyle Teleport = DTAssetLib.SwordSounds.ConSwing;
         public static SoundStyle Dash = DTAssetLib.SwordSounds.MagicSwing;
 
@@ -168,7 +152,7 @@ namespace DestroyerTest.Content.Entities
     [AutoloadBossHead]
     public class ConstitutionBoss : ModNPC, IDrawPixelated
     {
-        public override string BossHeadTexture => "DestroyerTest/Content/Entities/ConstitutionBoss_Head_Boss";
+        public override string BossHeadTexture => "Talid/Content/Entities/ConstitutionBoss_Head_Boss";
         public override void SetStaticDefaults()
         {
             NPCID.Sets.CanHitPastShimmer[Type] = true;
@@ -196,17 +180,17 @@ namespace DestroyerTest.Content.Entities
             NPC.damage = 24;
             NPC.defense = 24;
 
-            if (!DestroyerTestMod.EternityIsActive)
+            if (!TalidMod.EternityIsActive)
             {
                 NPC.lifeMax = 6000;
                 NPC.defense = 20;
             }
-            if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
             {
                 NPC.lifeMax = 8000;
                 NPC.defense = 25;
             }
-            if (DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive)
             {
                 NPC.lifeMax = 10000;
                 NPC.defense = 30;
@@ -218,8 +202,8 @@ namespace DestroyerTest.Content.Entities
             }
 
 
-            NPC.HitSound = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossHit") with { PitchVariance = 1, MaxInstances = 100 };
-            NPC.DeathSound = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossKill") with { PitchVariance = 1, MaxInstances = 1, Volume = 8 };
+            NPC.HitSound = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossHit") with { PitchVariance = 1, MaxInstances = 100 };
+            NPC.DeathSound = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossKill") with { PitchVariance = 1, MaxInstances = 1, Volume = 8 };
             NPC.noGravity = true;
             NPC.lavaImmune = true;
             NPC.noTileCollide = true;
@@ -352,10 +336,10 @@ namespace DestroyerTest.Content.Entities
             ScrollingTextureSpine(leftSide, DTAssetLib.Streak(2, true), OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap) with { A = 0 } * 0.75f, spriteBatch, WO1, OuterWidth);
             ScrollingTextureSpine(rightSide, DTAssetLib.Streak(2, true), OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap) with { A = 0 } * 0.75f, spriteBatch, WO1, OuterWidth);
 
-            ScrollingTextureSpine(topSide, DTAssetLib.Streak(1, true),OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
-            ScrollingTextureSpine(bottomSide, DTAssetLib.Streak(1, true),OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
-            ScrollingTextureSpine(leftSide, DTAssetLib.Streak(1, true),OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
-            ScrollingTextureSpine(rightSide, DTAssetLib.Streak(1, true),OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
+            ScrollingTextureSpine(topSide, DTAssetLib.Streak(1, true), OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
+            ScrollingTextureSpine(bottomSide, DTAssetLib.Streak(1, true), OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
+            ScrollingTextureSpine(leftSide, DTAssetLib.Streak(1, true), OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
+            ScrollingTextureSpine(rightSide, DTAssetLib.Streak(1, true), OpusColorUtils.Pastel(OpusColorUtils.MultiLerp(Progress, ColorLib.StellarFireColormap), 0.6f) with { A = 0 }, spriteBatch, WO2, 0.2f);
 
         }
 
@@ -410,21 +394,21 @@ namespace DestroyerTest.Content.Entities
 
             AITimer++;
 
-            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
             {
                 NormalAI();
-                Music = MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/ConstitutionBoss");
+                Music = MusicLoader.GetMusicSlot("Talid/Assets/Music/ConstitutionBoss");
             }
 
-            if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive)
+            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive)
             {
                 EternityAI();
-                Music = MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/UnfinishedBoss2");
+                Music = MusicLoader.GetMusicSlot("Talid/Assets/Music/UnfinishedBoss2");
             }
-            if (DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive)
             {
                 EternityAI();
-                Music = MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/UnfinishedBoss2");
+                Music = MusicLoader.GetMusicSlot("Talid/Assets/Music/UnfinishedBoss2");
             }
 
 
@@ -554,7 +538,7 @@ namespace DestroyerTest.Content.Entities
                     {
                         SoundEngine.PlaySound(DTAssetLib.ScholarShieldSounds.Activate);
                         Opus.RadialSpreadProjectile(ModContent.ProjectileType<LightNeedle>(), 8, NPC.Center, ConstitutionDamageValues.EternityStarfuryCloneDamage(), 3, 6, offset: NPC.rotation);
-                        if (DestroyerTestMod.MasochistIsActive)
+                        if (TalidMod.MasochistIsActive)
                         {
                             Opus.RadialSpreadProjectile(ModContent.ProjectileType<LightNeedle>(), 8, new Vector2(ArenaCTR.X - 560, player.Center.Y), ConstitutionDamageValues.EternityStarfuryCloneDamage(), 3, 6, offset: NPC.rotation);
                         }
@@ -1223,7 +1207,7 @@ namespace DestroyerTest.Content.Entities
                     SoundEngine.PlaySound(DTAssetLib.Impacts.MagicBeep);
 
                     Opus.RingSpreadProjectile(ModContent.ProjectileType<LightNeedle>(), 2, player.MountedCenter, 200, ConstitutionDamageValues.EternityStarfuryCloneDamage(), 8, 8);
-                    if (DestroyerTestMod.MasochistIsActive)
+                    if (TalidMod.MasochistIsActive)
                     {
                         Opus.RingSpreadProjectile(ModContent.ProjectileType<LightNeedle>(), 2, player.MountedCenter, 300, ConstitutionDamageValues.EternityStarfuryCloneDamage(), 8, 10);
                     }
@@ -1308,7 +1292,7 @@ namespace DestroyerTest.Content.Entities
                     // commit to a direction
                     NPC.velocity = chargeDirection * (chargeSpeed * 2.4f);
 
-                    if (!DestroyerTestMod.MasochistIsActive)
+                    if (!TalidMod.MasochistIsActive)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, -NPC.velocity * 0.5f, ModContent.ProjectileType<LightNeedle>(), ConstitutionDamageValues.DashSlashDamage(), 0f);
                     }

@@ -1,11 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -14,7 +7,7 @@ using Terraria.ModLoader;
 
 
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public class RiftBroadsword : ModItem, IRechargeFunctionality
     {

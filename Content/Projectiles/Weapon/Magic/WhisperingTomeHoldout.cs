@@ -1,6 +1,4 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Magic;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using ReLogic.Utilities;
@@ -9,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class WhisperingTomeHoldout : ModProjectile
     {
@@ -53,7 +51,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
         }
 
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/LaserLoop1")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/LaserLoop1")
         {
             MaxInstances = 0,
             Volume = 0.5f,

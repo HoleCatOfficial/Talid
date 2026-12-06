@@ -2,9 +2,6 @@
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -15,7 +12,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class QuiverOfDuality : ModItem
     {

@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftTundraResources
+namespace Talid.Content.RiftBiome.RiftTundraResources
 {
     public class Item_RiftIce : ModItem
     {

@@ -1,12 +1,11 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.Graphics.Renderers;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class ShockwaveExplosionParticle : BloomRingSharp
     {

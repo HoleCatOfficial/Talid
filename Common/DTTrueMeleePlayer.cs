@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class DTTrueMeleePlayer : ModPlayer
     {
@@ -82,7 +82,7 @@ namespace DestroyerTest.Common
                 }
             }
 
-            
+
         }
     }
 }

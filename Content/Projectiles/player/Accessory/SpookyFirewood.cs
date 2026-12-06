@@ -8,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class SpookyFirewood : ModProjectile
     {
@@ -107,7 +107,7 @@ namespace DestroyerTest.Content.Projectiles.player.Accessory
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/NodeExplode"), Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/NodeExplode"), Projectile.Center);
             Opus.RadialSpreadProjectileRandom(FireVariants[Main.rand.Next(FireVariants.Length)], Main.rand.Next(8, 13), Projectile.Center, Projectile.damage / 2, 5, 10);
         }
     }

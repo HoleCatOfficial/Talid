@@ -1,12 +1,9 @@
-﻿using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Tiles.Altar;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BossSummons
+namespace Talid.Content.BossSummons
 {
     public class DivineWell : ModItem
     {
@@ -40,7 +37,7 @@ namespace DestroyerTest.Content.BossSummons
 
         public override bool CanUseItem(Player player)
         {
-            return (!NPC.AnyNPCs(ModContent.NPCType<WyvernCorpseHead>()) && (DestroyerTestMod.EternityIsActive ? !player.dead : true)) && player.ownedProjectileCounts[ModContent.ProjectileType<DivineWellProjectile>()] < 1;
+            return (!NPC.AnyNPCs(ModContent.NPCType<WyvernCorpseHead>()) && (TalidMod.EternityIsActive ? !player.dead : true)) && player.ownedProjectileCounts[ModContent.ProjectileType<DivineWellProjectile>()] < 1;
         }
 
         public override bool? UseItem(Player player)

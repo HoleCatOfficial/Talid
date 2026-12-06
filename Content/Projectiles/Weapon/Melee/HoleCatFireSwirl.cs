@@ -1,7 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,12 +8,12 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class HoleCatFireSwirl : ModProjectile
     {
 
-        public SoundStyle Fire = new SoundStyle("DestroyerTest/Assets/Audio/FlameImpact1") with { MaxInstances = 0 };
+        public SoundStyle Fire = new SoundStyle("Talid/Assets/Audio/FlameImpact1") with { MaxInstances = 0 };
         public override void SetStaticDefaults()
         {
         }

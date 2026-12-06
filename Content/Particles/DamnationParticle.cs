@@ -1,7 +1,6 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +10,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class DamnationParticle : BaseParticle<DamnationParticle>
     {
@@ -23,7 +22,7 @@ namespace DestroyerTest.Content.Particles
         public float scale = 0f;
         int LifeTime = 0;
         int MaxLifetime = 120;
-        Asset<Texture2D> Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/DamnationParticle");
+        Asset<Texture2D> Tex = ModContent.Request<Texture2D>("Talid/Content/Particles/DamnationParticle");
 
         public static DamnationParticle Create(Vector2 Position, Vector2 Velocity, float Scale, int LifeTime, PixelLayer Layer)
         {

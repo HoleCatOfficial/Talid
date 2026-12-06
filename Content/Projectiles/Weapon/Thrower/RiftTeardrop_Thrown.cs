@@ -1,14 +1,13 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Dusts;
-
 using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Dusts;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class RiftTeardrop_Thrown : ModProjectile, IHomingProjectile, IStickyProjectile
     {
@@ -93,7 +92,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle($"DestroyerTest/Assets/Audio/RiftMaker_Boom"), Projectile.position);
+            SoundEngine.PlaySound(new SoundStyle($"Talid/Assets/Audio/RiftMaker_Boom"), Projectile.position);
             Vector2 usePos = Projectile.position;
             Vector2 rotationVector = (Projectile.rotation - MathHelper.ToRadians(90f)).ToRotationVector2();
             usePos += rotationVector * 16f;

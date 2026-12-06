@@ -1,7 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -9,7 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     public class InfectedScepter : ScepterItem
     {
@@ -39,7 +35,7 @@ namespace DestroyerTest.Content.Scepter
             ThrowID = ModContent.ProjectileType<InfectedScepterThrown>();
 
             // Optional: change sounds
-            ShootSound = new SoundStyle("DestroyerTest/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) { MaxInstances = 0, PitchVariance = 0.5f };
+            ShootSound = new SoundStyle("Talid/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) { MaxInstances = 0, PitchVariance = 0.5f };
             ThrowSound = SoundID.Item169;
 
             // Refresh defaults after overriding values

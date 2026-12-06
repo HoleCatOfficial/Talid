@@ -1,6 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class GodGougerThrown : ModProjectile
     {
@@ -57,7 +54,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(ModContent.BuffType<SoulErosion>(), 600);
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TPHit") with { MaxInstances = 0, PitchVariance = 0.2f, Pitch = -0.8f }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TPHit") with { MaxInstances = 0, PitchVariance = 0.2f, Pitch = -0.8f }, Projectile.Center);
 
             Projectile.NewProjectile(Projectile.GetSource_Death(), target.Center, -Projectile.velocity.RotatedBy(0.5f), ModContent.ProjectileType<GodGougerMiniPink>(), Projectile.damage / 2, 10, Projectile.owner);
             Projectile.NewProjectile(Projectile.GetSource_Death(), target.Center, -Projectile.velocity.RotatedBy(-0.5f), ModContent.ProjectileType<GodGougerMiniTeal>(), Projectile.damage / 2, 10, Projectile.owner);

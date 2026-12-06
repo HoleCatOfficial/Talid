@@ -1,5 +1,3 @@
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -8,7 +6,7 @@ using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class InfectedGrimoire : ModItem
     {
@@ -21,7 +19,7 @@ namespace DestroyerTest.Content.Magic
             Item.DefaultToStaff(ProjectileID.PurificationPowder, 20, 10, 8);
             Item.width = 34;
             Item.height = 38;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/GoliathPhantomHit") with
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/GoliathPhantomHit") with
             {
                 Volume = 0.9f,
                 PitchVariance = 0.2f,

@@ -3,17 +3,16 @@ using System;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
 using BreadLibrary.Core.Verlet;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class ConstantineScytheProjectile : BaseBroadswordProjectile
     {
@@ -64,8 +63,8 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         void RibbonDraw()
         {
-            Texture2D MainTex = ModContent.Request<Texture2D>("DestroyerTest/Content/Projectiles/Weapon/Melee/ConstantineScytheString").Value;
-            Texture2D EndTex = ModContent.Request<Texture2D>("DestroyerTest/Content/Projectiles/Weapon/Melee/ConstantineScytheBead").Value;
+            Texture2D MainTex = ModContent.Request<Texture2D>("Talid/Content/Projectiles/Weapon/Melee/ConstantineScytheString").Value;
+            Texture2D EndTex = ModContent.Request<Texture2D>("Talid/Content/Projectiles/Weapon/Melee/ConstantineScytheBead").Value;
 
             float EndRot = Ribbon.Positions[Ribbon.Positions.Length - 1].AngleTo(Ribbon.Positions[Ribbon.Positions.Length - 2]) + MathHelper.PiOver2;
             int segmentCount = Ribbon.Positions.Length;

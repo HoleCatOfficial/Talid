@@ -1,8 +1,5 @@
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles.Stellar;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -12,7 +9,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
+namespace Talid.Content.Projectiles.Boss.ConstitutionBoss
 {
     public class ConstitutionStarHostile : ModProjectile
     {
@@ -69,7 +66,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
             return false;
         }
 
-        public SoundStyle Chase = new SoundStyle($"DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionStar/Chase") { PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle Chase = new SoundStyle($"Talid/Assets/Audio/ConstitutionBoss/ConstitutionStar/Chase") { PitchVariance = 1f, MaxInstances = 0 };
 
         public bool Flag1 = false;
         public int HomingTime = 60;
@@ -224,7 +221,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
             }
             else
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
 
             }
         }
@@ -344,7 +341,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
             }
             else
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
 
             }
         }

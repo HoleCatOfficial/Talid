@@ -1,9 +1,9 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Magic.StarWand;
+﻿using Talid.Content.Projectiles.Weapon.Magic.StarWand;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class ManaWand : ModItem
     {

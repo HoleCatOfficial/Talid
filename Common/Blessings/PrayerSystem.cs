@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -14,7 +10,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Blessings
+namespace Talid.Common.Blessings
 {
     public class PrayerSystem : ModSystem
     {
@@ -503,7 +499,7 @@ namespace DestroyerTest.Common.Blessings
     {
         //Constant values kind of piss me off, but they have their use cases, and TECHNICALLY :nerd:, you SHOULD be making things constant if you don't plan on ever changing their value.
         //I, for a long time, confused the functionality of const and readonly. readonly is slightly different from what it says on the tin.
-        public const string CommonBM_Key = "Mods.DestroyerTest.Blessings";
+        public const string CommonBM_Key = "Mods.Talid.Blessings";
 
         //Regen Blessings
         public static Blessing RadiantHeart;

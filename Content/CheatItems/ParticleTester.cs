@@ -1,10 +1,9 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles.PotionFlowers;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.CheatItems
+namespace Talid.Content.CheatItems
 {
     public class ParticleTester : ModItem
     {

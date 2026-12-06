@@ -1,11 +1,10 @@
-using DestroyerTest.Content.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Graphics.Effects;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     //Uses Calamity Mod's Astral Sky Setup
     public class WyvernCorpseSky : CustomSky

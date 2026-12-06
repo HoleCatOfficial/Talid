@@ -1,13 +1,10 @@
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class Dread : ModItem
     {
@@ -22,7 +19,7 @@ namespace DestroyerTest.Content.RangedItems
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
 
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/NightmareRose/CursedFlameShoot")
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/NightmareRose/CursedFlameShoot")
             {
                 Volume = 0.9f,
                 PitchVariance = 0.2f,

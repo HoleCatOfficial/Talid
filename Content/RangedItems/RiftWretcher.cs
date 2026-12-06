@@ -1,16 +1,15 @@
-using DestroyerTest.Content.Projectiles.Weapon.Ranged;
-using DestroyerTest.Content.Resources;
-
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
+using Talid.Content.Projectiles.Weapon.Ranged;
+using Talid.Content.Resources;
+using Talid.Content.RiftArsenal;
+using Talid.Content.Tiles.RiftConfigurator;
+using Talid.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class RiftWretcher : RechargeItem
     {
@@ -25,7 +24,7 @@ namespace DestroyerTest.Content.RangedItems
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
 
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/HSZap")
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/HSZap")
             {
                 Volume = 0.6f,
                 PitchVariance = 0.4f,

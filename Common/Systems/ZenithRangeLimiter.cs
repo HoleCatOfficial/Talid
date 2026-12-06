@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using OpusLib;
@@ -9,7 +8,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class ZenithRangeLimiter : ModSystem
     {
@@ -124,7 +123,7 @@ namespace DestroyerTest.Common.Systems
         {
             if (entity.type == ItemID.Zenith)
             {
-                entity.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/ZenithSound") { PitchVariance = 0.4f, MaxInstances = 0 };
+                entity.UseSound = new SoundStyle("Talid/Assets/Audio/SwordSounds/ZenithSound") { PitchVariance = 0.4f, MaxInstances = 0 };
             }
         }
 

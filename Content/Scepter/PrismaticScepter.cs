@@ -1,12 +1,9 @@
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter.ElementalShots;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     public class PrismaticScepter : ScepterItem
     {

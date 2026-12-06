@@ -1,10 +1,9 @@
-using DestroyerTest.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
+namespace Talid.Content.RiftBiome.RiftDesertResources
 {
     // ExampleSand is a sand tile. Sand tiles are unique in how they cascade down. 
     // When a sand tile determines that no tile is below it, it destroys itself and spawns a falling projectile (ExampleSandBallFallingProjectile) in its place.

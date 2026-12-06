@@ -3,20 +3,20 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter.DiscordScepter.Power
+namespace Talid.Content.Projectiles.Weapon.Scepter.DiscordScepter.Power
 {
     public class FusionSplittingDart : ModProjectile, IDrawPixelated, IHomingProjectile
     {

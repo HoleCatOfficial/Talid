@@ -1,10 +1,9 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity
+namespace Talid.Rarity
 {
     public class HeliciteRarity : ModRarity
     {

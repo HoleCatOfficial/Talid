@@ -7,7 +7,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Tile_GardenUndergroundLock : ModTile
     {
@@ -57,7 +57,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
             Tile tileIndex = Main.tile[i, j];
             if (player.HeldItem.type == ItemID.GoldenKey)
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardOpen"));
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HopeScabbardOpen"));
                 KillMultiTile(i, j, tileIndex.TileFrameX, tileIndex.TileFrameY);
                 return true;
             }

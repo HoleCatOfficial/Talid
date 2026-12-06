@@ -1,16 +1,4 @@
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Ammunitions;
-using DestroyerTest.Content.Consumables;
-using DestroyerTest.Content.Consumables.Flasks;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.MeleeWeapons.AncientSword;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Content.Tiles;
+using Talid.Content.Entities;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -18,7 +6,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.NPC_Folder
+namespace Talid.Common.NPC_Folder
 {
     /*
     __/\\\________/\\\______/\\\_        
@@ -304,7 +292,7 @@ namespace DestroyerTest.Common.NPC_Folder
                 UpdateDivinePlayers();
                 if (!DownedBossSystem.downedCultistBoss && (DTCrossMod.RemnantsIsLoaded || !WorldGen.crimson))
                 {
-                    SoundStyle TenebrisSpawn = new SoundStyle("DestroyerTest/Assets/Audio/TenebrisSpawn");
+                    SoundStyle TenebrisSpawn = new SoundStyle("Talid/Assets/Audio/TenebrisSpawn");
                     if (Main.dedServ == false)
                     {
                         SoundEngine.PlaySound(TenebrisSpawn);

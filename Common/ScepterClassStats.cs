@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     /// <summary>
 	/// All the stats that are editable for the <b>Scepter Damage</b> class.

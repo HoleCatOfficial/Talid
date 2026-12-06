@@ -1,16 +1,13 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.CheatItems
+namespace Talid.Content.CheatItems
 {
     public class DivineServantLevelReset : ModItem
     {
-        public override string Texture => "DestroyerTest/Content/BossSummons/DivineWell";
+        public override string Texture => "Talid/Content/BossSummons/DivineWell";
         public override void SetDefaults()
         {
             Item.UseSound = DTAssetLib.TileMine.Altar;

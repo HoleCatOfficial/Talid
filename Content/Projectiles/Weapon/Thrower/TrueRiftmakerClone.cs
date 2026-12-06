@@ -1,16 +1,16 @@
 ﻿using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.ThrowerItems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.ThrowerItems;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class TrueRiftmakerClone : ModProjectile, IHomingProjectile
     {

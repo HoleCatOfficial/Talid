@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.Utilities;
 
-namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
+namespace Talid.Content.RiftBiome.RiftDesertResources
 {
     // See ExampleMod/Common/Systems/MusicLoadingSystem for an explanation on music.
     public class Tile_RiftSandstormMusicBox : ModTile

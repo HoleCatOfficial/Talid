@@ -1,7 +1,3 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -10,7 +6,7 @@ using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class ConstantineMask : ModItem

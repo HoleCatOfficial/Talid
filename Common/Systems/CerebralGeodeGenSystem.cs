@@ -1,17 +1,17 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.Cards;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.Walls;
-using DestroyerTest.Content.Tools;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Content.Equips;
+using Talid.Content.Equips.Cards;
+using Talid.Content.Equips.ScepterAccessories;
+using Talid.Content.Magic;
+using Talid.Content.MeleeWeapons;
+using Talid.Content.Tiles;
+using Talid.Content.Tiles.Walls;
+using Talid.Content.Tools;
 using Terraria;
 using Terraria.ID;
 using Terraria.IO;
@@ -20,7 +20,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.WorldBuilding;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public enum CerebralGeodeType
     {
@@ -62,7 +62,7 @@ namespace DestroyerTest.Common.Systems
 
         public override void SetStaticDefaults()
         {
-            GeodePassMessage = Language.GetText("Mods.DestroyerTest.WorldGen.CerebralGeodes");
+            GeodePassMessage = Language.GetText("Mods.Talid.WorldGen.CerebralGeodes");
 
             if (DTCrossMod.CalamityIsLoaded)
             {
@@ -322,7 +322,7 @@ namespace DestroyerTest.Common.Systems
 
         protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
         {
-            progress.Message = Language.GetTextValue("Mods.DestroyerTest.WorldGen.CerebralGeodes.PassMessage");
+            progress.Message = Language.GetTextValue("Mods.Talid.WorldGen.CerebralGeodes.PassMessage");
 
 
 

@@ -1,16 +1,13 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Fargos;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Rarity.Scepter;
 using FargowiltasSouls.Content.Items.Weapons.Challengers;
-using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Content.Projectiles.Fargos;
+using Talid.Content.Scepter;
+using Talid.Rarity.Scepter;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Fargos.Scepter
+namespace Talid.Content.Fargos.Scepter
 {
     [ExtendsFromMod(DTCrossMod.FargosSoulsName)]
     [JITWhenModsEnabled(DTCrossMod.FargosSoulsName)]

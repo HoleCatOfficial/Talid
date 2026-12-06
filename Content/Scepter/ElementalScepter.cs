@@ -1,10 +1,5 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter.ElementalShots;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -13,7 +8,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     public class ElementalScepter : ScepterItem
     {

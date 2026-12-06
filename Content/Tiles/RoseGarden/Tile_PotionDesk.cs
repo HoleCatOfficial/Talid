@@ -7,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Tile_PotionDesk : ModTile
     {
@@ -29,7 +29,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(162, 120, 92), Language.GetText("Mods.DestroyerTest.Garden.PotionTableMap"));
+            AddMapEntry(new Color(162, 120, 92), Language.GetText("Mods.Talid.Garden.PotionTableMap"));
 
             DustType = DustID.WoodFurniture;
         }

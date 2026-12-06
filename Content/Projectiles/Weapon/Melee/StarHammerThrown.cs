@@ -6,7 +6,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class StarHammerThrown : ModProjectile
     {
@@ -107,7 +107,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/EndemyImpact") with
+            SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/EndemyImpact") with
             {
                 PitchVariance = 0.5f
             };

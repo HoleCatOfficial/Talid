@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons;
-using Terraria;
+﻿using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class GlacialJabberAltProjectile : ModProjectile
     {

@@ -1,14 +1,10 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Projectiles.OrionCrossover;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.OrionCrossover
+namespace Talid.Content.OrionCrossover
 {
     public class Sabhati : ModItem
     {
@@ -32,7 +28,7 @@ namespace DestroyerTest.Content.OrionCrossover
         }
         public override void ModifyWeaponDamage(Player player, ref StatModifier damage)
         {
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 damage += 1.15f;
             }
@@ -40,11 +36,11 @@ namespace DestroyerTest.Content.OrionCrossover
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            string v = Language.GetTextValue("Mods.DestroyerTest.Items.Sabhati.EternityTooltip");
+            string v = Language.GetTextValue("Mods.Talid.Items.Sabhati.EternityTooltip");
             TooltipLine L = new TooltipLine(Mod, "EternityDamageMod", v);
             L.OverrideColor = ColorLib.StellarFireGradientLooping();
 
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 tooltips.Add(L);
             }

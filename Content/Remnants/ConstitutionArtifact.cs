@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Remnants
+namespace Talid.Content.Remnants
 {
     public class ConstitutionArtifact : ModItem
     {

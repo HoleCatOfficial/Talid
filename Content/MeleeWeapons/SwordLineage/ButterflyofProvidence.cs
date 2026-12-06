@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons.SwordLineage
+namespace Talid.Content.MeleeWeapons.SwordLineage
 {
 
     public class ButterflyofProvidence : ModItem

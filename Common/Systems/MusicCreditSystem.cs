@@ -18,7 +18,7 @@ public class MusicCreditSystem : ModSystem
         if (mouseTextIndex != -1)
         {
             layers.Insert(mouseTextIndex, new LegacyGameInterfaceLayer(
-                "DestroyerTest: Music Credit",
+                "Talid: Music Credit",
                 delegate
                 {
                     if (ShowCredit)

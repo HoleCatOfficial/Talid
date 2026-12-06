@@ -1,6 +1,5 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -8,7 +7,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class BlessingParticle : BaseParticle<BlessingParticle>
     {
@@ -69,7 +68,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
         {
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/BlessingParticle").Value;
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Particles/BlessingParticle").Value;
 
             Color c()
             {

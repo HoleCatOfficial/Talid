@@ -1,4 +1,3 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -7,7 +6,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
+namespace Talid.Content.Projectiles.Boss.ConstitutionBoss
 {
     public class StarfuryClone : ModProjectile
     {
@@ -82,7 +81,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
 
             if (Timer == 1f) // first tick of dashing phase
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/RiftDash") with { PitchVariance = 0.4f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/RiftDash") with { PitchVariance = 0.4f });
                 Vector2 direction = (target.Center - Projectile.Center).SafeNormalize(Vector2.Zero);
                 Projectile.velocity = direction * 16f;
                 Projectile.netUpdate = true;

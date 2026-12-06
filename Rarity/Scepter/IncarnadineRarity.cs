@@ -2,7 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity.Scepter
+namespace Talid.Rarity.Scepter
 {
     /// <summary>
     /// The final rarity for the scepter class, covering most post-moonlord scepter gear.

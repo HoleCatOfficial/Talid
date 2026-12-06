@@ -2,13 +2,12 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles.PotionFlowers;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class PotionProfile
     {
@@ -24,7 +23,7 @@ namespace DestroyerTest.Common
     }
     public class PotionFlowerPlayer : ModPlayer
     {
-        public static SoundStyle HealSound = new SoundStyle("DestroyerTest/Assets/Audio/PotionFlowerHeal") { MaxInstances = 3, PitchVariance = 0.7f };
+        public static SoundStyle HealSound = new SoundStyle("Talid/Assets/Audio/PotionFlowerHeal") { MaxInstances = 3, PitchVariance = 0.7f };
         public static void RegisterPotion(PotionProfile potion)
         {
             PotionFlowerPlayer player = ModContent.GetInstance<PotionFlowerPlayer>();
@@ -43,7 +42,7 @@ namespace DestroyerTest.Common
             new PotionProfile("HoneyFin", ItemID.Honeyfin, 120),
             new PotionProfile("GreaterHealing", ItemID.GreaterHealingPotion, 150),
             new PotionProfile("SuperHealing", ItemID.SuperHealingPotion, 200),
-            
+
         };
 
         public override void SetStaticDefaults()

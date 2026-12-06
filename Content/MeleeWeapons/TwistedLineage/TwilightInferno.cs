@@ -1,12 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.Resources;
 using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons.TwistedLineage
+namespace Talid.Content.MeleeWeapons.TwistedLineage
 {
     [AutoloadGlowmask]
     public class TwilightInferno : ModItem

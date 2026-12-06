@@ -1,7 +1,4 @@
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
+namespace Talid.Content.Projectiles.AmmoProjectiles
 {
     public class HeliciteRoundProjectile : ModProjectile
     {
@@ -65,7 +62,7 @@ namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
             Lighting.AddLight(Projectile.Center, color.ToVector3());
 
             Scl = Opus.Sine(0.8f, 0.4f, 0.6f);
-          
+
             Projectile.rotation = Projectile.velocity.ToRotation();
         }
 

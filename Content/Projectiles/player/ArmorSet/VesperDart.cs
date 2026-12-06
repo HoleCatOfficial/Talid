@@ -1,5 +1,4 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -8,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.ArmorSet
+namespace Talid.Content.Projectiles.player.ArmorSet
 {
     /// <summary>
     /// Multipurpose Projectile.

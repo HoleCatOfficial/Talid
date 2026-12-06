@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.HellSet
+namespace Talid.Content.Equips.HellSet
 {
     [AutoloadEquip(EquipType.Head)]
     public class HellKnighthelm : ModItem

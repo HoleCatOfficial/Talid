@@ -1,9 +1,5 @@
 
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -12,7 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class DarkVesselSkull : ModItem
@@ -59,7 +55,7 @@ namespace DestroyerTest.Content.Equips
                 if (player.TryGetModPlayer<DarkVesselSummoner>(out var summoner))
                 {
                     summoner.Active = true;
-                    player.setBonus = Language.GetTextValue("Mods.DestroyerTest.Items.DarkVesselSkull.SummonerBonus");
+                    player.setBonus = Language.GetTextValue("Mods.Talid.Items.DarkVesselSkull.SummonerBonus");
                 }
             }
             if (Sentry)
@@ -67,9 +63,14 @@ namespace DestroyerTest.Content.Equips
                 if (player.TryGetModPlayer<DarkVesselSentry>(out var sentry))
                 {
                     sentry.Active = true;
-                    player.setBonus = Language.GetTextValue("Mods.DestroyerTest.Items.DarkVesselSkull.SentryBonus");
+                    player.setBonus = Language.GetTextValue("Mods.Talid.Items.DarkVesselSkull.SentryBonus");
                 }
             }
+        }
+
+        public override void UpdateEquip(Player player)
+        {
+
         }
 
         public override void AddRecipes()

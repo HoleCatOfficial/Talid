@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.Walls
+namespace Talid.Content.Tiles.Walls
 {
     public class Item_DreamstoneBrickWall : ModItem
     {

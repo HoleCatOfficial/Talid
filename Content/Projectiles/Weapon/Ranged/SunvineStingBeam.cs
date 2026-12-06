@@ -1,6 +1,4 @@
 ﻿using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +7,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
+namespace Talid.Content.Projectiles.Weapon.Ranged
 {
     public class SunvineStingBeam : ModProjectile
     {

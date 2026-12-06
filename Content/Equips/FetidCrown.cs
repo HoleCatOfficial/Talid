@@ -1,8 +1,5 @@
 ﻿
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -14,7 +11,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Face)]
     public class FetidCrown : ModItem
@@ -149,10 +146,10 @@ namespace DestroyerTest.Content.Equips
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
             TooltipLine OffensiveTitle = new TooltipLine(Mod, "OffensiveTitle", "--Offense Mode--");
-            TooltipLine OffensiveTooltip = new TooltipLine(Mod, "OffensiveTooltip", Language.GetTextValue("Mods.DestroyerTest.Items.FetidCrown.TooltipOffensive"));
+            TooltipLine OffensiveTooltip = new TooltipLine(Mod, "OffensiveTooltip", Language.GetTextValue("Mods.Talid.Items.FetidCrown.TooltipOffensive"));
 
             TooltipLine DefensiveTitle = new TooltipLine(Mod, "DefensiveTitle", "--Defense Mode--");
-            TooltipLine DefensiveTooltip = new TooltipLine(Mod, "DefensiveTooltip", Language.GetTextValue("Mods.DestroyerTest.Items.FetidCrown.TooltipDefensive"));
+            TooltipLine DefensiveTooltip = new TooltipLine(Mod, "DefensiveTooltip", Language.GetTextValue("Mods.Talid.Items.FetidCrown.TooltipDefensive"));
 
             if (Offensive)
             {

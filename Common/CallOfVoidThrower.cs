@@ -1,13 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Configuration;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     [JITWhenModsEnabled(DTCrossMod.CallOfVoidName)]
     [ExtendsFromMod(DTCrossMod.CallOfVoidName)]
@@ -67,7 +63,7 @@ namespace DestroyerTest.Common
                 }
             }
 
-        
+
         }
     }
 

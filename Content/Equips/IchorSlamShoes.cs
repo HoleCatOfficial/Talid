@@ -1,5 +1,4 @@
 ﻿using BreadLibrary.Core.Utilities;
-using DestroyerTest.Content.Projectiles.player.Accessory;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
@@ -7,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class IchorSlamShoes : ModItem
     {
@@ -60,7 +59,7 @@ namespace DestroyerTest.Content.Equips
             {
                 if (Sound)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ChimeIn"));
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ChimeIn"));
                     Sound = false;
                 }
                 if (grounded && player.velocity.Y > 1f && SlamCooldown <= 0)

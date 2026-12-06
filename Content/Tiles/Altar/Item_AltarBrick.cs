@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.Altar
+namespace Talid.Content.Tiles.Altar
 {
     public class Item_AltarBrick : ModItem
     {

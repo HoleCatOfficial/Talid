@@ -1,16 +1,12 @@
 ﻿
 using System;
-using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Equips.ScepterAccessories;
 using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.GravityStone
+namespace Talid.Content.Equips.GravityStone
 {
     public class LesserGravityStone : ModItem
     {

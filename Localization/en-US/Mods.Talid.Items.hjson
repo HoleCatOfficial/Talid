@@ -3946,15 +3946,15 @@ ElementalScepter: {
 		'''
 		Shoots three shots at a time.
 		They can vary from the following types:
-		[i:DestroyerTest/EmberCane] A hellfire shot,
-		[i:DestroyerTest/FrostScepter] A frostburn shot,
-		[i:DestroyerTest/ThunderScepter] An Electric shot.
-		[i:DestroyerTest/NatureScepter] A venom shot,
-		[i:DestroyerTest/ShadowScepter] A shadowflame shot,
-		[i:DestroyerTest/StellarFoxScepter] A galantine burn shot,
-		[i:DestroyerTest/RiftScepter] A Heliouric Shot,
-		[i:DestroyerTest/InfectedScepter] A Cursed Flame shot,
-		[i:DestroyerTest/InfectedScepter] An Ichor shot
+		[i:Talid/EmberCane] A hellfire shot,
+		[i:Talid/FrostScepter] A frostburn shot,
+		[i:Talid/ThunderScepter] An Electric shot.
+		[i:Talid/NatureScepter] A venom shot,
+		[i:Talid/ShadowScepter] A shadowflame shot,
+		[i:Talid/StellarFoxScepter] A galantine burn shot,
+		[i:Talid/RiftScepter] A Heliouric Shot,
+		[i:Talid/InfectedScepter] A Cursed Flame shot,
+		[i:Talid/InfectedScepter] An Ichor shot
 		All shots will inflict their respective debuff.
 		The thrown scepter has a larger, sweeping hitbox that doesnt affect tile collision.
 		The thrown scepter also releases shimmering sparks that home in on enemies after a brief pause.
@@ -3974,7 +3974,7 @@ PendantofUnity: {
 InfectedPendant: {
 	Tooltip:
 		'''
-		You have a chance to release [i:DestroyerTest/VisceraPendant] Enchanted Blood and [i:DestroyerTest/DetritizedPendant] Tiny Eaters when throwing a scepter.
+		You have a chance to release [i:Talid/VisceraPendant] Enchanted Blood and [i:Talid/DetritizedPendant] Tiny Eaters when throwing a scepter.
 		13% increased Scepter Critical Strike Chance.
 		'''
 	DisplayName: Infected Pendant
@@ -3993,11 +3993,11 @@ ElementalPendant: {
 		Increases Scepter Class armor penetration by 15.
 		You have a 50% chance to release Terra Bolts and/or Terra Eaters when throwing a scepter.
 		Scepter Class projectiles will inflict the following debuffs on top of whatever Imbue you currently have.
-		[i:DestroyerTest/InfectedPendant] Cursed Flames,
-		[i:DestroyerTest/InfectedPendant] Ichor,
-		[i:DestroyerTest/FrigidPendant] Frostbite,
-		[i:DestroyerTest/SmolderingPendant] Hellfire
-		[i:DestroyerTest/HelicitePendant] Daylight Overload
+		[i:Talid/InfectedPendant] Cursed Flames,
+		[i:Talid/InfectedPendant] Ichor,
+		[i:Talid/FrigidPendant] Frostbite,
+		[i:Talid/SmolderingPendant] Hellfire
+		[i:Talid/HelicitePendant] Daylight Overload
 
 		'Elemental harmony, now hung from your neck!'
 		'''
@@ -5026,7 +5026,7 @@ ReanimationBow: {
 	DisplayName: Bow of Silencing
 	Tooltip:
 		'''
-		Using [i:DestroyerTest/SpiritArrow] Hushed Arrows allows you to 'silence' undead enemies, dealing area-of-effect damage to other undead.
+		Using [i:Talid/SpiritArrow] Hushed Arrows allows you to 'silence' undead enemies, dealing area-of-effect damage to other undead.
 		'The undead make wonderful peons, for their lifeless bodies are void of any meaningful resistance or consciousness.'
 		'''
 }
@@ -5611,12 +5611,12 @@ CaveDeck: {
 	Tooltip:
 		'''
 		In the heat of the Hellforge, much like the Origin, Terraria's material layers fuse together.
-		Combines the effects of [i:DestroyerTest/Instinct] [c/a6f244:Instinct], [i:DestroyerTest/Expedition] [c/837023:Expedition], [i:DestroyerTest/Depths] [c/1c1627:Depths], and [i:DestroyerTest/Fallen] [c/b04024:Fallen].
-		[i:DestroyerTest/Instinct] You get a dodge on a cooldown.
-		[i:DestroyerTest/Expedition] 22% faster pick speed.
-		[i:DestroyerTest/Expedition] 10% movement speed.
-		[i:DestroyerTest/Depths] You build up heat in hot areas that increases damage but decreases defense.
-		[i:DestroyerTest/Fallen] Increased Melee Scale
+		Combines the effects of [i:Talid/Instinct] [c/a6f244:Instinct], [i:Talid/Expedition] [c/837023:Expedition], [i:Talid/Depths] [c/1c1627:Depths], and [i:Talid/Fallen] [c/b04024:Fallen].
+		[i:Talid/Instinct] You get a dodge on a cooldown.
+		[i:Talid/Expedition] 22% faster pick speed.
+		[i:Talid/Expedition] 10% movement speed.
+		[i:Talid/Depths] You build up heat in hot areas that increases damage but decreases defense.
+		[i:Talid/Fallen] Increased Melee Scale
 		'''
 }
 
@@ -5961,18 +5961,18 @@ VisionOfNil: {
 	DisplayName: Vision Of Nil
 	Tooltip:
 		'''
-		Combines and enhances the effects of the [i:DestroyerTest/ShadeHeart], the [i:CalamityEntropy/ThiefsPocketwatchOfEclipse] Eclipse Pocketwatch, the [i:DestroyerTest/HematoidVisage] Hematoid Visage, and the [i:4006] Stalkers Quiver.
-		[i:DestroyerTest/ShadeHeart][i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 21% increased damage 
-		[i:DestroyerTest/ShadeHeart] Attacks ignore 30 points of enemy defense.
-		[i:DestroyerTest/ShadeHeart] Grants immunity to Shimmering Flames and Void Touched.
-		[i:DestroyerTest/ShadeHeart] 17% reduced incoming damage.
-		[i:DestroyerTest/ShadeHeart] You emit light and get a pet that doesn't consume pet slots.
-		[i:DestroyerTest/ShadeHeart] When damaged you release bursts of homing Void Stars.
-		[i:DestroyerTest/ShadeHeart] Minions inflict Void Touched and have a chance to create bursts of homing Void Stars when hitting an enemy.
-		[i:DestroyerTest/ShadeHeart] Massively boosted natural life regen.
+		Combines and enhances the effects of the [i:Talid/ShadeHeart], the [i:CalamityEntropy/ThiefsPocketwatchOfEclipse] Eclipse Pocketwatch, the [i:Talid/HematoidVisage] Hematoid Visage, and the [i:4006] Stalkers Quiver.
+		[i:Talid/ShadeHeart][i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 21% increased damage 
+		[i:Talid/ShadeHeart] Attacks ignore 30 points of enemy defense.
+		[i:Talid/ShadeHeart] Grants immunity to Shimmering Flames and Void Touched.
+		[i:Talid/ShadeHeart] 17% reduced incoming damage.
+		[i:Talid/ShadeHeart] You emit light and get a pet that doesn't consume pet slots.
+		[i:Talid/ShadeHeart] When damaged you release bursts of homing Void Stars.
+		[i:Talid/ShadeHeart] Minions inflict Void Touched and have a chance to create bursts of homing Void Stars when hitting an enemy.
+		[i:Talid/ShadeHeart] Massively boosted natural life regen.
 		[i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 20% increased ultimate charge rate.
 		[i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 15% increased damage during a Solar Eclipse.
-		[i:DestroyerTest/HematoidVisage] Thrower and Ranged proejctiles have a chance to create bursts of homing Void Stars when hitting an enemy.
+		[i:Talid/HematoidVisage] Thrower and Ranged proejctiles have a chance to create bursts of homing Void Stars when hitting an enemy.
 		[i:4006] Arrows inflict Void Touched.
 		[i:4006] Reduced aggro.
 		You are surrounded by void clouds.

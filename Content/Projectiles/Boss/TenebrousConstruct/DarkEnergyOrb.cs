@@ -1,7 +1,5 @@
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -9,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
+namespace Talid.Content.Projectiles.Boss.TenebrousConstruct
 {
     public class DarkEnergyOrb : ModProjectile
     {

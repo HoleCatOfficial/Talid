@@ -1,14 +1,10 @@
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     public class GhoulishScepter : ScepterItem
     {
@@ -38,7 +34,7 @@ namespace DestroyerTest.Content.Scepter
             ThrowID = ModContent.ProjectileType<GhoulishScepterThrown>();
 
             // Optional: change sounds
-            ShootSound = new SoundStyle("DestroyerTest/Assets/Audio/GhoulishScepter/Ghost", 6) with
+            ShootSound = new SoundStyle("Talid/Assets/Audio/GhoulishScepter/Ghost", 6) with
             {
                 PitchVariance = 1.0f
             }; ;

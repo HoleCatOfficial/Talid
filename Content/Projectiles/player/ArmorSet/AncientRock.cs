@@ -1,4 +1,3 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -6,7 +5,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.ArmorSet
+namespace Talid.Content.Projectiles.player.ArmorSet
 {
     public class AncientRock : ModProjectile
     {

@@ -3,9 +3,6 @@ using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Utilities;
 using BreadLibrary.Core.Verlet;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -17,7 +14,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class BloodGazer : ModNPC, IDrawPixelated
     {
@@ -36,7 +33,7 @@ namespace DestroyerTest.Content.Entities
         {
             Banner = Type;
             BannerItem = Mod.Find<ModItem>("Item_BloodGazerBanner").Type;
-            Hand = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/GazerHand");
+            Hand = ModContent.Request<Texture2D>("Talid/Content/Extras/GazerHand");
         }
         public override void SetDefaults()
         {
@@ -82,7 +79,7 @@ namespace DestroyerTest.Content.Entities
                 return;
             }
 
-            var tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/GazerHandRope").Value;
+            var tex = ModContent.Request<Texture2D>("Talid/Content/Extras/GazerHandRope").Value;
 
 
             int segmentCount = Rope.Positions.Length;
@@ -207,7 +204,7 @@ namespace DestroyerTest.Content.Entities
             UpdateHands();
             Timer++;
 
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 EternityHandTimer++;
                 if (EternityHandTimer % 300 == 0)

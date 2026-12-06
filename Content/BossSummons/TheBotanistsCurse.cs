@@ -1,7 +1,3 @@
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -9,7 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BossSummons
+namespace Talid.Content.BossSummons
 {
     public class TheBotanistsCurse : ModItem
     {
@@ -83,7 +79,7 @@ namespace DestroyerTest.Content.BossSummons
 
             if (player.whoAmI == Main.myPlayer && player.altFunctionUse != 2)
             {
-                SoundStyle Summon = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/SoulSummon");
+                SoundStyle Summon = new SoundStyle("Talid/Assets/Audio/NightmareRose/SoulSummon");
                 SoundEngine.PlaySound(Summon, player.position);
 
                 int type = ModContent.NPCType<NightmareRoseBoss>();

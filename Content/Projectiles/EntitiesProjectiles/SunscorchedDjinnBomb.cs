@@ -1,6 +1,4 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +7,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.EntitiesProjectiles
+namespace Talid.Content.Projectiles.EntitiesProjectiles
 {
     public class SunscorchedDjinnBomb : ModProjectile
     {

@@ -1,8 +1,7 @@
-using DestroyerTest.Content.Projectiles.Pets;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class TenebrousSlingerPetBuff : ModBuff
     {

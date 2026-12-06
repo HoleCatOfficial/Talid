@@ -1,18 +1,13 @@
 
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Comaceratic;
-using DestroyerTest.Content.Particles.Stellar;
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class WeaponImbuePlayer : ModPlayer
     {
@@ -48,7 +43,7 @@ namespace DestroyerTest.Common
         {
             int time;
 
-            if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+            if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                 time = 60 * 35;
             else
                 time = 60 * 20;

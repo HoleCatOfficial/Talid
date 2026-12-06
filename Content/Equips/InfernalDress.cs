@@ -1,8 +1,5 @@
 
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Body)]
     [AutoloadGlowmask]
@@ -82,7 +79,7 @@ namespace DestroyerTest.Content.Equips
 
             if (player.legs == EquipLoader.GetEquipSlot(Mod, "InfernalDress", EquipType.Legs))
             {
-                Texture2D glowTex = ModContent.Request<Texture2D>("DestroyerTest/Content/Equips/InfernalDress_Legs_Highlight").Value;
+                Texture2D glowTex = ModContent.Request<Texture2D>("Talid/Content/Equips/InfernalDress_Legs_Highlight").Value;
                 Rectangle frame = player.legFrame;
                 Vector2 position = drawInfo.Position - Main.screenPosition + player.legPosition + new Vector2(player.width / 2, player.height / 2);
 

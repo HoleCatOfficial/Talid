@@ -64,7 +64,7 @@ RiftSwordBuff: {
 }
 
 NightbringerDuoBuff: {
-	Description: Mods.DestroyerTest.Buffs.NightbringerDuoBuff.Description
+	Description: Mods.Talid.Buffs.NightbringerDuoBuff.Description
 	DisplayName: Nightbringer Duo Buff
 }
 
@@ -290,7 +290,7 @@ WeaponImbueMud: {
 
 InsurgentBoost: {
 	DisplayName: Insurgent Boost
-	Description: Mods.DestroyerTest.Buffs.InsurgentBoost.Description
+	Description: Mods.Talid.Buffs.InsurgentBoost.Description
 }
 
 HallowedSlimesBuff: {

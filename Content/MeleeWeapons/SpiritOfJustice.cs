@@ -1,14 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
     [AutoloadGlowmask]
     public class SpiritOfJustice : ModItem

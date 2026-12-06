@@ -6,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Assets.Menu.V1
+namespace Talid.Assets.Menu.V1
 {
     public class Version1Title : ModMenu
     {
@@ -17,12 +17,12 @@ namespace DestroyerTest.Assets.Menu.V1
 
         public override void Load()
         {
-            BackgroundTextureLoader.AddBackgroundTexture(Mod, "DestroyerTest/Assets/Textures/Backgrounds/ConstitutionProgressionFar");
-            sunTexture = ModContent.Request<Texture2D>($"DestroyerTest/Assets/Textures/Backgrounds/DTV1Sun");
-            moonTexture = ModContent.Request<Texture2D>($"DestroyerTest/Assets/Textures/Backgrounds/DTV1Sun");
+            BackgroundTextureLoader.AddBackgroundTexture(Mod, "Talid/Assets/Textures/Backgrounds/ConstitutionProgressionFar");
+            sunTexture = ModContent.Request<Texture2D>($"Talid/Assets/Textures/Backgrounds/DTV1Sun");
+            moonTexture = ModContent.Request<Texture2D>($"Talid/Assets/Textures/Backgrounds/DTV1Sun");
         }
 
-        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/Backgrounds/V1Logo");
+        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("Talid/Assets/Textures/Backgrounds/V1Logo");
 
         public override Asset<Texture2D> SunTexture => sunTexture;
 

@@ -1,12 +1,8 @@
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public class RiftThrowingKnife : ModItem, IRechargeFunctionality
     {

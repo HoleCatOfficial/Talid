@@ -1,7 +1,5 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
@@ -10,7 +8,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon.Sentry
+namespace Talid.Content.Projectiles.Weapon.Summon.Sentry
 {
     public class ShimmeringFireAura : ModProjectile
     {
@@ -68,7 +66,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Summon.Sentry
 
         public override bool PreDraw(ref Color lightColor)
         {
-            string Path = "DestroyerTest/Content/Projectiles/Weapon/Summon/Sentry";
+            string Path = "Talid/Content/Projectiles/Weapon/Summon/Sentry";
             Texture2D MainTex = ModContent.Request<Texture2D>(Path + "/ShimmeringFireAura1").Value;
             Texture2D BottomTex = ModContent.Request<Texture2D>(Path + "/ShimmeringFireAura2").Value;
 

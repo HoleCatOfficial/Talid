@@ -1,15 +1,15 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using ReLogic.Utilities;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class OnyxScepterThrown : ThrownScepter
     {
@@ -33,7 +33,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
             return base.PreDraw(ref lightColor);
         }
         public SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/ShadowflameAuraLoop")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/ShadowflameAuraLoop")
         {
             MaxInstances = 0,
             IsLooped = true,

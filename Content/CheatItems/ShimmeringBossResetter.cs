@@ -1,19 +1,16 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.CheatItems
+namespace Talid.Content.CheatItems
 {
     public class ShimmeringBossResetter : ModItem
     {
         public override void SetDefaults()
         {
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrisSpawn");
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/TenebrisSpawn");
             Item.width = 32; // The item texture's width.
             Item.height = 40; // The item texture's height.
 

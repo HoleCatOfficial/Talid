@@ -1,10 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -16,7 +11,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     class TEBit
     {
@@ -29,7 +24,7 @@ namespace DestroyerTest.Content.Entities
         {
             Master = master;
             Texture = ModContent.Request<Texture2D>(
-                "DestroyerTest/Content/Entities/TenebrisElementalBit"
+                "Talid/Content/Entities/TenebrisElementalBit"
             ).Value;
         }
     }
@@ -132,15 +127,15 @@ namespace DestroyerTest.Content.Entities
             {
                 case 0:
                     {
-                        return ModContent.Request<Texture2D>("DestroyerTest/Content/Entities/TenebrisElementalMagenta");
+                        return ModContent.Request<Texture2D>("Talid/Content/Entities/TenebrisElementalMagenta");
                     }
                 case 1:
                     {
-                        return ModContent.Request<Texture2D>("DestroyerTest/Content/Entities/TenebrisElementalBlue");
+                        return ModContent.Request<Texture2D>("Talid/Content/Entities/TenebrisElementalBlue");
                     }
                 case 2:
                     {
-                        return ModContent.Request<Texture2D>("DestroyerTest/Content/Entities/TenebrisElementalBeige");
+                        return ModContent.Request<Texture2D>("Talid/Content/Entities/TenebrisElementalBeige");
                     }
                 default:
                     {
@@ -161,7 +156,7 @@ namespace DestroyerTest.Content.Entities
             }
 
             Vector2[] OrbitalDrawPositions = Opus.GetEquidistantOrbitVectors(Amt, NPC.Center, Math.Abs(0.05f) * NPC.direction, 50);
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 OrbitalDrawPositions = Opus.GetEquidistantOrbitVectors(Amt, NPC.Center, Math.Abs(0.05f) * NPC.direction, Opus.Sine(30, 90, 0.01f));
             }
@@ -270,7 +265,7 @@ namespace DestroyerTest.Content.Entities
             Player player = Main.player[NPC.target];
             int Amt()
             {
-                if (!DestroyerTestMod.EternityIsActive)
+                if (!TalidMod.EternityIsActive)
                 {
                     if (Main.expertMode && !Main.masterMode)
                     {
@@ -295,7 +290,7 @@ namespace DestroyerTest.Content.Entities
             }
 
             Vector2[] OrbitalPositions = Opus.GetEquidistantOrbitVectors(Amt(), NPC.Center, Math.Abs(0.05f) * NPC.direction, 50);
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 OrbitalPositions = Opus.GetEquidistantOrbitVectors(Amt(), NPC.Center, Math.Abs(0.05f) * NPC.direction, Opus.Sine(50, 300, 0.01f));
             }
@@ -308,11 +303,11 @@ namespace DestroyerTest.Content.Entities
                 OwnedBits[i].Position = OrbitalPositions[i];
             }
 
-            if (!DestroyerTestMod.EternityIsActive)
+            if (!TalidMod.EternityIsActive)
             {
                 if (Main.GameUpdateCount % 240 == 0)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ChargeBreak") with { PitchVariance = 1f, Volume = 3f });
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ChargeBreak") with { PitchVariance = 1f, Volume = 3f });
 
                     for (int i = 0; i < Amt(); i++)
                     {

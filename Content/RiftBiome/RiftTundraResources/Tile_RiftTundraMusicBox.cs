@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.Utilities;
 
-namespace DestroyerTest.Content.RiftBiome.RiftTundraResources
+namespace Talid.Content.RiftBiome.RiftTundraResources
 {
     public class Tile_RiftTundraMusicBox : ModTile
     {

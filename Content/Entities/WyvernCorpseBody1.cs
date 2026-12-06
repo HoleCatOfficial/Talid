@@ -1,8 +1,5 @@
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -12,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class WyvernCorpseBody1 : ModNPC
     {
@@ -247,11 +244,11 @@ namespace DestroyerTest.Content.Entities
         {
             if (!flag)
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
 
-                    texture = NPC.GetMasoTexture("DestroyerTest/Content/Entities/MasoMode", "WyvernCorpseBody1");
-                    Glowtexture = NPC.GetMasoTexture("DestroyerTest/Content/Entities/MasoMode", "WyvernCorpseBody1");
+                    texture = NPC.GetMasoTexture("Talid/Content/Entities/MasoMode", "WyvernCorpseBody1");
+                    Glowtexture = NPC.GetMasoTexture("Talid/Content/Entities/MasoMode", "WyvernCorpseBody1");
                 }
                 else
                 {
@@ -345,7 +342,7 @@ namespace DestroyerTest.Content.Entities
                 return;
             }
 
-            if (!DestroyerTestMod.MasochistIsActive)
+            if (!TalidMod.MasochistIsActive)
             {
                 float Progress = Parent.life / (float)Parent.lifeMax;
 

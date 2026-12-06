@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Content.Entities;
 using SoulsBossRushMod.Content.Event;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     [JITWhenModsEnabled("SoulsBossRushMod")]
     [ExtendsFromMod("SoulsBossRushMod")]

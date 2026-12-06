@@ -1,9 +1,7 @@
-﻿using DestroyerTest.Content.Buffs;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class UmbralCowl : ModItem
     {

@@ -1,13 +1,13 @@
 
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
+using Talid.Common;
+using Talid.Content.Resources;
+using Talid.Rarity;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.RiftenDeck
+namespace Talid.Content.Equips.Cards.RiftenDeck
 {
     public class ShineShadeDeck : ModItem
     {
@@ -52,7 +52,7 @@ namespace DestroyerTest.Content.Equips.Cards.RiftenDeck
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            var shieldText = Language.GetText("Mods.DestroyerTest.ShieldPlayer.ShieldLine");
+            var shieldText = Language.GetText("Mods.Talid.ShieldPlayer.ShieldLine");
             tooltips.Add(new TooltipLine(Mod, "ShieldInfo", shieldText.Value));
         }
 

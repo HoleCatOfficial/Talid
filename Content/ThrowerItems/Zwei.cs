@@ -1,11 +1,10 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
 
     public class Zwei : ModItem
@@ -22,7 +21,7 @@ namespace DestroyerTest.Content.ThrowerItems
             Item.shoot = ModContent.ProjectileType<LightKnifeThrown>();
             Item.width = 34;
             Item.height = 72;
-            Item.UseSound = new SoundStyle("Destroyertest/Assets/Audio/SwordSounds/QuickSwing", 4) with { PitchVariance = 0.4f, MaxInstances = 0 };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/SwordSounds/QuickSwing", 4) with { PitchVariance = 0.4f, MaxInstances = 0 };
             Item.useAnimation = 15;
             Item.useTime = 15;
             Item.noUseGraphic = true;

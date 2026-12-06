@@ -1,14 +1,11 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Rarity;
-using OpusLib.Content.Helpers;
+﻿using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class RiftMaker : ModItem
     {
@@ -26,7 +23,7 @@ namespace DestroyerTest.Content.ThrowerItems
             Item.width = 92;
             Item.height = 92;
             Item.maxStack = 1;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/ZenithSound") { PitchVariance = 0.4f, MaxInstances = 0 };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/SwordSounds/ZenithSound") { PitchVariance = 0.4f, MaxInstances = 0 };
             Item.useAnimation = 120;
             Item.useTime = 120;
             Item.noUseGraphic = true;

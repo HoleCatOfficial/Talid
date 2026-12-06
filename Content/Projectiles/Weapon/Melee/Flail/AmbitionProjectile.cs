@@ -1,10 +1,6 @@
 using System;
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -16,12 +12,12 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
+namespace Talid.Content.Projectiles.Weapon.Melee.Flail
 {
     //See https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Content/Projectiles/ExampleAdvancedFlailProjectile.cs for the base code of this projectile, as all comments were removed.
     public class AmbitionProjectile : ModProjectile
     {
-        private const string ChainTexturePath = $"DestroyerTest/Content/Projectiles/Weapon/Melee/Flail/AmbitionChain";
+        private const string ChainTexturePath = $"Talid/Content/Projectiles/Weapon/Melee/Flail/AmbitionChain";
 
         private static Asset<Texture2D> chainTexture;
 

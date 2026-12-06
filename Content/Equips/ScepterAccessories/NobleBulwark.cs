@@ -1,12 +1,8 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     [AutoloadEquip(EquipType.Shield)]
     public class NobleBulwarkGold : ModItem

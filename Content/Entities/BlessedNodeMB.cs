@@ -4,17 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Content.Tools;
 
 
 using Microsoft.Xna.Framework;
@@ -31,13 +20,13 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
 
     [AutoloadBossHead]
     public class BlessedNodeMB : ModNPC
     {
-        public override string BossHeadTexture => "DestroyerTest/Content/Entities/BlessedNodeMB_Head_Boss";
+        public override string BossHeadTexture => "Talid/Content/Entities/BlessedNodeMB_Head_Boss";
         public override void SetStaticDefaults()
         {
             NPCID.Sets.CanHitPastShimmer[Type] = true;
@@ -61,8 +50,8 @@ namespace DestroyerTest.Content.Entities
             NPC.damage = 25;
             NPC.defense = 24;
             NPC.lifeMax = 45000;
-            NPC.HitSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeHit");
-            NPC.DeathSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeExplode");
+            NPC.HitSound = new SoundStyle("Talid/Assets/Audio/NodeHit");
+            NPC.DeathSound = new SoundStyle("Talid/Assets/Audio/NodeExplode");
             NPC.noGravity = true;
             NPC.lavaImmune = true;
             NPC.noTileCollide = true;
@@ -399,7 +388,7 @@ namespace DestroyerTest.Content.Entities
                         }
                         else
                         {
-                            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                             {
                                 CurrentAttack = AttackState.SummonKnives;
                                 CrossCount = 0;
@@ -413,7 +402,7 @@ namespace DestroyerTest.Content.Entities
                             }
                         }
 
-                        if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && CrossCount >= 6 && EternCooldownTime <= 0)
+                        if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && CrossCount >= 6 && EternCooldownTime <= 0)
                         {
                             CurrentAttack = AttackState.SummonKnives;
                             CrossCount = 0;
@@ -424,7 +413,7 @@ namespace DestroyerTest.Content.Entities
                     {
 
 
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
                             KeepToPlayer(player.Center + new Vector2(0, -300));
                             if (KnifeCount < 6)
@@ -483,7 +472,7 @@ namespace DestroyerTest.Content.Entities
 
                             }
 
-                            if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && KnifeCount >= 10 && EternCooldownTime <= 0)
+                            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && KnifeCount >= 10 && EternCooldownTime <= 0)
                             {
                                 CurrentAttack = AttackState.Lasers;
                                 KnifeCount = 0;
@@ -493,7 +482,7 @@ namespace DestroyerTest.Content.Entities
                     }
                 case AttackState.Lasers:
                     {
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
                             NPC.velocity *= 0.8f;
 
@@ -503,7 +492,7 @@ namespace DestroyerTest.Content.Entities
                             {
                                 if (LaserWarnTimer == 119)
                                 {
-                                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasersCharge"), NPC.Center);
+                                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasersCharge"), NPC.Center);
                                 }
                                 if (LaserWarnTimer > 0)
                                 {
@@ -559,7 +548,7 @@ namespace DestroyerTest.Content.Entities
                     }
                 case AttackState.HallowBolts:
                     {
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
                             KeepToPlayer(player.Center + new Vector2(0, -300));
 
@@ -788,7 +777,7 @@ namespace DestroyerTest.Content.Entities
 
                 SoundEngine.PlaySound(DTAssetLib.Impacts.DarkMagicImpact);
 
-                if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                 {
 
                 }
@@ -870,7 +859,7 @@ namespace DestroyerTest.Content.Entities
         {
             SoundEngine.PlaySound(SoundID.Item9, target.Center);
 
-            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
             {
 
 
@@ -892,7 +881,7 @@ namespace DestroyerTest.Content.Entities
         Projectile[] LaserBurstCol;
         public void LaserBurst()
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasers"), NPC.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasers"), NPC.Center);
             LaserBurstCol = Opus.RadialSpreadProjectile(ModContent.ProjectileType<BlessedLaser>(), 6, NPC.Center, 50, 1, 0.005f, offset: LaserRotOffset);
 
             if (Main.expertMode && !Main.masterMode)

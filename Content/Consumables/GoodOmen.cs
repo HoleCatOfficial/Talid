@@ -1,10 +1,9 @@
-using DestroyerTest.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     // This file showcases how to create an item that increases the player's maximum health on use.
     // Within your ModPlayer, you need to save/load a count of usages. You also need to sync the data to other players.

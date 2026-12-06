@@ -1,8 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -11,7 +6,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     /// <summary>
     /// This file shows off a critter npc. The unique thing about critters is how you can catch them with a bug net.
@@ -69,14 +64,14 @@ namespace DestroyerTest.Content.Entities
             ]);
         }
 
-        SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/TPKill") // The sound played when the worm roars, can be overridden by the tail or body if desired
+        SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/TPKill") // The sound played when the worm roars, can be overridden by the tail or body if desired
         {
             Volume = 0.3f,
             PitchVariance = 1f,
             MaxInstances = 0
         };
 
-        SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/TPHit") // The sound played when the worm roars, can be overridden by the tail or body if desired
+        SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/TPHit") // The sound played when the worm roars, can be overridden by the tail or body if desired
         {
             Volume = 0.3f,
             PitchVariance = 1f,
@@ -182,7 +177,7 @@ namespace DestroyerTest.Content.Entities
                 NPC.ai[1]++;
                 if (NPC.ai[1] % 60 == 0) // Fire a projectile every second
                 {
-                    if (!DestroyerTestMod.EternityIsActive)
+                    if (!TalidMod.EternityIsActive)
                     {
                         Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.Center.DirectionTo(player.Center) * 10f, ModContent.ProjectileType<TenebrisFlamesHostile>(), 15, 1f);
                         SoundEngine.PlaySound(SoundID.Item20, NPC.position);

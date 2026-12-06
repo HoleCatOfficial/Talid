@@ -1,19 +1,19 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles.Stellar;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Content.Buffs;
+using Talid.Content.Particles.Stellar;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.OrionCrossover
+namespace Talid.Content.Projectiles.OrionCrossover
 {
     public class SabhatiSlash : SpinningSlash
     {
         public int UpDown => (int)Projectile.ai[0];
-        public override string Texture => "DestroyerTest/Content/Extras/144Slash";
+        public override string Texture => "Talid/Content/Extras/144Slash";
         public override void SetDefaults()
         {
             base.SetDefaults();

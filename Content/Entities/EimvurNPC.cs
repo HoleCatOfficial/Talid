@@ -1,9 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Consumables;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -15,7 +11,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.Utilities;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     // [AutoloadHead] and NPC.townNPC are extremely important and absolutely both necessary for any Town NPC to work at all.
     [AutoloadHead]
@@ -231,7 +227,7 @@ namespace DestroyerTest.Content.Entities
 
         Func<bool> P = () => WorldGen.crimson;
 
-        public Condition IsCrimson => new Condition(Language.GetText("Mods.DestroyerTest.NPCs.EimvurNPC.OnlyInCrimson"), P);
+        public Condition IsCrimson => new Condition(Language.GetText("Mods.Talid.NPCs.EimvurNPC.OnlyInCrimson"), P);
 
         public override void AddShops()
         {

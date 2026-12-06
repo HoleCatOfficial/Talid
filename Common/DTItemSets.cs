@@ -1,8 +1,7 @@
-using DestroyerTest.Content.MeleeWeapons;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     // This class demonstrates "custom ID sets". "Custom ID sets" are arrays indexed by content ids such as those seen in all the ID classes (ItemID.Sets, NPCID.Sets, ProjectileID.Sets, etc). This allows mods to easily implement content id-specific data.
     // These custom ID sets are registered with a key, giving them a public identity and making them "named ID sets".

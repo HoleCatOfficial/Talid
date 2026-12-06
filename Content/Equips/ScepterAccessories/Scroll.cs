@@ -1,16 +1,12 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.HellWeapons;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.player.Accessory;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -18,7 +14,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     /// <summary>
     /// If the base sell price values are never set, the base sell price defaults to 3 silver and 10 copper.
@@ -76,14 +72,14 @@ namespace DestroyerTest.Content.Equips.ScepterAccessories
                 // Negative luck reduces value based on difficulty
                 if (Main.expertMode) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, ExpertPenaltyModifier);
                 else if (Main.masterMode) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, MasterPenaltyModifier);
-                else if (DestroyerTestMod.EternityIsActive) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, EternityPenaltyModifier);
+                else if (TalidMod.EternityIsActive) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, EternityPenaltyModifier);
                 // Classic Mode with negative luck does nothing
             }
 
             // --- Difficulty modifiers (stacked on top of luck) ---
             if (Main.expertMode) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, ExpertValueModifier);
             if (Main.masterMode) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, MasterValueModifier);
-            if (DestroyerTestMod.EternityIsActive) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, EternityValueModifier);
+            if (TalidMod.EternityIsActive) MultiplyAmounts(ref copper, ref silver, ref gold, ref platinum, EternityValueModifier);
 
             // Apply final value
             Item.value = Item.buyPrice(platinum, gold, silver, copper);
@@ -547,7 +543,7 @@ namespace DestroyerTest.Content.Equips.ScepterAccessories
                         {
                             Vector2 target = Main.screenPosition + new Vector2(Main.mouseX, Main.mouseY);
                             float screenBottom = Main.screenPosition.Y + Main.screenHeight - 32f;
-                            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/HellSword", 3));
+                            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/SwordSounds/HellSword", 3));
                             for (int i = 0; i < 5; i++)
                             {
                                 float spread = MathHelper.Lerp(0f, Main.screenWidth, i / 4f);
@@ -896,7 +892,7 @@ namespace DestroyerTest.Content.Equips.ScepterAccessories
 
         bool ReleasedSpore = false;
 
-        public static SoundStyle PoisonScrollSound = new SoundStyle("DestroyerTest/Assets/Audio/PoisonVerseBurst") { PitchVariance = 0.3f, MaxInstances = 0 };
+        public static SoundStyle PoisonScrollSound = new SoundStyle("Talid/Assets/Audio/PoisonVerseBurst") { PitchVariance = 0.3f, MaxInstances = 0 };
         public void ThrownScepterOnReturn(ThrownScepter scepter)
         {
             Projectile projectile = scepter.Projectile;

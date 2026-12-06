@@ -1,4 +1,3 @@
-using DestroyerTest.Content.Entities;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;

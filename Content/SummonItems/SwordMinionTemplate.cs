@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +9,7 @@ using Terraria.GameContent.Drawing;
 using Terraria.Graphics;
 using Terraria.ID;
 using Terraria.ModLoader;
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     /// <summary>
     /// Covers basic behaviour for you. Parameters such as dimensions and scale are not covered.

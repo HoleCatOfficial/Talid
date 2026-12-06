@@ -1,15 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee.Flail;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons.Flails
+namespace Talid.Content.MeleeWeapons.Flails
 {
     public class CoronaBreaker : ModItem
     {
@@ -34,7 +29,7 @@ namespace DestroyerTest.Content.MeleeWeapons.Flails
             Item.noUseGraphic = true;
             Item.shoot = ModContent.ProjectileType<CoronaBreakerProjectile>();
             Item.shootSpeed = 12f;
-            Item.UseSound = DTAssetLib.SwordSounds.StandardSwing with { Pitch = 0.1f, PitchVariance = 0.5f};
+            Item.UseSound = DTAssetLib.SwordSounds.StandardSwing with { Pitch = 0.1f, PitchVariance = 0.5f };
             Item.rare = ModContent.RarityType<RiftRarity>();
             Item.value = Item.sellPrice(gold: 1, silver: 50);
             Item.DamageType = DamageClass.Melee;

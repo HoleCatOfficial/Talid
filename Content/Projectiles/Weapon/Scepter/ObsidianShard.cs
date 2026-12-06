@@ -1,7 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class ObsidianShard : ModProjectile
     {
@@ -43,7 +40,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TenebrousKatana/GoreSlice", 2) with { PitchVariance = 0.5f });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TenebrousKatana/GoreSlice", 2) with { PitchVariance = 0.5f });
             for (int i = 0; i < 5; i++)
             {
                 Dust.NewDustPerfect(target.Center, DustID.Blood, Projectile.velocity.RotatedByRandom(0.5f) * 0.5f, 0, default, 2f);

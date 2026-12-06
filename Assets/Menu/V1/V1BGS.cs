@@ -1,6 +1,6 @@
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Assets.Menu.V1
+namespace Talid.Assets.Menu.V1
 {
     public class V1BGS : ModSurfaceBackgroundStyle
     {

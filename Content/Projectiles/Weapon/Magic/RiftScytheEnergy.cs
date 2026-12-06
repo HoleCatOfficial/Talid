@@ -1,11 +1,10 @@
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class RiftScytheEnergy : ModProjectile
     {
@@ -76,7 +75,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            SoundStyle Break = new SoundStyle("DestroyerTest/Assets/Audio/TO_Break") with
+            SoundStyle Break = new SoundStyle("Talid/Assets/Audio/TO_Break") with
             {
                 PitchVariance = 0.5f
             };

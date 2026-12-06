@@ -1,11 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.AuraThiefSet
+namespace Talid.Content.Equips.AuraThiefSet
 {
     // The AutoloadEquip attribute automatically attaches an equip texture to this item.
     // Providing the EquipType.Head value here will result in TML expecting a X_Head.png file to be placed next to the item's main texture.
@@ -47,6 +44,11 @@ namespace DestroyerTest.Content.Equips.AuraThiefSet
             player.buffImmune[BuffID.Frostburn] = true;
             player.buffImmune[BuffID.Frozen] = true;
             player.buffImmune[BuffID.Chilled] = true;
+        }
+
+        public override void UpdateEquip(Player player)
+        {
+
         }
 
         public override void ArmorSetShadows(Player player)

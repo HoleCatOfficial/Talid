@@ -1,18 +1,18 @@
 
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Content.Buffs;
+using Talid.Content.MeleeWeapons;
+using Talid.Content.Particles;
+using Talid.Content.Resources;
+using Talid.Content.RiftBiome;
+using Talid.Content.SummonItems;
+using Talid.Content.Tiles.RiftConfigurator;
+using Talid.Content.Tiles.Riftplate;
+using Talid.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -20,7 +20,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     // This file contains all the code necessary for a minion
     // - ModItem - the weapon which you use to summon the minion with
@@ -76,7 +76,7 @@ namespace DestroyerTest.Content.RiftArsenal
             Item.useStyle = ItemUseStyleID.RaiseLamp; // how the player's arm moves when using the item
             Item.value = 18000;
             Item.rare = ModContent.RarityType<RiftRarity>(); // The rarity of the item
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/Rift_Katana_Hold") with
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/Rift_Katana_Hold") with
             {
                 Volume = 1.0f,
                 Pitch = 0.0f,
@@ -147,7 +147,7 @@ namespace DestroyerTest.Content.RiftArsenal
     public class RiftSwordMinion : SwordMinionTemplate
     {
 
-        public override string Texture => "DestroyerTest/Content/RiftArsenal/RiftBroadsword";
+        public override string Texture => "Talid/Content/RiftArsenal/RiftBroadsword";
 
         public bool PlayedSound = false;
 
@@ -217,7 +217,7 @@ namespace DestroyerTest.Content.RiftArsenal
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/RiftSwordGlowmaskColor").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Particles/RiftSwordGlowmaskColor").Value;
             Main.EntitySpriteDraw(
                 glowTexture,
                 Projectile.Center - Main.screenPosition,
@@ -254,8 +254,8 @@ namespace DestroyerTest.Content.RiftArsenal
             IdleDustType = DustID.FireworksRGB;
             DashDustType = DustID.FireworksRGB;
             TeleDustType = DustID.FireworksRGB;
-            TeleSound = new SoundStyle("DestroyerTest/Assets/Audio/RiftSwordMinionTeleport") with { MaxInstances = 0, PitchVariance = 2 };
-            DashSound = new SoundStyle("DestroyerTest/Assets/Audio/RSDash") with { MaxInstances = 0, PitchVariance = 2 };
+            TeleSound = new SoundStyle("Talid/Assets/Audio/RiftSwordMinionTeleport") with { MaxInstances = 0, PitchVariance = 2 };
+            DashSound = new SoundStyle("Talid/Assets/Audio/RSDash") with { MaxInstances = 0, PitchVariance = 2 };
             AfterImageColorless = true;
             AfterImageTinted = false;
             AfterImage = true;
@@ -306,7 +306,7 @@ namespace DestroyerTest.Content.RiftArsenal
             }
 
 
-            if (DestroyerTestMod.Config.MinionExtrasToggle == true && TargFlag == false)
+            if (TalidMod.Config.MinionExtrasToggle == true && TargFlag == false)
             {
                 Commentary(Main.player[Projectile.owner], null, false); // Call commentary for the minion, if needed. Pass in null for NPC to skip it.
             }
@@ -325,7 +325,7 @@ namespace DestroyerTest.Content.RiftArsenal
 
         private void PlayRadioINSound()
         {
-            SoundStyle RadioIN = new SoundStyle("DestroyerTest/Assets/Audio/RadioIN")
+            SoundStyle RadioIN = new SoundStyle("Talid/Assets/Audio/RadioIN")
             {
                 Volume = 0.15f
             };

@@ -1,11 +1,8 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Pets;
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class AmalgamatedFragments : ModItem
     {

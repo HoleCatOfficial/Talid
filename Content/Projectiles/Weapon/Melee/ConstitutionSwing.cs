@@ -1,24 +1,24 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Stellar;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Buffs;
+using Talid.Content.Particles;
+using Talid.Content.Particles.Stellar;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class ConstitutionSwing : BaseBroadswordProjectile
     {
-        public override string Texture => "DestroyerTest/Content/MeleeWeapons/Constitution";
+        public override string Texture => "Talid/Content/MeleeWeapons/Constitution";
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -57,8 +57,8 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         private void DrawSweepFX2()
         {
             Player player = Main.player[Projectile.owner];
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3").Value;
-            var TexH = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3Highlight").Value;
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash3").Value;
+            var TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash3Highlight").Value;
             float TexBasedMod = (Projectile.Size.Length() * 0.015f);
             float rOffset = 0f;
 

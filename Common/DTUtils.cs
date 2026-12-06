@@ -7,12 +7,6 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Stellar;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -20,6 +14,10 @@ using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
 using ReLogic.Content;
 using ReLogic.Graphics;
+using Talid.Content.Buffs;
+using Talid.Content.Entities;
+using Talid.Content.Particles;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
@@ -30,9 +28,9 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.UI.Chat;
 using Terraria.WorldBuilding;
-using static DestroyerTest.Common.Room;
+using static Talid.Common.Room;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class DTFlags : ModSystem
     {
@@ -81,7 +79,7 @@ namespace DestroyerTest.Common
 
         public override void Load()
         {
-            GameShaders.Misc["DrawBarrier"] = new MiscShaderData(ModContent.Request<Effect>("DestroyerTest/Assets/Effects/RadialBarrier"), "DrawBarrier");
+            GameShaders.Misc["DrawBarrier"] = new MiscShaderData(ModContent.Request<Effect>("Talid/Assets/Effects/RadialBarrier"), "DrawBarrier");
         }
 
         public override void PostSetupContent()
@@ -91,10 +89,10 @@ namespace DestroyerTest.Common
 
         public static string GetModNPCLocalizationEntry(ModNPC npc, int variant = 1)
         {
-            return Language.GetTextValue($"Mods.DestroyerTest.NPCs.{npc.Name}.BestiaryEntry{variant}");
+            return Language.GetTextValue($"Mods.Talid.NPCs.{npc.Name}.BestiaryEntry{variant}");
         }
 
-        public static string NoTexture = "DestroyerTest/Content/Extras/NoTexture";
+        public static string NoTexture = "Talid/Content/Extras/NoTexture";
         public static int[] TenebrisBuffImmunities;
 
         /// <summary>
@@ -150,14 +148,14 @@ namespace DestroyerTest.Common
             spriteBatch.Draw(barFrame, drawPos, null, Color.White * Opacity, 0f, barOrigin, barScale, 0f, 0f);
         }
 
-        public static void AddStrips(List<Common.ColoredVertex> List, List<Vector2> Vex, int Index, Vector2 off1, Vector2 off2, float Fade, Color CLR, float stripMotion = 0f)
+        public static void AddStrips(List<ColoredVertex> List, List<Vector2> Vex, int Index, Vector2 off1, Vector2 off2, float Fade, Color CLR, float stripMotion = 0f)
         {
-            List.Add(new Common.ColoredVertex(Vex[Index] - Main.screenPosition + off1, new Vector3(Fade - stripMotion, 1, 1), CLR));
-            List.Add(new Common.ColoredVertex(Vex[Index] - Main.screenPosition + off2, new Vector3(Fade - stripMotion, 0, 1), CLR));
+            List.Add(new ColoredVertex(Vex[Index] - Main.screenPosition + off1, new Vector3(Fade - stripMotion, 1, 1), CLR));
+            List.Add(new ColoredVertex(Vex[Index] - Main.screenPosition + off2, new Vector3(Fade - stripMotion, 0, 1), CLR));
         }
 
         public static void AddStrips_ArenaWalls(
-            List<Common.ColoredVertex> list,
+            List<ColoredVertex> list,
             List<Vector2> vex,
             int index,
             Vector2 off1,
@@ -165,12 +163,12 @@ namespace DestroyerTest.Common
             float u,
             Color clr)
         {
-            list.Add(new Common.ColoredVertex(
+            list.Add(new ColoredVertex(
                 vex[index] - Main.screenPosition + off1,
                 new Vector3(u, 0, 1),
                 clr));
 
-            list.Add(new Common.ColoredVertex(
+            list.Add(new ColoredVertex(
                 vex[index] - Main.screenPosition + off2,
                 new Vector3(u, 1, 1),
                 clr));
@@ -763,10 +761,10 @@ namespace DestroyerTest.Common
         }
 
         public static Func<bool> NightTimeConditionBool = () => !Main.dayTime;
-        public static Condition NightTimeCondition = new Condition("Mods.DestroyerTest.Conditions.NightTime", NightTimeConditionBool);
+        public static Condition NightTimeCondition = new Condition("Mods.Talid.Conditions.NightTime", NightTimeConditionBool);
 
         public static Func<bool> DayTimeConditionBool = () => Main.dayTime;
-        public static Condition DayTimeCondition = new Condition("Mods.DestroyerTest.Conditions.DayTime", DayTimeConditionBool);
+        public static Condition DayTimeCondition = new Condition("Mods.Talid.Conditions.DayTime", DayTimeConditionBool);
 
         public static int[] OwnedByBossNPC = ProjectileID.Sets.Factory.CreateNamedSet("OnwedByBossNPC").Description("When bosses of a given type despawn, instances of projectiles with types 'owned' by that type will be despawned instantly.").RegisterIntSet();
         public static Tuple<int[], int[]>[] InflictsDebuffs = ProjectileID.Sets.Factory.CreateNamedSet("InflictsDebuffs").Description("Used by Talid for easy infliction of modded debuffs by vanilla projectiles.").RegisterCustomSet<Tuple<int[], int[]>>(new Tuple<int[], int[]>([0], [0]));
@@ -925,7 +923,7 @@ namespace DestroyerTest.Common
 
         public static bool ArmorSetBonusKey(this Player player)
         {
-            return DestroyerTestMod.ArmorSetBonusHotKey.JustPressed;
+            return TalidMod.ArmorSetBonusHotKey.JustPressed;
         }
 
         public static Vector2 Clamp(this Vector2 v, float maxLength)
@@ -964,7 +962,7 @@ namespace DestroyerTest.Common
         {
             /*
             string itemInternal = item.Name;
-            string Key = $"Mods.DestroyerTest.Items.{itemInternal}.SetBonus";
+            string Key = $"Mods.Talid.Items.{itemInternal}.SetBonus";
             
             player.setBonus = Language.GetTextValue(Key);
             */
@@ -2351,7 +2349,7 @@ namespace DestroyerTest.Common
 
                 if (Positions.Count > 1)
                 {
-                    List<Common.ColoredVertex> ve = new List<Common.ColoredVertex>();
+                    List<ColoredVertex> ve = new List<ColoredVertex>();
 
                     for (int i = Positions.Count - 1; i > 0; i--)
                     {
@@ -2419,7 +2417,7 @@ namespace DestroyerTest.Common
 
                 if (Positions.Count > 1)
                 {
-                    List<Common.ColoredVertex> ve = new List<Common.ColoredVertex>();
+                    List<ColoredVertex> ve = new List<ColoredVertex>();
 
                     for (int i = Positions.Count - 1; i > 0; i--)
                     {
@@ -2494,7 +2492,7 @@ namespace DestroyerTest.Common
 
                 if (Positions.Count > 1)
                 {
-                    List<Common.ColoredVertex> ve = new List<Common.ColoredVertex>();
+                    List<ColoredVertex> ve = new List<ColoredVertex>();
 
                     for (int i = Positions.Count - 1; i > 0; i--)
                     {
@@ -2563,7 +2561,7 @@ namespace DestroyerTest.Common
 
                 if (Positions.Count > 1)
                 {
-                    List<Common.ColoredVertex> ve = new List<Common.ColoredVertex>();
+                    List<ColoredVertex> ve = new List<ColoredVertex>();
 
                     for (int i = Positions.Count - 1; i > 0; i--)
                     {

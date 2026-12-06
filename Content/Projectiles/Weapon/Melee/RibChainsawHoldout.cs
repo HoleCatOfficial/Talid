@@ -1,8 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -11,11 +7,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class RibChainsawHoldout : ModProjectile
     {
-        SoundStyle EnemySlice = new SoundStyle($"DestroyerTest/Assets/Audio/TenebrousKatana/GoreSlice", 2) with
+        SoundStyle EnemySlice = new SoundStyle($"Talid/Assets/Audio/TenebrousKatana/GoreSlice", 2) with
         {
             Volume = 1.0f,
             Pitch = 0.0f,
@@ -87,7 +83,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             SoundInterval--;
             if (SoundInterval <= 0)
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Chainsaw"), Projectile.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Chainsaw"), Projectile.Center);
                 SoundInterval = 20;
             }
 

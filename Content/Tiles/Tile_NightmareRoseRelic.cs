@@ -10,7 +10,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     // Common code for a Master Mode boss relic
     // Supports optional Item.placeStyle handling if you wish to add more relics but use the same tile type (then it would be wise to name this class something more generic like BossRelic)
@@ -26,10 +26,10 @@ namespace DestroyerTest.Content.Tiles
 
         // Every relic has its own extra floating part, should be 50x50. Optional: Expand this sheet if you want to add more, stacked vertically
         // If you do not use the Item.placeStyle approach, and you extend from this class, you can override this to point to a different texture
-        public virtual string RelicTextureName => "DestroyerTest/Content/Tiles/Tile_NightmareRoseRelic";
+        public virtual string RelicTextureName => "Talid/Content/Tiles/Tile_NightmareRoseRelic";
 
         // All relics use the same pedestal texture, this one is copied from vanilla
-        public override string Texture => "DestroyerTest/Content/Tiles/RelicPedestal";
+        public override string Texture => "Talid/Content/Tiles/RelicPedestal";
 
         public override void Load()
         {

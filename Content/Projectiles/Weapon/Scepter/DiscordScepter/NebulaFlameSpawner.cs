@@ -1,9 +1,8 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter.DiscordScepter
+namespace Talid.Content.Projectiles.Weapon.Scepter.DiscordScepter
 {
     // This example is similar to the Wooden Arrow projectile
     public class NebulaFlameSpawner : ModProjectile

@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Tiles.Riftplate;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources
+namespace Talid.Content.Resources
 {
     public class RiftData : ModItem
     {

@@ -1,5 +1,4 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Equips.PotionFlowers;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -8,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles.PotionFlowers
+namespace Talid.Content.Particles.PotionFlowers
 {
     public class LilliesOfImmortalityParticle : BaseParticle<LilliesOfImmortalityParticle>
     {

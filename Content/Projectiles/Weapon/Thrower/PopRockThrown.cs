@@ -1,5 +1,4 @@
-﻿using DestroyerTest.Common;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -7,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     [AutoloadGlowmask]
     public class PopRockThrown : ModProjectile

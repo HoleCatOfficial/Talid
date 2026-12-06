@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -12,7 +10,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace DestroyerTest.Content.UI
+namespace Talid.Content.UI
 {
     // This custom UI will show whenever the player is holding the ExampleCustomResourceWeapon item and will display the player's custom resource amounts that are tracked in ExampleResourcePlayer
     internal class LivingShadowBar : UIState
@@ -37,14 +35,14 @@ namespace DestroyerTest.Content.UI
             area.Width.Set(182, 0f); // We will be placing the following 2 UIElements within this 182x60 area.
             area.Height.Set(60, 0f);
 
-            barFrame = new UIImage(ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/LivingShadowFrame")); // Frame of our resource bar
+            barFrame = new UIImage(ModContent.Request<Texture2D>("Talid/Assets/Textures/LivingShadowFrame")); // Frame of our resource bar
             barFrame.Left.Set(22, 0f);
             barFrame.Top.Set(0, 0f);
             barFrame.Width.Set(138, 0f);
             barFrame.Height.Set(34, 0f);
 
-            barBack = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/LivingShadowFrameBack");
-            fillCap = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/LivingShadowCap");
+            barBack = ModContent.Request<Texture2D>("Talid/Assets/Textures/LivingShadowFrameBack");
+            fillCap = ModContent.Request<Texture2D>("Talid/Assets/Textures/LivingShadowCap");
 
             text = new UIText("0/0", 0.8f); // text to show stat
             text.Width.Set(138, 0f);
@@ -127,7 +125,7 @@ namespace DestroyerTest.Content.UI
 
 
             float percentage = (float)modPlayer.LivingShadowCurrent / modPlayer.LivingShadowMax2 * 100f;
-            text.SetText(Language.GetTextValue("Mods.DestroyerTest.UI.LivingShadow",
+            text.SetText(Language.GetTextValue("Mods.Talid.UI.LivingShadow",
                 percentage.ToString("0.##"),
                 modPlayer.LivingShadowCurrent,
                 modPlayer.LivingShadowMax2));
@@ -152,7 +150,7 @@ namespace DestroyerTest.Content.UI
             float textWidth = text.GetDimensions().Width;
             text.Left.Set(centerX - (textWidth / 2f) - area.Left.Pixels, 0f);
 
-            SoundStyle Warn = new SoundStyle("DestroyerTest/Assets/Audio/RiftChargeWarning");
+            SoundStyle Warn = new SoundStyle("Talid/Assets/Audio/RiftChargeWarning");
             if (percentage < 20f && percentage > 5f)
             {
                 if (Main.GameUpdateCount % 120 == 0)
@@ -208,7 +206,7 @@ namespace DestroyerTest.Content.UI
             if (resourceBarIndex != -1)
             {
                 layers.Insert(resourceBarIndex, new LegacyGameInterfaceLayer(
-                    "DestroyerTest: Living Shadow Bar",
+                    "Talid: Living Shadow Bar",
                     delegate
                     {
                         ResourceBarUserInterface.Draw(Main.spriteBatch, new GameTime());

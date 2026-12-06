@@ -1,16 +1,12 @@
 ﻿using System;
-using BreadLibrary.Core;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike;
-using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -18,7 +14,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
+namespace Talid.Content.Projectiles.Weapon.Thrower.HellDisc
 {
     public class HellDiscThrown : ModProjectile, IHomingProjectile
     {
@@ -42,7 +38,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
             Projectile.tileCollide = false;
             Projectile.usesLocalNPCImmunity = true;
             Projectile.localNPCHitCooldown = 10;
-            
+
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -58,7 +54,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
 
             for (int i = 0; i < Projectile.oldPos.Length; i++)
             {
-                Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, Projectile.OldCenter()[i] - Main.screenPosition, null, Color.White with { A = 0 } * ((float)i / (float)Projectile.oldPos.Length).Inverse() * 0.5f, Projectile.rotation, TextureAssets.Projectile[Type].Value.Size() / 2, Projectile.scale, fx);
+                Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, Projectile.OldCenter()[i] - Main.screenPosition, null, Color.White with { A = 0 } * (i / (float)Projectile.oldPos.Length).Inverse() * 0.5f, Projectile.rotation, TextureAssets.Projectile[Type].Value.Size() / 2, Projectile.scale, fx);
             }
 
             Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, TextureAssets.Projectile[Type].Value.Size() / 2, Projectile.scale, fx);
@@ -94,7 +90,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
             Projectile.ai[0]++;
 
             TSpeed += 0.2f;
-         
+
             if (Projectile.ai[0] % 5 == 0)
             {
                 SoundEngine.PlaySound(DTAssetLib.SwordSounds.HeavySwing with { MaxInstances = 0, PitchVariance = 0.2f, Pitch = 1f }, Projectile.Center);
@@ -104,7 +100,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
             {
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch);
             }
-            
+
             if (HasHit)
             {
                 Projectile.ai[1]++;
@@ -145,11 +141,11 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
                     {
                         Projectile.SmoothMoveToPoint(Owner.MountedCenter, 25f * Owner.GetAttackSpeed(DamageClass.Throwing), 80f);
                     }
-                    
+
                 }
                 else
                 {
-                    
+
                     Projectile.velocity *= 0.93f;
                 }
 
@@ -158,7 +154,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
                     Projectile.Kill();
                 }
             }
-          
+
         }
 
         public override bool? CanHitNPC(NPC target)
@@ -186,7 +182,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
 
         public override void OnKill(int timeLeft)
         {
-         
+
         }
     }
 }

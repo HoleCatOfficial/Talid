@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +8,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
+namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
 {
     public class BigSoul : ModProjectile
     {
@@ -130,7 +128,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
             float rotationStep = MathHelper.TwoPi / numProjectiles;
 
             SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TPKill") with { Volume = 0.5f }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TPKill") with { Volume = 0.5f }, Projectile.Center);
             for (int i = 0; i < numProjectiles; i++)
             {
                 Vector2 velocity = new Vector2(8f, 0f).RotatedBy(rotationStep * i);

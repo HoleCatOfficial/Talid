@@ -1,9 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DestroyerTest.Content.Consumables;
+﻿using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -11,7 +6,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.ResourceOverlays
+namespace Talid.Common.ResourceOverlays
 {
     //See https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/UI/ResourceOverlay/VanillaManaOverlay.cs
     public class KenomaiciCrystalOverlays : ModResourceOverlay
@@ -70,7 +65,7 @@ namespace DestroyerTest.Common.ResourceOverlays
             return existingAsset == asset;
         }
 
-        public string path = "DestroyerTest/Common/ResourceOverlays";
+        public string path = "Talid/Common/ResourceOverlays";
         private void DrawClassicFancyOverlay(ResourceOverlayDrawContext context)
         {
             // Draw over the Classic / Mana stars

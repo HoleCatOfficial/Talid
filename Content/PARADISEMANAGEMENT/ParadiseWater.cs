@@ -4,7 +4,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.PARADISEMANAGEMENT
+namespace Talid.Content.PARADISEMANAGEMENT
 {
     public class ParadiseWater : ModWaterStyle
     {

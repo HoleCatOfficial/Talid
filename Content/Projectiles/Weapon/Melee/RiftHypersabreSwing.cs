@@ -1,10 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.RiftArsenal;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -14,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class RiftHypersabreSwing : ModProjectile
     {
@@ -120,7 +116,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             return IsOnAttackFrame(target) && !target.friendly && HitCooldown >= HitCooldownMax;
         }
 
-        private SoundStyle Slash = new SoundStyle("DestroyerTest/Assets/Audio/Rift_Katana_Slash") { PitchVariance = 0.2f, Volume = 0.4f };
+        private SoundStyle Slash = new SoundStyle("Talid/Assets/Audio/Rift_Katana_Slash") { PitchVariance = 0.2f, Volume = 0.4f };
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];

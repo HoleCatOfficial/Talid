@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources.Cloths;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     public class LimusPetItem : ModItem
     {

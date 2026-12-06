@@ -2,7 +2,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome
+namespace Talid.Content.RiftBiome
 {
     public class RiftWaterDroplet : ModGore
     {

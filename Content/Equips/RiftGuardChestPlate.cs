@@ -1,14 +1,14 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
+using Talid.Content.Resources;
+using Talid.Content.RiftArsenal;
+using Talid.Content.Tiles.RiftConfigurator;
+using Talid.Content.Tiles.Riftplate;
+using Talid.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Body)]
     [AutoloadGlowmask]

@@ -1,7 +1,7 @@
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Dusts
+namespace Talid.Content.Dusts
 {
     public class CrimDust : ModDust
     {

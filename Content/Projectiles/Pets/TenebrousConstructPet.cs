@@ -1,5 +1,4 @@
 using System;
-using DestroyerTest.Content.Buffs;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -11,7 +10,7 @@ using Terraria.DataStructures;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     [AutoloadGlowmask]
     public class TenebrousConstructPet : ModProjectile
@@ -19,14 +18,14 @@ namespace DestroyerTest.Content.Projectiles.Pets
         public Effect RedShader;
         public override void Load()
         {
-            //RedShader = ModContent.Request<Effect>("DestroyerTest/Assets/Effects/ColorShitRed").Value;
+            //RedShader = ModContent.Request<Effect>("Talid/Assets/Effects/ColorShitRed").Value;
         }
         public override void SetStaticDefaults()
         {
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 30;
         }
-        public SoundStyle TP = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Idle", 8)
+        public SoundStyle TP = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Idle", 8)
         {
             PitchRange = (0.5f, 1f),
             MaxInstances = 0
@@ -47,8 +46,8 @@ namespace DestroyerTest.Content.Projectiles.Pets
         public override bool PreDraw(ref Color lightColor)
         {
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Asset<Texture2D> WingLeft = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructPetWingLeft");
-            Asset<Texture2D> WingRight = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructPetWingRight");
+            Asset<Texture2D> WingLeft = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructPetWingLeft");
+            Asset<Texture2D> WingRight = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructPetWingRight");
 
             //spriteBatch.End();
             //spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.Default, RasterizerState.CullNone, RedShader, Main.GameViewMatrix.TransformationMatrix);

@@ -1,9 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Consumables;
-using DestroyerTest.Content.Lorebooks;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -18,7 +14,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 using Terraria.Utilities;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     // [AutoloadHead] and NPC.townNPC are extremely important and absolutely both necessary for any Town NPC to work at all.
     [AutoloadHead]
@@ -62,7 +58,7 @@ namespace DestroyerTest.Content.Entities
             {
                 Velocity = 1f, // Draws the NPC in the bestiary as if its walking +1 tiles in the x direction
                 Direction = 1, // -1 is left and 1 is right. NPCs are drawn facing the left by default but ExamplePerson will be drawn facing the right
-                CustomTexturePath = "DestroyerTest/Content/Entities/ScholarBestiary"
+                CustomTexturePath = "Talid/Content/Entities/ScholarBestiary"
                 // Rotation = MathHelper.ToRadians(180) // You can also change the rotation of an NPC. Rotation is measured in radians
                 // If you want to see an example of manually modifying these when the NPC is drawn, see PreDraw
 

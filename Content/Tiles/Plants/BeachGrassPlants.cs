@@ -1,17 +1,12 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using static FargowiltasSouls.Core.Systems.DashManager;
 
-namespace DestroyerTest.Content.Tiles.Plants
+namespace Talid.Content.Tiles.Plants
 {
     // This is a plant that grows naturally on ExampleGrass.The natural spawning logic for this tile is in ExampleGrass.
 

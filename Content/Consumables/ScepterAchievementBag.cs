@@ -1,12 +1,9 @@
-
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Tiles.AchievementPaintingTiles;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class ScepterAchievementBag : ModItem
     {

@@ -2,7 +2,7 @@ using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity
+namespace Talid.Rarity
 {
     public class EntropyRarity2 : ModRarity
     {

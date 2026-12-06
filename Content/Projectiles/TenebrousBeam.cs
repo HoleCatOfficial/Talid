@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 public class TenebrousBeam : ModProjectile
 {
 
-    public override string Texture => "DestroyerTest/Content/Projectiles/TenebrousBeam";
+    public override string Texture => "Talid/Content/Projectiles/TenebrousBeam";
     public override void SetStaticDefaults()
     {
     }

@@ -1,11 +1,9 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.MalakhimSet
+namespace Talid.Content.Equips.MalakhimSet
 {
     [AutoloadEquip(EquipType.Wings)]
     public class MalakhimWings : ModItem

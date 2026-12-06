@@ -1,18 +1,17 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Vanilla
+namespace Talid.Content.Projectiles.Vanilla
 {
 
     public class BloodButchererSwing : BaseBroadswordProjectile
@@ -38,7 +37,7 @@ namespace DestroyerTest.Content.Projectiles.Vanilla
         {
             //npc.AddBuff(BuffID.BloodButcherer, 300);
 
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 });
 
             SimpleExplosionParticle Explosion = new();
             Explosion.Prepare(npc.Center, Vector2.Zero, Color.Red, 0.1f, 0.05f, 1f, BlendState.Additive);

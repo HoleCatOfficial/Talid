@@ -1,8 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -13,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
+namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
 {
     public class LightDart : ModProjectile
     {
@@ -93,7 +89,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
                 {
                     if (!SoundFlag)
                     {
-                        SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TB_Impact") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.15f }, Projectile.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TB_Impact") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.15f }, Projectile.Center);
                         SoundFlag = true;
                     }
                     Projectile.velocity *= 1.2f;

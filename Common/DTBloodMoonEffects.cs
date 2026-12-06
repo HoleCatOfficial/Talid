@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class DTBloodMoonEffects : ModSceneEffect
     {
@@ -22,7 +22,7 @@ namespace DestroyerTest.Common
             }
             return 1;
         }
-        public override int Music => MusicLoader.GetMusicSlot($"DestroyerTest/Assets/Music/BloodMoon/BloodMoonTier{Tier()}");
+        public override int Music => MusicLoader.GetMusicSlot($"Talid/Assets/Music/BloodMoon/BloodMoonTier{Tier()}");
 
         public override SceneEffectPriority Priority => SceneEffectPriority.Event;
 

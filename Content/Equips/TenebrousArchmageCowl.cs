@@ -1,15 +1,10 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.ArmorSet;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using OpusLib;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class TenebrousArchmageCowl : ModItem
@@ -100,10 +95,10 @@ namespace DestroyerTest.Content.Equips
 
                 if (Cooldown == 1)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
                 }
 
-                if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed)
+                if (TalidMod.ArmorSetBonusHotKey.JustPressed)
                 {
                     if (Cooldown <= 0)
                     {

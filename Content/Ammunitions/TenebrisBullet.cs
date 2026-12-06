@@ -1,10 +1,8 @@
-using DestroyerTest.Content.Projectiles.AmmoProjectiles;
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Ammunitions
+namespace Talid.Content.Ammunitions
 {
     public class TenebrisBullet : ModItem
     {

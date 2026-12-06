@@ -3,10 +3,6 @@ using System;
 using System.Collections.Generic;
 using BreadLibrary.Common.Whip;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs.Whip;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -19,7 +15,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon.WretchedWhip
+namespace Talid.Content.Projectiles.Weapon.Summon.WretchedWhip
 {
     public class WretchedWhipProjectile : BaseWhipProjectile
     {
@@ -211,7 +207,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Summon.WretchedWhip
             return x;
         }
 
-        public string Path = "DestroyerTest/Content/Projectiles/Weapon/Summon/WretchedWhip";
+        public string Path = "Talid/Content/Projectiles/Weapon/Summon/WretchedWhip";
         protected override void DrawOverPrimitive(List<Vector2> points)
         {
             //_Head_y = (int)(5 * Math.Abs(MathF.Sin(Main.GlobalTimeWrappedHourly)));

@@ -1,6 +1,6 @@
-using DestroyerTest.Common;
+using Talid.Common;
 
-namespace DestroyerTest.Content.Buffs.Imbues
+namespace Talid.Content.Buffs.Imbues
 {
     public class WeaponImbueHeliouricShock : BaseImbueBuff
     {

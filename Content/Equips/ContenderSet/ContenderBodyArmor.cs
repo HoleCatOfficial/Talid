@@ -1,9 +1,8 @@
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ContenderSet
+namespace Talid.Content.Equips.ContenderSet
 {
     // This item is meant to mirror the effects of the Hallowed Plate Mail, which equips a Cape without needing a separate cape Item. 
 

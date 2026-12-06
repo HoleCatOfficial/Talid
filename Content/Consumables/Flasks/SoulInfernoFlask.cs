@@ -1,10 +1,7 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs.Imbues;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables.Flasks
+namespace Talid.Content.Consumables.Flasks
 {
     public class SoulInfernoFlask : BaseFlask
     {

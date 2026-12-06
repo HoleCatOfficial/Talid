@@ -1,12 +1,12 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class Condemnation : ModProjectile, IHomingProjectile
     {
@@ -51,7 +51,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
 
         public override bool PreDraw(ref Color lightColor)
         {
-            Texture2D projectileTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Projectiles/Weapon/Scepter/HolyOrb").Value;
+            Texture2D projectileTexture = ModContent.Request<Texture2D>("Talid/Content/Projectiles/Weapon/Scepter/HolyOrb").Value;
 
             for (int i = 0; i < Projectile.oldPos.Length; i++)
             {

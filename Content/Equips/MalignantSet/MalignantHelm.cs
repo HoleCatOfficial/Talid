@@ -1,16 +1,13 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
+using Talid.Content.Resources;
+using Talid.Rarity;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.MalignantSet
+namespace Talid.Content.Equips.MalignantSet
 {
     [AutoloadEquip(EquipType.Head)]
     [AutoloadGlowmask]
@@ -66,6 +63,11 @@ namespace DestroyerTest.Content.Equips.MalignantSet
 
             player.GetModPlayer<MalignantPlayer>().Active = true;
             player.DefaultSetBonusText(player.armor[0]);
+        }
+
+        public override void UpdateEquip(Player player)
+        {
+
         }
 
         public override void ArmorSetShadows(Player player)

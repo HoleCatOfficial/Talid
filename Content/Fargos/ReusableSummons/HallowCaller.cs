@@ -1,12 +1,11 @@
-﻿
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
+﻿using Talid.Common;
+using Talid.Content.Entities;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Fargos.ReusableSummons
+namespace Talid.Content.Fargos.ReusableSummons
 {
     [JITWhenModsEnabled(DTCrossMod.FargosMutantName)]
     public class HallowCaller : ModItem

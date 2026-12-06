@@ -1,13 +1,11 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources
+namespace Talid.Content.Resources
 {
     public class RoseSoul : ModItem
     {
@@ -26,7 +24,7 @@ namespace DestroyerTest.Content.Resources
             Item.value = 1;
             Item.rare = ItemRarityID.Master;
             Item.consumable = true;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/RoseSoulUse") with { PitchVariance = 1.0f, Volume = 4 };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/RoseSoulUse") with { PitchVariance = 1.0f, Volume = 4 };
             Item.useStyle = ItemUseStyleID.EatFood;
             Item.useTime = 120;
             Item.useAnimation = 120;

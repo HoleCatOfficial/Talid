@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity.Scepter
+namespace Talid.Rarity.Scepter
 {
     /// <summary>
     /// The third rarity, spanning from pre-mech to plantera.

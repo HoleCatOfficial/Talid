@@ -1,9 +1,7 @@
-
-using DestroyerTest.Common;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class HaepienNodeCharm : ModItem
     {

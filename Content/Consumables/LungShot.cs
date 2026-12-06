@@ -1,11 +1,10 @@
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class LungShot : ModItem
     {
@@ -31,7 +30,7 @@ namespace DestroyerTest.Content.Consumables
             Item.useAnimation = 15;
             Item.useTime = 90;
             Item.useTurn = true;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/StoneLungsSound");
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/StoneLungsSound");
             Item.maxStack = Item.CommonMaxStack;
             Item.consumable = true;
             Item.rare = ItemRarityID.Orange;

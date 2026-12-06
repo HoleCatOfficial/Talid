@@ -1,13 +1,13 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike
+namespace Talid.Content.Projectiles.Weapon.Thrower.StealthStrike
 {
     public class PNoctisSparkFire : ModProjectile
     {

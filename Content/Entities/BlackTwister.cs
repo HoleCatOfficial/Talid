@@ -1,12 +1,10 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.RiftBiome;
 using Terraria;
 using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class BlackTwister : ModNPC
     {
@@ -66,7 +64,7 @@ namespace DestroyerTest.Content.Entities
             NPC.rotation = NPC.velocity.ToRotation() * 0.05f;
             Lighting.AddLight(NPC.Center, ColorLib.Rift.ToVector3() * 0.6f);
 
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 if (Math.Abs((player.Center - NPC.Center).X) < 300)
                 {

@@ -2,7 +2,7 @@
 using ReLogic.Content;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
+namespace Talid.Content.RiftBiome.RiftDesertResources
 {
     public class Tile_RiftCactus : ModCactus
     {
@@ -13,8 +13,8 @@ namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
         {
             // Makes Example Cactus grow on ExampleSand. You will need to use ExampleSolution to convert regular sand since ExampleCactus will not grow naturally yet.
             GrowsOnTileId = new int[1] { ModContent.TileType<Tile_RiftSilt>() };
-            texture = ModContent.Request<Texture2D>("DestroyerTest/Content/RiftBiome/RiftDesertResources/Tile_RiftCactus");
-            fruitTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/RiftBiome/RiftDesertResources/Tile_RiftCactus_Fruit");
+            texture = ModContent.Request<Texture2D>("Talid/Content/RiftBiome/RiftDesertResources/Tile_RiftCactus");
+            fruitTexture = ModContent.Request<Texture2D>("Talid/Content/RiftBiome/RiftDesertResources/Tile_RiftCactus_Fruit");
         }
 
         public override Asset<Texture2D> GetTexture() => texture;

@@ -2,7 +2,6 @@
 using System;
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
@@ -12,7 +11,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class RiftYoyoT3Projectile : ModProjectile
     {
@@ -117,7 +116,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         }
 
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/RiftYoyoT3Loop")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/RiftYoyoT3Loop")
         {
             MaxInstances = 0,
             IsLooped = true,

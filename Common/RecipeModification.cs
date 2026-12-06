@@ -1,17 +1,9 @@
 using System.Collections.Generic;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Fargos.Scepter;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.MeleeWeapons.TwistedLineage;
-using DestroyerTest.Content.OrionCrossover;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class RecipeModification : ModSystem
     {

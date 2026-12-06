@@ -1,15 +1,12 @@
 
 using System;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.AuraThiefSet
+namespace Talid.Content.Equips.AuraThiefSet
 {
     // This item is meant to mirror the effects of the Hallowed Plate Mail, which equips a Cape without needing a separate cape Item. 
 

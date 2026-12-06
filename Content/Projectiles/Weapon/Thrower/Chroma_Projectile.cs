@@ -1,19 +1,19 @@
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using ReLogic.Content;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.Weapon.Thrower.StealthStrike;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class Chroma_Projectile : ModProjectile
     {
@@ -30,7 +30,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Throwing;
-            Projectile.penetrate = 3;
+            Projectile.penetrate = 2;
             Projectile.timeLeft = 600;
             Projectile.light = 0.5f;
             Projectile.ignoreWater = true;
@@ -66,7 +66,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
         public float GlowOpacity = 0f;
         public override void PostDraw(Color lightColor)
         {
-            Asset<Texture2D> Glow = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/ChromaFade");
+            Asset<Texture2D> Glow = ModContent.Request<Texture2D>("Talid/Content/Extras/ChromaFade");
 
             SpriteEffects FX = Projectile.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
@@ -142,7 +142,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
                 ParticleEngine.BehindProjectiles.Add(Star);
             }
 
-            if (Projectile.penetrate > 2)
+            if (Projectile.penetrate > 1)
             {
                 Projectile.velocity *= 0.4f;
             }
@@ -188,7 +188,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
                 ParticleEngine.BehindProjectiles.Add(Star);
             }
 
-            if (Dying && Projectile.StealthStrike(Main.player[Projectile.owner]))
+            if (Dying)
             {
                 Vector2 Vel = Projectile.oldVelocity;
                 Vel.Normalize();

@@ -1,11 +1,8 @@
-
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.RiftenDeck
+namespace Talid.Content.Equips.Cards.RiftenDeck
 {
     public class Scourge : ModItem
     {

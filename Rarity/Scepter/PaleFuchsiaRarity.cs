@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity.Scepter
+namespace Talid.Rarity.Scepter
 {
     /// <summary>
     /// The major pre-hardmode rarity, spanning from King Slime's tier to the Wall of Flesh.

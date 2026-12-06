@@ -1,8 +1,8 @@
-﻿using DestroyerTest.Common;
+﻿using Talid.Common;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.HandsOn)]
     public class VoidGauntlet : ModItem

@@ -3,22 +3,22 @@ using System.IO;
 using System.Runtime.CompilerServices;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using FargowiltasSouls.Content.Items.Accessories.Enchantments;
 using FargowiltasSouls.Core.AccessoryEffectSystem;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
 using ReLogic.Content;
+using Talid.Common;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Talid.Content.Particles;
 
-namespace DestroyerTest.Content.Projectiles.ParentClasses
+namespace Talid.Content.Projectiles.ParentClasses
 {
     public abstract class BaseBroadswordProjectileFullSwing : ModProjectile, IDrawPixelated
     {
@@ -311,8 +311,8 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
         /// </summary>
         public bool UsesFireSweepFX { get; set; } = false;
 
-        Texture2D Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash").Value;
-        Texture2D TexH = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlashEdgeHighlight").Value;
+        Texture2D Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash").Value;
+        Texture2D TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlashEdgeHighlight").Value;
 
         public float TungstenEnchantAdjustment => DTCrossMod.FargosSoulsIsLoaded ? GetTungstenEnchantAdjustment() : 1f;
 
@@ -331,13 +331,13 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
         {
             if (UsesFireSweepFX)
             {
-                Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash").Value;
-                TexH = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3Highlight").Value;
+                Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash").Value;
+                TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash3Highlight").Value;
             }
             else
             {
-                Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash").Value;
-                TexH = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlashEdgeHighlight").Value;
+                Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash").Value;
+                TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlashEdgeHighlight").Value;
             }
 
             float rOffset = 0f;

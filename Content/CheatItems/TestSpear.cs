@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.CheatItems
+namespace Talid.Content.CheatItems
 {
     public class TestSpear : ModItem
     {

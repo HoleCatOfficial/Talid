@@ -1,10 +1,9 @@
-using DestroyerTest.Content.Magic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class TenebrousTradewindsHoldout : ModProjectile
     {
@@ -39,7 +38,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
         public override void AI()
         {
-            SoundStyle Shoot = new SoundStyle($"DestroyerTest/Assets/Audio/TTUse") with
+            SoundStyle Shoot = new SoundStyle($"Talid/Assets/Audio/TTUse") with
             {
                 PitchVariance = 1.0f,
                 MaxInstances = 0

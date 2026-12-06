@@ -1,12 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.AetherianSet
+namespace Talid.Content.Equips.AetherianSet
 {
     [AutoloadEquip(EquipType.Head)]
     public class AetherianHood : ModItem
@@ -37,7 +34,7 @@ namespace DestroyerTest.Content.Equips.AetherianSet
             {
                 Scptr.Active = true;
             }
-            player.setBonus = Language.GetTextValue("Mods.DestroyerTest.Items.AetherianHood.SetBonus");
+            player.setBonus = Language.GetTextValue("Mods.Talid.Items.AetherianHood.SetBonus");
         }
 
         public static readonly float DMGBonus = 1.1f;

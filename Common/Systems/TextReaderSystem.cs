@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using DestroyerTest.Content.UI;
 using Microsoft.Xna.Framework;
+using Talid.Content.UI;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
@@ -37,7 +37,7 @@ public class TextReaderSystem : ModSystem
         if (inventoryIndex != -1 && PageReader.Visible)
         {
             layers.Insert(inventoryIndex, new LegacyGameInterfaceLayer(
-                "DestroyerTest: Book UI",
+                "Talid: Book UI",
                 () => { bookInterface.Draw(Main.spriteBatch, new GameTime()); return true; },
                 InterfaceScaleType.UI)
             );

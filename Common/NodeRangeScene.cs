@@ -1,8 +1,7 @@
-﻿using DestroyerTest.Content.Entities;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class NodeRangeScene : ModSceneEffect
     {
@@ -21,7 +20,7 @@ namespace DestroyerTest.Common
             return false;
         }
 
-        public override int Music => DTMusicConfig.instance.NodeIdleMusic ? MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/NodeIdle") : -1;
+        public override int Music => DTMusicConfig.instance.NodeIdleMusic ? MusicLoader.GetMusicSlot("Talid/Assets/Music/NodeIdle") : -1;
 
         public override SceneEffectPriority Priority => SceneEffectPriority.Environment;
         public override float GetWeight(Player player)

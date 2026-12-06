@@ -1,5 +1,5 @@
 /*
-using DestroyerTest.SwordLineage;
+using Talid.SwordLineage;
 using System;
 using Microsoft.Xna.Framework;
 using Terraria;
@@ -10,11 +10,11 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
-using DestroyerTest.Projectiles;
+using Talid.Projectiles;
 
-namespace DestroyerTest.Tiles
+namespace Talid.Tiles
 {
-    public class DestroyerTestPlayer : ModPlayer
+    public class TalidPlayer : ModPlayer
     {
         public int DashResourceCurrent { get; internal set; }
 
@@ -74,7 +74,7 @@ namespace DestroyerTest.Tiles
             {
                 Main.NewText("Failed to place Memoriam Gravestone at ("+ x +", "+ y +").");
                 // Log a message if the tile was not placed correctly
-                ModContent.GetInstance<DestroyerTest>().Logger.Warn("Failed to place Memoriam_Grave_Placed tile at (" + x + ", " + y + ").");
+                ModContent.GetInstance<Talid>().Logger.Warn("Failed to place Memoriam_Grave_Placed tile at (" + x + ", " + y + ").");
             }
         }
     }

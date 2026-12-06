@@ -1,11 +1,8 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class RiftenOverloader : ModItem
     {

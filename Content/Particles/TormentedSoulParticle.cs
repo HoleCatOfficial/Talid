@@ -1,6 +1,5 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -8,7 +7,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class TormentedSoulParticle : BaseParticle<TormentedSoulParticle>
     {
@@ -71,7 +70,7 @@ namespace DestroyerTest.Content.Particles
         {
 
 
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/TormentedSoulParticle").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/TormentedSoulParticle").Value;
 
             int frameHeight = FrameHeight;
             Rectangle frame = new Rectangle(0, CurrentFrame * frameHeight, texture.Width, frameHeight);

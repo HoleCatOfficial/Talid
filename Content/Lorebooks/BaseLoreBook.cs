@@ -1,4 +1,3 @@
-using DestroyerTest.Content.UI;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
@@ -19,7 +18,7 @@ public abstract class BaseLoreBook : ModItem
         Item.useAnimation = 20;
         Item.useTurn = true;
         Item.noUseGraphic = true;
-        Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/Pageturn");
+        Item.UseSound = new SoundStyle("Talid/Assets/Audio/Pageturn");
         Item.rare = ItemRarityID.Blue;
         Item.maxStack = 1;
     }

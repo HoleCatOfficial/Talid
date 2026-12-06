@@ -6,7 +6,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class FireRing : BloomRingSharp
     {
@@ -14,7 +14,7 @@ namespace DestroyerTest.Content.Particles
         float r = 0f;
 
 
-        public void Prepare(Vector2 Position, Vector2 Velocity, Color Color, float GrowSpeed, float EndScale, BlendState blendState)
+        public new void Prepare(Vector2 Position, Vector2 Velocity, Color Color, float GrowSpeed, float EndScale, BlendState blendState)
         {
             this.position = Position;
             this.velocity = Velocity;
@@ -28,7 +28,7 @@ namespace DestroyerTest.Content.Particles
             r = Main.rand.NextFloat(MathHelper.TwoPi);
         }
 
-        public void Prepare(Vector2 Position, Vector2 Velocity, Color Color, float GrowSpeedStart, float GrowSpeedEnd, float EndScale, BlendState blendState)
+        public new void Prepare(Vector2 Position, Vector2 Velocity, Color Color, float GrowSpeedStart, float GrowSpeedEnd, float EndScale, BlendState blendState)
         {
             this.position = Position;
             this.velocity = Velocity;
@@ -44,7 +44,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
         {
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/FireRing").Value;
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Particles/FireRing").Value;
 
             Color c()
             {
@@ -79,7 +79,7 @@ namespace DestroyerTest.Content.Particles
         Color color;
         float r = 0f;
 
-        public void Prepare(Vector2 Position, Vector2 Velocity, Color StartColor, Color EndColor, float GrowSpeedStart, float GrowSpeedEnd, float EndScale)
+        public new void Prepare(Vector2 Position, Vector2 Velocity, Color StartColor, Color EndColor, float GrowSpeedStart, float GrowSpeedEnd, float EndScale)
         {
             this.position = Position;
             this.velocity = Velocity;
@@ -93,7 +93,7 @@ namespace DestroyerTest.Content.Particles
             r = Main.rand.NextFloat(MathHelper.TwoPi);
         }
 
-        public void Prepare(Vector2 Position, Vector2 Velocity, Color[] Colormap, float GrowSpeedStart, float GrowSpeedEnd, float EndScale)
+        public new void Prepare(Vector2 Position, Vector2 Velocity, Color[] Colormap, float GrowSpeedStart, float GrowSpeedEnd, float EndScale)
         {
             this.position = Position;
             this.velocity = Velocity;
@@ -109,7 +109,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
         {
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/FireRing").Value;
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Particles/FireRing").Value;
 
             Color c()
             {

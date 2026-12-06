@@ -5,7 +5,7 @@ using Terraria;
 using Terraria.IO;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class VersionInfoSystem : ModSystem
     {
@@ -38,7 +38,7 @@ namespace DestroyerTest.Common.Systems
             {
                 WorldFileData world = Main.WorldList[i];
 
-                if (world.Name == Main.worldName && world.TryGetModVersionGeneratedWith("DestroyerTest", out Version worldVersion))
+                if (world.Name == Main.worldName && world.TryGetModVersionGeneratedWith("Talid", out Version worldVersion))
                 {
                     if (worldVersion != system.LatestVersion)
                     {

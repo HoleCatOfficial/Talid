@@ -1,17 +1,14 @@
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.Weapon.Ranged;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class StellarBowHoldout : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/RangedItems/StellarBow";
+        public override string Texture => "Talid/Content/RangedItems/StellarBow";
         public override void SetStaticDefaults()
         {
 
@@ -27,13 +24,13 @@ namespace DestroyerTest.Content.RangedItems
             Projectile.timeLeft = 2;
         }
 
-        SoundStyle ShootRegular = new SoundStyle($"DestroyerTest/Assets/Audio/StellarBow/StellarBowShoot", 3) with
+        SoundStyle ShootRegular = new SoundStyle($"Talid/Assets/Audio/StellarBow/StellarBowShoot", 3) with
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
         };
 
-        SoundStyle ShootEmpowered = new SoundStyle($"DestroyerTest/Assets/Audio/StellarBow/StellarBowEmpoweredShoot", 3) with
+        SoundStyle ShootEmpowered = new SoundStyle($"Talid/Assets/Audio/StellarBow/StellarBowEmpoweredShoot", 3) with
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
