@@ -30,6 +30,8 @@ namespace Talid.Content.Equips
             return body.type == ModContent.ItemType<HeliciteRobe>() && legs.type == ModContent.ItemType<HeliciteChausses>();
         }
 
+        //player.StatManaMax2 += 300;
+
         public override void UpdateArmorSet(Player player)
         {
             player.DefaultSetBonusText(player.armor[0]);

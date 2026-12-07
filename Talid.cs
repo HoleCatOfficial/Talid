@@ -14,6 +14,7 @@ using Talid.Content.Equips.ScepterAccessories;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.Graphics.FinalFractalHelper;
@@ -120,6 +121,16 @@ namespace Talid
                     case "TenebrousConstructBossDowned":
                         {
                             return DownedBossSystem.downedNightmareRoseBoss;
+                        }
+
+                    case "RegisterElementalScepterProfile":
+                        {
+                            if (args[1] is Mod mod && args[2] is int projType && args[3] is int itemType && args[4] is Color color && args[5] is LocalizedText desc)
+                            {
+                                ElementalScepterProfile profile = new(mod, projType, itemType, color, desc);
+                                ElementalScepter.Profiles.Add(profile);
+                            }
+                            break;
                         }
                 }
             }

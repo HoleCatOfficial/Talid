@@ -21,11 +21,7 @@ namespace Talid.Content.RiftBiome.RiftTundraResources
 
         public override void AddRecipes()
         {
-            CreateRecipe(2)
-                .AddIngredient<Living_Shadow>(2)
-                .AddIngredient(ItemID.IceBlock, 2)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
 
     }

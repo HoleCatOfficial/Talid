@@ -12,7 +12,7 @@ namespace Talid.Content.Consumables.Flasks
 
         public override Vector2 Dimensions => new Vector2(22, 22);
 
-        public override int Rarity => ModContent.RarityType<SoulRarity>();
+        public override int Rarity => ModContent.RarityType<LifeEchoRarity>();
 
         public override void AddRecipes()
         {

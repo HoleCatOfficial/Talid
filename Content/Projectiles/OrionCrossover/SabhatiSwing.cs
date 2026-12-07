@@ -22,7 +22,7 @@ namespace Talid.Content.Projectiles.OrionCrossover
             UsesDefaultSweepFX = true;
             SweepScale = 2.2f;
             WaitTimeMultiplier = 4f;
-            SwingSpeed = 0.28f;
+            SwingSpeed = 0.23f;
             Projectile.extraUpdates = 3;
             Glowmask = ModContent.Request<Texture2D>($"{Texture}");
         }

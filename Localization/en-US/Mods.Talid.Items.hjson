@@ -452,17 +452,18 @@ RiftPropulsion: {
 
 HeliciteChausses: {
 	DisplayName: Helicite Chausses
-	Tooltip: ""
+	Tooltip: Attacks ignore 10 points of enemy defense.
 }
 
 HeliciteCowl: {
 	DisplayName: Helicite Cowl
-	Tooltip: ""
+	Tooltip: 20% increased Ranged critical strike chance.
+	SetBonus: x1.25% Ranged Damage.
 }
 
 HeliciteRobe: {
 	DisplayName: Helicite Robe
-	Tooltip: ""
+	Tooltip: 8% increased attack speed.
 }
 
 HeliciteHeadgear: {
@@ -595,13 +596,13 @@ ConstantineMask: {
 	Tooltip: You are immune to Ichor.
 	SetBonus:
 		'''
-			3% Increased item Use Speed.
-			You have a random chance, when hitting an NPC, to inflict one of 5 debuffs for 5 seconds:
-			- Electrified
-			- Hellfire
-			- Ichor
-			- Cursed Inferno
-			- Spirit Drift
+		3% Increased item Use Speed.
+		You have a random chance, when hitting an NPC, to inflict one of 5 debuffs for 5 seconds:
+		- Electrified
+		- Hellfire
+		- Ichor
+		- Cursed Inferno
+		- Spirit Drift
 		'''
 }
 
@@ -609,8 +610,8 @@ CoatStantine: {
 	DisplayName: CoatStantine
 	Tooltip:
 		'''
-			You are immune to Electrified.
-			5% increased All-class damage.
+		You are immune to Electrified.
+		5% increased All-class damage.
 		'''
 }
 
@@ -618,8 +619,8 @@ ConstanJeans: {
 	DisplayName: ConstanJeans
 	Tooltip:
 		'''
-			You are immune to Hellfire.
-			16% increased Critical Strike Chance.
+		You are immune to Hellfire.
+		16% increased Critical Strike Chance.
 		'''
 }
 
@@ -1220,28 +1221,26 @@ AchievementUndoer: {
 ShadowScepter: {
 	Tooltip:
 		'''
-		A dreadful scepter, wielded by unruly mages.
-		Left click to shoot homing shadowflame darts, Right click to throw the scepter.
+		Left click to shoot homing shadowflame darts.
+		Right click to throw the scepter.
 		'''
 	DisplayName: Shadow Scepter
+	Profile: "[i:Talid/ShadowScepter] A shadowflame shot."
 }
 
 NatureScepter: {
 	DisplayName: Nature Scepter
 	Tooltip:
 		'''
-		A wild scepter with all the lustre of a verdant emerald, and all the potency of the Jungle.
-		Left click to shoot jungle spore clouds, Right click to throw the scepter, which will release spores in its path.
+		Left click to shoot jungle spore clouds.
+		Right click to throw the scepter, which will release spores in its path.
 		'''
+	Profile: "[i:Talid/NatureScepter] A venom shot."
 }
 
 NecroScepter: {
 	DisplayName: Necro Scepter
-	Tooltip:
-		'''
-		A rudimentary, ugly construct, the amalgamation of scavenged remains.
-		Left click to shoot homing posessed bones, Right click to throw the scepter, which will lock enemies in a bony prison for a short time on hit.
-		'''
+	Tooltip: Left click to shoot homing posessed bones, Right click to throw the scepter.
 }
 
 ObsidianOculus: {
@@ -1792,7 +1791,7 @@ AuraThiefCuisses: {
 
 AuraThiefHeadgear: {
 	DisplayName: Hollow Walker Headgear
-	Tooltip: Headgear of thievery and dishonor. As pale as your eyes.
+	Tooltip: 5% increased critical strike chance.
 	SetBonus:
 		'''
 		11% increased Melee damage.
@@ -2010,12 +2009,8 @@ DebugStar: {
 
 StellarFoxScepter: {
 	DisplayName: Stellar Fox Scepter
-	Tooltip:
-		'''
-		Shoots homing stellar fox apparitions that explode on collision and inflict galantine burn.
-		Throws have no native special effect.
-		Dedicated to: TopFox6 the PipeBomb Fox.
-		'''
+	Tooltip: Shoots homing stellar fox apparitions that explode on collision and inflict galantine burn.
+	Profile: "[i:Talid/StellarFoxScepter] A stellar shot."
 }
 
 StellarBow: {
@@ -2485,6 +2480,7 @@ FrostScepter: {
 		Shoots Frost Fireballs
 		Thrown Scepters Spew Ice bolts as they travel.
 		'''
+	Profile: "[i:Talid/FrostScepter] A frostbite shot."
 }
 
 FungalScepter: {
@@ -2614,7 +2610,7 @@ BeeHeadress: {
 		You release friendly bees when hit.
 		Scepters create bees on attacks, both shooting and throwing.
 		'''
-	Tooltip: ""
+	Tooltip: 7% increased Scepter Class damage.
 	DisplayName: Bee Headress
 }
 
@@ -2829,13 +2825,23 @@ TwilightInferno: {
 }
 
 EmberCane: {
-	Tooltip: ""
+	Tooltip:
+		'''
+		Shoots a weak spark.
+		Right click to throw the scepter.
+		'''
+	Profile: "[i:Talid/EmberCane] A fire shot."
 	DisplayName: Ember Cane
 }
 
 ThunderScepter: {
 	DisplayName: Thunder Scepter
-	Tooltip: ""
+	Tooltip:
+		'''
+		Shoots short bolts.
+		Thrown scepters last infinitely and zap nearby enemies.
+		'''
+	Profile: "[i:Talid/ThunderScepter] An electric shot."
 }
 
 DistendedBodyArmor: {
@@ -3833,6 +3839,8 @@ InfectedScepter: {
 		Summons a ring of onyx crystals that home in on enemies.
 		When thrown, it leaves a trail of cursed fire and creates sprays of ichor when hitting an enemy.
 		'''
+	ProfileCursed: "[i:Talid/InfectedScepter] A cursed inferno shot."
+	ProfileIchor: "[i:Talid/InfectedScepter] An ichor shot."
 }
 
 ShadowMonarchHeadgear: {
@@ -3926,6 +3934,7 @@ HeliciteScepter: {
 		Shots slow to a halt and explode into four homing solar darts that inflict Daylight Overload.
 		Right click to throw, leaving behind a stationary trail of solar sparkles.
 		'''
+	Profile: "[i:Talid/HeliciteScepter] A daylight shot."
 }
 
 HeliciteHeadpiece: {
@@ -3946,15 +3955,11 @@ ElementalScepter: {
 		'''
 		Shoots three shots at a time.
 		They can vary from the following types:
-		[i:Talid/EmberCane] A hellfire shot,
-		[i:Talid/FrostScepter] A frostburn shot,
-		[i:Talid/ThunderScepter] An Electric shot.
-		[i:Talid/NatureScepter] A venom shot,
-		[i:Talid/ShadowScepter] A shadowflame shot,
-		[i:Talid/StellarFoxScepter] A galantine burn shot,
-		[i:Talid/RiftScepter] A Heliouric Shot,
-		[i:Talid/InfectedScepter] A Cursed Flame shot,
-		[i:Talid/InfectedScepter] An Ichor shot
+
+
+		'''
+	TooltipEnd:
+		'''
 		All shots will inflict their respective debuff.
 		The thrown scepter has a larger, sweeping hitbox that doesnt affect tile collision.
 		The thrown scepter also releases shimmering sparks that home in on enemies after a brief pause.
@@ -4212,11 +4217,9 @@ TenebrousScroll: {
 }
 
 BalanceScepter: {
-	Tooltip:
-		'''
-		Shoots a balance bolt that inflicts both Night and Light Inferno.
-		Throws spew Night and Light fireballs in all directions that pierce / bounce twice.
-		'''
+	Tooltip: Shoots homing souls of light and night.
+	ProfileLight: "[i:Talid/BalanceScepter] A light shot."
+	ProfileNight: "[i:Talid/BalanceScepter] A night shot."
 	DisplayName: Balance Scepter
 }
 

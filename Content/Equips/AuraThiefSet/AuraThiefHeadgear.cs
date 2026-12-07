@@ -48,7 +48,7 @@ namespace Talid.Content.Equips.AuraThiefSet
 
         public override void UpdateEquip(Player player)
         {
-
+            player.GetCritChance(DamageClass.Generic) += 5;
         }
 
         public override void ArmorSetShadows(Player player)

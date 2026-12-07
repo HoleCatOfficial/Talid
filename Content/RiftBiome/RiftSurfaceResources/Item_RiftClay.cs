@@ -19,14 +19,9 @@ namespace Talid.Content.RiftBiome.RiftSurfaceResources
             Item.height = 12;
         }
 
-        // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void AddRecipes()
         {
-            CreateRecipe(2)
-                .AddIngredient<Living_Shadow>(2)
-                .AddIngredient(ItemID.ClayBlock, 2)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
 
     }

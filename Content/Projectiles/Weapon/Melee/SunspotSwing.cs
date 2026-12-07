@@ -23,8 +23,8 @@ namespace Talid.Content.Projectiles.Weapon.Melee
             base.SetDefaults();
             Projectile.width = 96;
             Projectile.height = 96;
-            SweepColor = ColorLib.DarkRift2;
-            SweepHighlightColor = ColorLib.Rift;
+            SweepColor = ColorLib.HeliciteYellow;
+            SweepHighlightColor = ColorLib.HeliciteBlue;
             SwingSpeed = 0.15f;
             WaitTimeMultiplier = 1.3f;
             ScaleMult = 1.6f;

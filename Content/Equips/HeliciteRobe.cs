@@ -33,10 +33,14 @@ namespace Talid.Content.Equips
             Item.defense = 35;
         }
 
+        public override void UpdateEquip(Player player)
+        {
+            player.GetAttackSpeed(DamageClass.Default) += 0.08f;
+        }
+
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<Living_Shadow>(60)
                 .AddIngredient<Item_HeliciteCrystal>(30)
                 .AddIngredient<Item_RiftClay>(22)
                 .AddIngredient(ItemID.Silk, 15)

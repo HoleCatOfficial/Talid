@@ -121,7 +121,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
 
             Rectangle dustRect = Utils.CenteredRectangle(Owner.MountedCenter + offset.RotatedBy(angle) * 2f, new Vector2(16f * Projectile.scale));
 
-            Vector2 dustVelocity = new Vector2(-0.5f, -2f).RotatedBy(MathHelper.Lerp(0f, MathHelper.TwoPi, Prog));
+            Vector2 dustVelocity = new Vector2(-0.5f, -2f).RotatedBy(MathHelper.Lerp(0f, MathHelper.TwoPi * Owner.direction, Prog));
 
             Spark spark = new();
             spark.PrepareSpark(Main.rand.NextVector2FromRectangle(dustRect), dustVelocity, dustVelocity.ToRotation() + MathHelper.PiOver2, Color.CornflowerBlue, 0.4f, false, 30, SparkDrawMode.Additive, 2f);

@@ -21,11 +21,7 @@ namespace Talid.Content.RiftBiome.RiftDesertResources
 
         public override void AddRecipes()
         {
-            CreateRecipe(8)
-                .AddIngredient<Living_Shadow>(2)
-                .AddIngredient(ItemID.HardenedSandWall, 2)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
     }
 }

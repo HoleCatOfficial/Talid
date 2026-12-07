@@ -768,7 +768,6 @@ namespace Talid.Common
 
         public static int[] OwnedByBossNPC = ProjectileID.Sets.Factory.CreateNamedSet("OnwedByBossNPC").Description("When bosses of a given type despawn, instances of projectiles with types 'owned' by that type will be despawned instantly.").RegisterIntSet();
         public static Tuple<int[], int[]>[] InflictsDebuffs = ProjectileID.Sets.Factory.CreateNamedSet("InflictsDebuffs").Description("Used by Talid for easy infliction of modded debuffs by vanilla projectiles.").RegisterCustomSet<Tuple<int[], int[]>>(new Tuple<int[], int[]>([0], [0]));
-
     }
 
     public class SwapSolidTileAndFrame : GenAction
@@ -1672,34 +1671,6 @@ namespace Talid.Common
             DTFlags.StellarGogglesEquipped = false;
         }
     }
-
-    public class ColorPalette
-    {
-        public string Name { get; }
-        public Color[] Colors { get; }
-
-        public ColorPalette(string name, params Color[] colors)
-        {
-            if (colors.Length != 5)
-                throw new ArgumentException("A palette must contain exactly 5 colors.");
-
-            Name = name;
-            Colors = colors;
-        }
-
-        public Color GetColor(int index)
-        {
-            if (index < 0 || index >= Colors.Length)
-                throw new IndexOutOfRangeException("Palette index out of range.");
-
-            return Colors[index];
-        }
-    }
-
-
-
-
-
 
     /// <summary>
     /// A static class containing a library of colors used in the mod in order to avoid having to manually enter the RGB values for them when drawing.

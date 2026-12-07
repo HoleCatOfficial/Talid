@@ -180,7 +180,7 @@ namespace Talid.Content.Projectiles.ParentClasses
             Vector2 DustPos = Opus.Sine(Pos1, Pos2, 0.5f);
 
             PixelParticle Pixel = new();
-            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f);
+            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f, 30);
             ParticleEngine.Particles.Add(Pixel);
         }
 
@@ -192,7 +192,7 @@ namespace Talid.Content.Projectiles.ParentClasses
             Vector2 DustPos = Opus.Sine(Pos1, Pos2, 0.5f);
 
             PixelParticle Pixel = new();
-            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f);
+            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f, 30);
             ParticleEngine.Particles.Add(Pixel);
         }
 
