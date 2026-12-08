@@ -67,7 +67,7 @@ namespace Talid.Content.Equips.MalignantSet
 
         public override void UpdateEquip(Player player)
         {
-
+            player.GetModPlayer<MalignantPlayer>().Helm = true;
         }
 
         public override void ArmorSetShadows(Player player)
@@ -89,10 +89,12 @@ namespace Talid.Content.Equips.MalignantSet
     public class MalignantPlayer : ModPlayer
     {
         public bool Active = false;
+        public bool Helm = false;
 
         public override void ResetEffects()
         {
             Active = false;
+            Helm = false;
         }
 
         public override float UseSpeedMultiplier(Item item)
@@ -139,9 +141,9 @@ namespace Talid.Content.Equips.MalignantSet
 
         public override void ModifyManaCost(Item item, ref float reduce, ref float mult)
         {
-            if (Active)
+            if (Helm)
             {
-                mult = 0.85f;
+                mult = 0.82f;
             }
         }
         public override void ModifyItemScale(Item item, ref float scale)

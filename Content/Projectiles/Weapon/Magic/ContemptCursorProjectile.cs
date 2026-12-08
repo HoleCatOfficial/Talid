@@ -93,12 +93,16 @@ namespace Talid.Content.Projectiles.Weapon.Magic
             PauseBehavior = PauseBehavior.PauseWithGame
         };
         float P = 0f;
+        float sP = 0f;
 
+        float sO = 0f;
         float rad = 500f;
 
         int HoldTime = 0;
 
         bool used = false;
+
+        int cT = 0;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -124,7 +128,12 @@ namespace Talid.Content.Projectiles.Weapon.Magic
 
             if (player.HeldItem.type == ModContent.ItemType<Contempt>() && player.controlUseItem && !used)
             {
+                cT++;
                 Good = true;
+                if (cT % 30 == 0)
+                {
+                    Good = player.CheckMana(80, true);
+                }
 
 
                 if (HoldTime < 120)
@@ -135,7 +144,8 @@ namespace Talid.Content.Projectiles.Weapon.Magic
 
                 Projectile.Opacity = MathHelper.Lerp(0f, 1f, HoldTime / 120f);
                 P = MathHelper.Lerp(-0.8f, 0f, HoldTime / 120f);
-
+                sP = P;
+                sO = Projectile.Opacity;
 
 
 
@@ -162,9 +172,9 @@ namespace Talid.Content.Projectiles.Weapon.Magic
             else
             {
                 used = true;
-                Projectile.Opacity = MathHelper.Lerp(1f, 0f, (Projectile.timeLeft / 120f).Inverse());
+                Projectile.Opacity = MathHelper.Lerp(sO, 0f, (Projectile.timeLeft / 120f).Inverse());
 
-                P = MathHelper.Lerp(0f, -0.8f, (Projectile.timeLeft / 120f).Inverse());
+                P = MathHelper.Lerp(sP, -0.8f, (Projectile.timeLeft / 120f).Inverse());
             }
 
 

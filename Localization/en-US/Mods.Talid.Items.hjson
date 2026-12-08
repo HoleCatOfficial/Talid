@@ -1865,7 +1865,7 @@ TenebrousArchmageCowl: {
 
 TenebrousTradewinds: {
 	DisplayName: Tenebrous Tradewinds
-	Tooltip: ""
+	Tooltip: Releases homing wind darts.
 }
 
 PhosphorBronzeJavelin: {
@@ -2109,7 +2109,7 @@ FleeceRobe: {
 
 InsurgentCirclet: {
 	DisplayName: Insurgent Circlet
-	Tooltip: ""
+	Tooltip: 10% increased move speed.
 	SetBonus:
 		'''
 		Wrathful spirits will coalesce near you, fuelled by your will. The number of spirits is capped at 10.
@@ -2119,13 +2119,13 @@ InsurgentCirclet: {
 }
 
 InsurgentBodyArmor: {
-	Tooltip: ""
+	Tooltip: 7% increased critical strike chance.
 	DisplayName: Insurgent Body Armor
 }
 
 InsurgentFaulds: {
 	DisplayName: Insurgent Faulds
-	Tooltip: ""
+	Tooltip: 10% increased Scepter Throw Speed.
 }
 
 GoodOmen: {
@@ -2248,17 +2248,17 @@ WitheredBouqet: {
 
 TenebrousDemonChausses: {
 	DisplayName: Tenebrous Demon Chausses
-	Tooltip: ""
+	Tooltip: 16% increased ranged attack speed.
 }
 
 TenebrousDemonChestplate: {
 	DisplayName: Tenebrous Demon Chestplate
-	Tooltip: ""
+	Tooltip: 10% increased movement speed.
 }
 
 TenebrousDemonVisor: {
 	DisplayName: Tenebrous Demon Visor
-	Tooltip: ""
+	Tooltip: 14% increased Ranged Damage.
 	SetBonus:
 		'''
 		Shooting enemies builds charge up to three tiers.
@@ -2573,7 +2573,7 @@ RiftVial: {
 }
 
 InfernalTiara: {
-	Tooltip: "'Bathe in regal hellfire'"
+	Tooltip: 16% increased Scepter Class damage.
 	SetBonus:
 		'''
 		You are immune to lava.
@@ -2584,7 +2584,7 @@ InfernalTiara: {
 }
 
 InfernalDress: {
-	Tooltip: "'Bathe in regal hellfire'"
+	Tooltip: 12% increased attack speed.
 	DisplayName: Infernal Dress
 }
 
@@ -3344,26 +3344,41 @@ ScholarShirt: {
 
 NightBodyArmor: {
 	DisplayName: Night Body Armor
-	Tooltip: Imbued with the darkness of your world's evil...
+	Tooltip:
+		'''
+		Scepter Class throw range increased by 60.
+		"Imbued with the darkness of your world's evil..."
+		'''
 }
 
 NightHood: {
 	DisplayName: Night Hood
 	Tooltip:
 		'''
+		20% increased Scepter Class throw speed.
+		"Imbued with the darkness of your world's evil..."
+		'''
+	SetBonus:
+		'''
+		Scepter Class throw speed doubled.
+
 		Thrown scepters within a certain range to the player can be teleported to by pressing the down key.
 		Upon teleporting, you recieve a second of immunity and release a homing burst of souls of night.
 		Teleportation has a 6 second cooldown, as displayed by the cooldown bar.
 
 		If moving fast enough horizontally, you will spawn homing souls of night as you travel.
 
-		"Imbued with the darkness of your world's evil..."
+
 		'''
 }
 
 NightLegArmor: {
 	DisplayName: Night Leg Armor
-	Tooltip: Imbued with the darkness of your world's evil...
+	Tooltip:
+		'''
+		11% increased Scepter Class damage.
+		"Imbued with the darkness of your world's evil..."
+		'''
 }
 
 SpookyScroll1: {
@@ -4357,7 +4372,7 @@ MalignantBodyArmor: {
 
 MalignantHelm: {
 	DisplayName: Malignant Helm
-	Tooltip: ""
+	Tooltip: 18% reduced mana cost.
 	SetBonus:
 		'''
 		Increases class Damage accordingly:
@@ -4369,7 +4384,6 @@ MalignantHelm: {
 		Rogue / Thrower: 10%
 
 		Increases Melee weapon scale by 22.5%.
-		Decreases Mana cost by 30%.
 
 		Increases the speed of classes accordingly:
 		Melee: 35%
@@ -4718,9 +4732,9 @@ Expidition: {
 HoleCatHead: {
 	SetBonus:
 		'''
-		25% increased all-class damage.
-		5% increased all-class use speed.
-		10% increased all-class knockback.
+		25% increased damage.
+		5% increased use speed.
+		10% increased knockback.
 		+3 Sentry Slots
 		'''
 	CalamityBonus:
@@ -4728,18 +4742,32 @@ HoleCatHead: {
 		Counts as Rogue Armor.
 		+ 120 Max Stealth.
 		'''
-	DisplayName: Hole Cat Head
-	Tooltip: Despite just being a replica, some of the signature black sludge is inside.
+	DisplayName: HoleCat Head
+	Tooltip:
+		'''
+		40% increased Scepter Class throw speed.
+		'Despite just being a replica, some of the signature black sludge is inside.'
+		'''
 }
 
 HoleCatBody: {
-	DisplayName: Hole Cat Body
-	Tooltip: Despite just being a replica, some of the signature black sludge is inside.
+	DisplayName: HoleCat Body
+	Tooltip:
+		'''
+		+2 minion slots.
+		21% increased movement speed.
+
+		'Despite just being a replica, some of the signature black sludge is inside.'
+		'''
 }
 
 HoleCatLegs: {
-	DisplayName: Hole Cat Legs
-	Tooltip: Despite just being a replica, some of the signature black sludge is inside.
+	DisplayName: HoleCat Legs
+	Tooltip:
+		'''
+		10% reduced incoming damage.
+		'Despite just being a replica, some of the signature black sludge is inside.'
+		'''
 }
 
 Expedition: {

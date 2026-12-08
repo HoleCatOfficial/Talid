@@ -19,6 +19,7 @@ namespace Talid.Content.Equips.NightSet
 
         public override void UpdateEquip(Player player)
         {
+            player.GetDamage<ScepterClass>() += 0.11f;
         }
 
         public override void AddRecipes()

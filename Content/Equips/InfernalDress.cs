@@ -56,6 +56,8 @@ namespace Talid.Content.Equips
             }
 
             Lighting.AddLight(player.Center, new Color(255, 49, 32).ToVector3() * 0.5f);
+
+            player.GetAttackSpeed(DamageClass.Generic) += 0.12f;
         }
 
         public override void AddRecipes()

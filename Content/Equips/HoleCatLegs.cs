@@ -22,7 +22,7 @@ namespace Talid.Content.Equips
 
         public override void UpdateEquip(Player player)
         {
-
+            player.endurance += 0.1f;
         }
     }
 }

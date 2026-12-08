@@ -26,6 +26,9 @@ namespace Talid.Content.Equips
             Item.rare = ModContent.RarityType<ShimmeringRarity>();
             Item.defense = 17;
         }
+
+        //player.GetDamage(DamageClass.Ranged) += 0.14f;
+
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<TenebrousDemonChestplate>() && legs.type == ModContent.ItemType<TenebrousDemonChausses>();

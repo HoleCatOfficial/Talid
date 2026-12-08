@@ -45,6 +45,9 @@ namespace Talid.Content.Equips
             Item.rare = ModContent.RarityType<ScepterArmorPHMRarity>();
             Item.defense = 8;
         }
+
+
+        //player.GetDamage<ScepterClass>() += 0.16f;
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<InfernalDress>();

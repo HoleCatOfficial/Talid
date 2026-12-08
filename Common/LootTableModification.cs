@@ -17,6 +17,11 @@ namespace Talid.Common
             {
                 itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<EnchantedScepter>(), 5, 1, 1));
             }
+
+            if (item.type == ItemID.MoonLordBossBag)
+            {
+                itemLoot.Add(ItemDropRule.ByCondition(new Conditions.IsExpert(), ModContent.ItemType<LunacyParasite>(), 1, 1, 1));
+            }
         }
     }
 
@@ -31,6 +36,11 @@ namespace Talid.Common
             if (npc.type == NPCID.CursedSkull)
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CurseScroll>(), 50));
+            }
+
+            if (npc.type == NPCID.MoonLordCore)
+            {
+                npcLoot.Add(ItemDropRule.ByCondition(new NotExpertDropRuleCondition(), ModContent.ItemType<LunacyParasite>(), 1));
             }
         }
     }

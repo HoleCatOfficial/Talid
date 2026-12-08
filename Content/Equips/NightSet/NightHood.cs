@@ -30,7 +30,7 @@ namespace Talid.Content.Equips.NightSet
 
         public override void UpdateEquip(Player player)
         {
-
+            player.ScepterClass().ThrowSpeedModifier += 0.2f;
         }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
@@ -40,12 +40,13 @@ namespace Talid.Content.Equips.NightSet
 
         public override void UpdateArmorSet(Player player)
         {
+            player.DefaultSetBonusText(Item);
             if (player.TryGetModPlayer<NightPlayer>(out NightPlayer Night))
             {
                 Night.Active = true;
             }
             player.ScepterClass().Range += 60;
-            player.ScepterClass().ThrowSpeedModifier = 2f;
+            player.ScepterClass().ThrowSpeedModifier += 2f;
 
             if (Math.Abs(player.velocity.X) > 6.5)
             {

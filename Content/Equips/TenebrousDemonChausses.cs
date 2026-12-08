@@ -4,26 +4,23 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips
 {
-    // The AutoloadEquip attribute automatically attaches an equip texture to this item.
-    // Providing the EquipType.Legs value here will result in TML expecting a X_Legs.png file to be placed next to the item's main texture.
     [AutoloadEquip(EquipType.Legs)]
     public class TenebrousDemonChausses : ModItem
     {
 
         public override void SetDefaults()
         {
-            Item.width = 22; // Width of the item
-            Item.height = 18; // Height of the item
-            Item.value = Item.sellPrice(gold: 8); // How many coins the item is worth
-            Item.rare = ModContent.RarityType<ShimmeringRarity>(); // The rarity of the item
-            Item.defense = 27; // The amount of defense the item will give when equipped
+            Item.width = 22;
+            Item.height = 18;
+            Item.value = Item.sellPrice(gold: 8);
+            Item.rare = ModContent.RarityType<ShimmeringRarity>();
+            Item.defense = 27;
         }
 
         public override void UpdateEquip(Player player)
         {
+            player.GetAttackSpeed(DamageClass.Ranged) += 0.16f;
         }
-
-
 
         public override void AddRecipes()
         {

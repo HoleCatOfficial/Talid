@@ -3,22 +3,21 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips
 {
-    // The AutoloadEquip attribute automatically attaches an equip texture to this item.
-    // Providing the EquipType.Legs value here will result in TML expecting a X_Legs.png file to be placed next to the item's main texture.
     [AutoloadEquip(EquipType.Legs)]
     public class InsurgentFaulds : ModItem
     {
         public override void SetDefaults()
         {
-            Item.width = 22; // Width of the item
-            Item.height = 18; // Height of the item
-            Item.value = Item.sellPrice(gold: 1); // How many coins the item is worth
-            Item.rare = ModContent.RarityType<PearlRarity>(); // The rarity of the item
-            Item.defense = 6; // The amount of defense the item will give when equipped
+            Item.width = 22;
+            Item.height = 18;
+            Item.value = Item.sellPrice(gold: 1);
+            Item.rare = ModContent.RarityType<PearlRarity>();
+            Item.defense = 6;
         }
 
         public override void UpdateEquip(Player player)
         {
+            player.ScepterClass().ThrowSpeedModifier += 0.1f;
         }
     }
 }

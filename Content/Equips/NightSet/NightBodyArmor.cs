@@ -35,7 +35,7 @@ namespace Talid.Content.Equips.NightSet
 
         public override void UpdateEquip(Player player)
         {
-
+            player.ScepterClass().Range += 60;
         }
 
         public override void AddRecipes()

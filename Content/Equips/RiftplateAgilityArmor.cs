@@ -14,7 +14,7 @@ namespace Talid.Content.Equips
             Item.height = 18;
             Item.value = Item.sellPrice(gold: 1);
             Item.rare = ModContent.RarityType<RiftRarity>(); // The rarity of the item
-            Item.defense = 43;
+            Item.defense = 20;
         }
 
         public override void UpdateEquip(Player player)

@@ -19,5 +19,8 @@ namespace Talid.Content.Equips
             Item.rare = ModContent.RarityType<DevRarity>();
             Item.defense = 55;
         }
+
+        //player.moveSpeed += 0.21f;
+        //player.MaxMinions += 2;
     }
 }

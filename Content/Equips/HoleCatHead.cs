@@ -23,6 +23,7 @@ namespace Talid.Content.Equips
             Item.defense = 23;
         }
 
+        //player.ScepterClass().ThrowSpeedModifier += 0.4f;
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
