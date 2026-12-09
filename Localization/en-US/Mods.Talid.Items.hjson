@@ -6020,3 +6020,13 @@ DreadCarver: {
 
 		'''
 }
+
+Item_VesperBrick: {
+	DisplayName: Item_ Vesper Brick
+	Tooltip: ""
+}
+
+Item_VesperBrickWall: {
+	DisplayName: Item_ Vesper Brick Wall
+	Tooltip: ""
+}

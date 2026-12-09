@@ -2,7 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Talid.Content.Tiles
+namespace Talid.Content.Tiles.Furniture
 {
     public class Item_HeliciteBrick : ModItem
     {

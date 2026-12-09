@@ -1,4 +1,5 @@
-﻿using Terraria;
+﻿using Talid.Content.Tiles.Furniture;
+using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 

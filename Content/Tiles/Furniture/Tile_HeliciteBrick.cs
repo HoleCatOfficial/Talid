@@ -4,7 +4,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace Talid.Content.Tiles
+namespace Talid.Content.Tiles.Furniture
 {
     public class Tile_HeliciteBrick : ModTile
     {
