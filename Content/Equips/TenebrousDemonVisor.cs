@@ -27,7 +27,10 @@ namespace Talid.Content.Equips
             Item.defense = 17;
         }
 
-        //player.GetDamage(DamageClass.Ranged) += 0.14f;
+        public override void UpdateEquip(Player player)
+        {
+            player.GetDamage(DamageClass.Ranged) += 0.14f;
+        }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {

@@ -46,8 +46,11 @@ namespace Talid.Content.Equips
             Item.defense = 8;
         }
 
+        public override void UpdateEquip(Player player)
+        {
+            player.GetDamage<ScepterClass>() += 0.16f;
+        }
 
-        //player.GetDamage<ScepterClass>() += 0.16f;
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<InfernalDress>();

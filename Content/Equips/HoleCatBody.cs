@@ -20,7 +20,10 @@ namespace Talid.Content.Equips
             Item.defense = 55;
         }
 
-        //player.moveSpeed += 0.21f;
-        //player.MaxMinions += 2;
+        public override void UpdateEquip(Player player)
+        {
+            player.moveSpeed += 0.21f;
+            player.maxMinions += 2;
+        }
     }
 }
