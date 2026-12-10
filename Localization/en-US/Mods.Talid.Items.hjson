@@ -6030,3 +6030,33 @@ Item_VesperBrickWall: {
 	DisplayName: Item_ Vesper Brick Wall
 	Tooltip: ""
 }
+
+Item_VesperChandelier: {
+	DisplayName: Item_ Vesper Chandelier
+	Tooltip: ""
+}
+
+Item_VesperCandle: {
+	DisplayName: Item_ Vesper Candle
+	Tooltip: ""
+}
+
+Item_VesperPlatform: {
+	DisplayName: Item_ Vesper Platform
+	Tooltip: ""
+}
+
+Item_VesperCandelabra: {
+	DisplayName: Item_ Vesper Candelabra
+	Tooltip: ""
+}
+
+Item_VesperLamp: {
+	DisplayName: Item_ Vesper Lamp
+	Tooltip: ""
+}
+
+Item_VesperLantern: {
+	DisplayName: Item_ Vesper Lantern
+	Tooltip: ""
+}

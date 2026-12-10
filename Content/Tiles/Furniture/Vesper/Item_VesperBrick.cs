@@ -31,6 +31,7 @@ namespace Talid.Content.Tiles.Furniture.Vesper
             CreateRecipe(5)
                 .AddIngredient(ItemID.StoneBlock, 5)
                 .AddIngredient<Resources.Vesper>()
+                .AddTile(TileID.WorkBenches)
                 .Register();
         }
     }
