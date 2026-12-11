@@ -92,7 +92,11 @@ internal class MusicDisplayCalls : ModSystem
         AddMusic("Assets/Music/TenebrisCorruption", "TenebrisCorruption", "Author1", FranciumColors);
         AddMusic("Assets/Music/DTShimmerMusic", "Shimmer", "Author1", FranciumColors);
         AddMusic("Assets/Music/UnfinishedBoss", "BetaBoss", "Author2", ZantasColors);
+        AddMusic("Assets/Music/UnfinishedBoss2", "BetaBossNew", "Author1", FranciumColors);
         AddMusic("Assets/Music/SolarEclipse", "SolarEclipse", "Author1", FranciumColors);
+        AddMusic("Assets/Music/WyvEtern", "WyvernEternity", "Author1", FranciumColors);
+        AddMusic("Assets/Music/MasoWyvern", "WyvernMasochist", "Author6", MiscColors);
+
 
         AddMusic("Assets/Music/BloodMoon/BloodMoonTier1", "BloodMoonTier1", "Author1", FranciumColors);
         AddMusic("Assets/Music/BloodMoon/BloodMoonTier2", "BloodMoonTier2", "Author1", FranciumColors);

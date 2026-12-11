@@ -8,6 +8,7 @@ using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.DataStructures;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -188,6 +189,9 @@ namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
             DTUtils.instance.ScrollingTextureSpine(L, DTAssetLib.Streak(8, true), ColorLib.TenebrisGradient with { A = 0 }, Main.spriteBatch, BlendState.Additive, oF, WidthScl * 0.5f, 1f);
 
             DTUtils.instance.ScrollingTextureSpine(L, DTAssetLib.Streak(3, true), Color.White with { A = 0 } * 0.8f, Main.spriteBatch, BlendState.Additive, oF2, WidthScl * 0.6f, 1f);
+
+            Main.EntitySpriteDraw(DTAssetLib.FeatheredCircle.Value, L.End - Main.screenPosition, null, ColorLib.TenebrisGradient with { A = 0 }, 0f, DTAssetLib.FeatheredCircle.Value.Size() / 2, WidthScl, SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(DTAssetLib.FeatheredCircle.Value, L.End - Main.screenPosition, null, Color.White with { A = 0 }, 0f, DTAssetLib.FeatheredCircle.Value.Size() / 2, WidthScl * 0.8f, SpriteEffects.None, 0);
 
             return false;
         }
