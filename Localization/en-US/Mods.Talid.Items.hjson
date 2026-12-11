@@ -6022,41 +6022,76 @@ DreadCarver: {
 }
 
 Item_VesperBrick: {
-	DisplayName: Item_ Vesper Brick
+	DisplayName: Vesper Brick
 	Tooltip: ""
 }
 
 Item_VesperBrickWall: {
-	DisplayName: Item_ Vesper Brick Wall
+	DisplayName: Vesper Brick Wall
 	Tooltip: ""
 }
 
 Item_VesperChandelier: {
-	DisplayName: Item_ Vesper Chandelier
+	DisplayName: Dream Chandelier
 	Tooltip: ""
 }
 
 Item_VesperCandle: {
-	DisplayName: Item_ Vesper Candle
+	DisplayName: Dream Candle
 	Tooltip: ""
 }
 
 Item_VesperPlatform: {
-	DisplayName: Item_ Vesper Platform
+	DisplayName: Dream Platform
 	Tooltip: ""
 }
 
 Item_VesperCandelabra: {
-	DisplayName: Item_ Vesper Candelabra
+	DisplayName: Dream Candelabra
 	Tooltip: ""
 }
 
 Item_VesperLamp: {
-	DisplayName: Item_ Vesper Lamp
+	DisplayName: Dream Lamp
 	Tooltip: ""
 }
 
 Item_VesperLantern: {
-	DisplayName: Item_ Vesper Lantern
+	DisplayName: Dream Lantern
 	Tooltip: ""
+}
+
+Item_VesperBed: {
+	DisplayName: Dream Bed
+	Tooltip: ""
+}
+
+Item_VesperChair: {
+	DisplayName: Dream Chair
+	Tooltip: ""
+}
+
+Item_VesperClock: {
+	DisplayName: Dream Clock
+	Tooltip: ""
+}
+
+Item_VesperTable: {
+	DisplayName: Dream Table
+	Tooltip: ""
+}
+
+Item_VesperChest: {
+	DisplayName: Dream Chest
+	Tooltip: ""
+}
+
+Item_VesperDresser: {
+	DisplayName: Dream Dresser
+	Tooltip: ""
+}
+
+Item_DreamstoneColumn: {
+	DisplayName: Dreamstone Column
+	Tooltip: Does not function as intended. Do not use.
 }
