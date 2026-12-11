@@ -11,8 +11,10 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Tiles.Furniture.Vesper
 {
+
     public class Tile_VesperBrick : ModTile
     {
+        public static Color Map = new Color(144, 124, 102);
         public override void SetStaticDefaults()
         {
             Main.tileSpelunker[Type] = true;
