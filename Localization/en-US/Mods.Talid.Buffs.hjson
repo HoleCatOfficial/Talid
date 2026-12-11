@@ -375,7 +375,7 @@ Defilement: {
 
 WispMinionBuff: {
 	DisplayName: Wisp
-	Description: It's cold...
+	Description: ""
 }
 
 UrcerisMiniBuff: {

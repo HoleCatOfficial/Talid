@@ -48,5 +48,14 @@ namespace Talid.Content.SummonItems
             player.AddBuff(Item.buffType, 120);
             return true;
         }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient<LifeEcho>(10)
+                .AddIngredient(ItemID.Wood, 3)
+                .AddTile(TileID.WorkBenches)
+                .Register();
+        }
     }
 }

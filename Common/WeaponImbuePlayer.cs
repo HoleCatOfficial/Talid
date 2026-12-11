@@ -2,6 +2,8 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using Microsoft.Xna.Framework;
+using OpusLib;
+using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.ID;
@@ -201,8 +203,9 @@ namespace Talid.Common
                         {
                             if (Main.rand.NextBool(5))
                             {
-                                Dust dust = Dust.NewDustDirect(new Vector2(hitbox.X, hitbox.Y), hitbox.Width, hitbox.Height, ModContent.DustType<RiftDust>());
-                                dust.velocity *= 0.5f;
+                                PixelParticle Pixel = new();
+                                Pixel.Initialize(Main.rand.NextVector2FromRectangle(hitbox), Main.rand.NextVector2Circular(1f, 1f), OpusColorUtils.MultiLerp(Opus.Sine(0f, 1f), ColorLib.HeliciteColorMap), 2f);
+                                ParticleEngine.BehindProjectiles.Add(Pixel);
                             }
                             break;
                         }
@@ -367,8 +370,9 @@ namespace Talid.Common
                         {
                             if (Main.rand.NextBool(5))
                             {
-                                Dust dust = Dust.NewDustDirect(boxPosition, boxWidth, boxHeight, ModContent.DustType<RiftDust>());
-                                dust.velocity *= 0.5f;
+                                PixelParticle Pixel = new();
+                                Pixel.Initialize(Main.rand.NextVector2FromRectangle(hitbox), Main.rand.NextVector2Circular(1f, 1f), OpusColorUtils.MultiLerp(Opus.Sine(0f, 1f), ColorLib.HeliciteColorMap), 2f);
+                                ParticleEngine.BehindProjectiles.Add(Pixel);
                             }
                             break;
                         }

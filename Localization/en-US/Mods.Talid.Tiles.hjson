@@ -34,3 +34,12 @@ Tile_CerebralChest: {
 
 Tile_SanctifiedBrick.MapEntry: Mods.Talid.Tiles.Tile_SanctifiedBrick.MapEntry
 Tile_DecoCrate.MapEntry: Mods.Talid.Tiles.Tile_DecoCrate.MapEntry
+Tile_VesperBrick.MapEntry: Mods.Talid.Tiles.Tile_VesperBrick.MapEntry
+
+Tile_VesperChest: {
+	MapEntry0: Mods.Talid.Tiles.Tile_VesperChest.MapEntry0
+	MapEntry1: Mods.Talid.Tiles.Tile_VesperChest.MapEntry1
+}
+
+Tile_VesperDresser.MapEntry: Mods.Talid.Tiles.Tile_VesperDresser.MapEntry
+Tile_DreamstoneColumn.MapEntry: Mods.Talid.Tiles.Tile_DreamstoneColumn.MapEntry
