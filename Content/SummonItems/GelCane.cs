@@ -1,12 +1,10 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class GelCane : ModItem
     {

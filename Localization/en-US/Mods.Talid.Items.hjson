@@ -452,17 +452,18 @@ RiftPropulsion: {
 
 HeliciteChausses: {
 	DisplayName: Helicite Chausses
-	Tooltip: ""
+	Tooltip: Attacks ignore 10 points of enemy defense.
 }
 
 HeliciteCowl: {
 	DisplayName: Helicite Cowl
-	Tooltip: ""
+	Tooltip: 20% increased Ranged critical strike chance.
+	SetBonus: x1.25% Ranged Damage.
 }
 
 HeliciteRobe: {
 	DisplayName: Helicite Robe
-	Tooltip: ""
+	Tooltip: 8% increased attack speed.
 }
 
 HeliciteHeadgear: {
@@ -595,13 +596,13 @@ ConstantineMask: {
 	Tooltip: You are immune to Ichor.
 	SetBonus:
 		'''
-			3% Increased item Use Speed.
-			You have a random chance, when hitting an NPC, to inflict one of 5 debuffs for 5 seconds:
-			- Electrified
-			- Hellfire
-			- Ichor
-			- Cursed Inferno
-			- Spirit Drift
+		3% Increased item Use Speed.
+		You have a random chance, when hitting an NPC, to inflict one of 5 debuffs for 5 seconds:
+		- Electrified
+		- Hellfire
+		- Ichor
+		- Cursed Inferno
+		- Spirit Drift
 		'''
 }
 
@@ -609,8 +610,8 @@ CoatStantine: {
 	DisplayName: CoatStantine
 	Tooltip:
 		'''
-			You are immune to Electrified.
-			5% increased All-class damage.
+		You are immune to Electrified.
+		5% increased All-class damage.
 		'''
 }
 
@@ -618,8 +619,8 @@ ConstanJeans: {
 	DisplayName: ConstanJeans
 	Tooltip:
 		'''
-			You are immune to Hellfire.
-			16% increased Critical Strike Chance.
+		You are immune to Hellfire.
+		16% increased Critical Strike Chance.
 		'''
 }
 
@@ -1220,28 +1221,26 @@ AchievementUndoer: {
 ShadowScepter: {
 	Tooltip:
 		'''
-		A dreadful scepter, wielded by unruly mages.
-		Left click to shoot homing shadowflame darts, Right click to throw the scepter.
+		Left click to shoot homing shadowflame darts.
+		Right click to throw the scepter.
 		'''
 	DisplayName: Shadow Scepter
+	Profile: "[i:Talid/ShadowScepter] A shadowflame shot."
 }
 
 NatureScepter: {
 	DisplayName: Nature Scepter
 	Tooltip:
 		'''
-		A wild scepter with all the lustre of a verdant emerald, and all the potency of the Jungle.
-		Left click to shoot jungle spore clouds, Right click to throw the scepter, which will release spores in its path.
+		Left click to shoot jungle spore clouds.
+		Right click to throw the scepter, which will release spores in its path.
 		'''
+	Profile: "[i:Talid/NatureScepter] A venom shot."
 }
 
 NecroScepter: {
 	DisplayName: Necro Scepter
-	Tooltip:
-		'''
-		A rudimentary, ugly construct, the amalgamation of scavenged remains.
-		Left click to shoot homing posessed bones, Right click to throw the scepter, which will lock enemies in a bony prison for a short time on hit.
-		'''
+	Tooltip: Left click to shoot homing posessed bones, Right click to throw the scepter.
 }
 
 ObsidianOculus: {
@@ -1792,7 +1791,7 @@ AuraThiefCuisses: {
 
 AuraThiefHeadgear: {
 	DisplayName: Hollow Walker Headgear
-	Tooltip: Headgear of thievery and dishonor. As pale as your eyes.
+	Tooltip: 5% increased critical strike chance.
 	SetBonus:
 		'''
 		11% increased Melee damage.
@@ -1866,7 +1865,7 @@ TenebrousArchmageCowl: {
 
 TenebrousTradewinds: {
 	DisplayName: Tenebrous Tradewinds
-	Tooltip: ""
+	Tooltip: Releases homing wind darts.
 }
 
 PhosphorBronzeJavelin: {
@@ -2010,12 +2009,8 @@ DebugStar: {
 
 StellarFoxScepter: {
 	DisplayName: Stellar Fox Scepter
-	Tooltip:
-		'''
-		Shoots homing stellar fox apparitions that explode on collision and inflict galantine burn.
-		Throws have no native special effect.
-		Dedicated to: TopFox6 the PipeBomb Fox.
-		'''
+	Tooltip: Shoots homing stellar fox apparitions that explode on collision and inflict galantine burn.
+	Profile: "[i:Talid/StellarFoxScepter] A stellar shot."
 }
 
 StellarBow: {
@@ -2114,7 +2109,7 @@ FleeceRobe: {
 
 InsurgentCirclet: {
 	DisplayName: Insurgent Circlet
-	Tooltip: ""
+	Tooltip: 10% increased move speed.
 	SetBonus:
 		'''
 		Wrathful spirits will coalesce near you, fuelled by your will. The number of spirits is capped at 10.
@@ -2124,13 +2119,13 @@ InsurgentCirclet: {
 }
 
 InsurgentBodyArmor: {
-	Tooltip: ""
+	Tooltip: 7% increased critical strike chance.
 	DisplayName: Insurgent Body Armor
 }
 
 InsurgentFaulds: {
 	DisplayName: Insurgent Faulds
-	Tooltip: ""
+	Tooltip: 10% increased Scepter Throw Speed.
 }
 
 GoodOmen: {
@@ -2253,17 +2248,17 @@ WitheredBouqet: {
 
 TenebrousDemonChausses: {
 	DisplayName: Tenebrous Demon Chausses
-	Tooltip: ""
+	Tooltip: 16% increased ranged attack speed.
 }
 
 TenebrousDemonChestplate: {
 	DisplayName: Tenebrous Demon Chestplate
-	Tooltip: ""
+	Tooltip: 10% increased movement speed.
 }
 
 TenebrousDemonVisor: {
 	DisplayName: Tenebrous Demon Visor
-	Tooltip: ""
+	Tooltip: 14% increased Ranged Damage.
 	SetBonus:
 		'''
 		Shooting enemies builds charge up to three tiers.
@@ -2485,6 +2480,7 @@ FrostScepter: {
 		Shoots Frost Fireballs
 		Thrown Scepters Spew Ice bolts as they travel.
 		'''
+	Profile: "[i:Talid/FrostScepter] A frostbite shot."
 }
 
 FungalScepter: {
@@ -2577,7 +2573,7 @@ RiftVial: {
 }
 
 InfernalTiara: {
-	Tooltip: "'Bathe in regal hellfire'"
+	Tooltip: 16% increased Scepter Class damage.
 	SetBonus:
 		'''
 		You are immune to lava.
@@ -2588,7 +2584,7 @@ InfernalTiara: {
 }
 
 InfernalDress: {
-	Tooltip: "'Bathe in regal hellfire'"
+	Tooltip: 12% increased attack speed.
 	DisplayName: Infernal Dress
 }
 
@@ -2614,7 +2610,7 @@ BeeHeadress: {
 		You release friendly bees when hit.
 		Scepters create bees on attacks, both shooting and throwing.
 		'''
-	Tooltip: ""
+	Tooltip: 7% increased Scepter Class damage.
 	DisplayName: Bee Headress
 }
 
@@ -2829,13 +2825,23 @@ TwilightInferno: {
 }
 
 EmberCane: {
-	Tooltip: ""
+	Tooltip:
+		'''
+		Shoots a weak spark.
+		Right click to throw the scepter.
+		'''
+	Profile: "[i:Talid/EmberCane] A fire shot."
 	DisplayName: Ember Cane
 }
 
 ThunderScepter: {
 	DisplayName: Thunder Scepter
-	Tooltip: ""
+	Tooltip:
+		'''
+		Shoots short bolts.
+		Thrown scepters last infinitely and zap nearby enemies.
+		'''
+	Profile: "[i:Talid/ThunderScepter] An electric shot."
 }
 
 DistendedBodyArmor: {
@@ -3338,26 +3344,41 @@ ScholarShirt: {
 
 NightBodyArmor: {
 	DisplayName: Night Body Armor
-	Tooltip: Imbued with the darkness of your world's evil...
+	Tooltip:
+		'''
+		Scepter Class throw range increased by 60.
+		"Imbued with the darkness of your world's evil..."
+		'''
 }
 
 NightHood: {
 	DisplayName: Night Hood
 	Tooltip:
 		'''
+		20% increased Scepter Class throw speed.
+		"Imbued with the darkness of your world's evil..."
+		'''
+	SetBonus:
+		'''
+		Scepter Class throw speed doubled.
+
 		Thrown scepters within a certain range to the player can be teleported to by pressing the down key.
 		Upon teleporting, you recieve a second of immunity and release a homing burst of souls of night.
 		Teleportation has a 6 second cooldown, as displayed by the cooldown bar.
 
 		If moving fast enough horizontally, you will spawn homing souls of night as you travel.
 
-		"Imbued with the darkness of your world's evil..."
+
 		'''
 }
 
 NightLegArmor: {
 	DisplayName: Night Leg Armor
-	Tooltip: Imbued with the darkness of your world's evil...
+	Tooltip:
+		'''
+		11% increased Scepter Class damage.
+		"Imbued with the darkness of your world's evil..."
+		'''
 }
 
 SpookyScroll1: {
@@ -3833,6 +3854,8 @@ InfectedScepter: {
 		Summons a ring of onyx crystals that home in on enemies.
 		When thrown, it leaves a trail of cursed fire and creates sprays of ichor when hitting an enemy.
 		'''
+	ProfileCursed: "[i:Talid/InfectedScepter] A cursed inferno shot."
+	ProfileIchor: "[i:Talid/InfectedScepter] An ichor shot."
 }
 
 ShadowMonarchHeadgear: {
@@ -3926,6 +3949,7 @@ HeliciteScepter: {
 		Shots slow to a halt and explode into four homing solar darts that inflict Daylight Overload.
 		Right click to throw, leaving behind a stationary trail of solar sparkles.
 		'''
+	Profile: "[i:Talid/HeliciteScepter] A daylight shot."
 }
 
 HeliciteHeadpiece: {
@@ -3946,15 +3970,11 @@ ElementalScepter: {
 		'''
 		Shoots three shots at a time.
 		They can vary from the following types:
-		[i:DestroyerTest/EmberCane] A hellfire shot,
-		[i:DestroyerTest/FrostScepter] A frostburn shot,
-		[i:DestroyerTest/ThunderScepter] An Electric shot.
-		[i:DestroyerTest/NatureScepter] A venom shot,
-		[i:DestroyerTest/ShadowScepter] A shadowflame shot,
-		[i:DestroyerTest/StellarFoxScepter] A galantine burn shot,
-		[i:DestroyerTest/RiftScepter] A Heliouric Shot,
-		[i:DestroyerTest/InfectedScepter] A Cursed Flame shot,
-		[i:DestroyerTest/InfectedScepter] An Ichor shot
+
+
+		'''
+	TooltipEnd:
+		'''
 		All shots will inflict their respective debuff.
 		The thrown scepter has a larger, sweeping hitbox that doesnt affect tile collision.
 		The thrown scepter also releases shimmering sparks that home in on enemies after a brief pause.
@@ -3974,7 +3994,7 @@ PendantofUnity: {
 InfectedPendant: {
 	Tooltip:
 		'''
-		You have a chance to release [i:DestroyerTest/VisceraPendant] Enchanted Blood and [i:DestroyerTest/DetritizedPendant] Tiny Eaters when throwing a scepter.
+		You have a chance to release [i:Talid/VisceraPendant] Enchanted Blood and [i:Talid/DetritizedPendant] Tiny Eaters when throwing a scepter.
 		13% increased Scepter Critical Strike Chance.
 		'''
 	DisplayName: Infected Pendant
@@ -3993,11 +4013,11 @@ ElementalPendant: {
 		Increases Scepter Class armor penetration by 15.
 		You have a 50% chance to release Terra Bolts and/or Terra Eaters when throwing a scepter.
 		Scepter Class projectiles will inflict the following debuffs on top of whatever Imbue you currently have.
-		[i:DestroyerTest/InfectedPendant] Cursed Flames,
-		[i:DestroyerTest/InfectedPendant] Ichor,
-		[i:DestroyerTest/FrigidPendant] Frostbite,
-		[i:DestroyerTest/SmolderingPendant] Hellfire
-		[i:DestroyerTest/HelicitePendant] Daylight Overload
+		[i:Talid/InfectedPendant] Cursed Flames,
+		[i:Talid/InfectedPendant] Ichor,
+		[i:Talid/FrigidPendant] Frostbite,
+		[i:Talid/SmolderingPendant] Hellfire
+		[i:Talid/HelicitePendant] Daylight Overload
 
 		'Elemental harmony, now hung from your neck!'
 		'''
@@ -4212,11 +4232,9 @@ TenebrousScroll: {
 }
 
 BalanceScepter: {
-	Tooltip:
-		'''
-		Shoots a balance bolt that inflicts both Night and Light Inferno.
-		Throws spew Night and Light fireballs in all directions that pierce / bounce twice.
-		'''
+	Tooltip: Shoots homing souls of light and night.
+	ProfileLight: "[i:Talid/BalanceScepter] A light shot."
+	ProfileNight: "[i:Talid/BalanceScepter] A night shot."
 	DisplayName: Balance Scepter
 }
 
@@ -4354,7 +4372,7 @@ MalignantBodyArmor: {
 
 MalignantHelm: {
 	DisplayName: Malignant Helm
-	Tooltip: ""
+	Tooltip: 18% reduced mana cost.
 	SetBonus:
 		'''
 		Increases class Damage accordingly:
@@ -4366,7 +4384,6 @@ MalignantHelm: {
 		Rogue / Thrower: 10%
 
 		Increases Melee weapon scale by 22.5%.
-		Decreases Mana cost by 30%.
 
 		Increases the speed of classes accordingly:
 		Melee: 35%
@@ -4715,9 +4732,9 @@ Expidition: {
 HoleCatHead: {
 	SetBonus:
 		'''
-		25% increased all-class damage.
-		5% increased all-class use speed.
-		10% increased all-class knockback.
+		25% increased damage.
+		5% increased use speed.
+		10% increased knockback.
 		+3 Sentry Slots
 		'''
 	CalamityBonus:
@@ -4725,18 +4742,32 @@ HoleCatHead: {
 		Counts as Rogue Armor.
 		+ 120 Max Stealth.
 		'''
-	DisplayName: Hole Cat Head
-	Tooltip: Despite just being a replica, some of the signature black sludge is inside.
+	DisplayName: HoleCat Head
+	Tooltip:
+		'''
+		40% increased Scepter Class throw speed.
+		'Despite just being a replica, some of the signature black sludge is inside.'
+		'''
 }
 
 HoleCatBody: {
-	DisplayName: Hole Cat Body
-	Tooltip: Despite just being a replica, some of the signature black sludge is inside.
+	DisplayName: HoleCat Body
+	Tooltip:
+		'''
+		+2 minion slots.
+		21% increased movement speed.
+
+		'Despite just being a replica, some of the signature black sludge is inside.'
+		'''
 }
 
 HoleCatLegs: {
-	DisplayName: Hole Cat Legs
-	Tooltip: Despite just being a replica, some of the signature black sludge is inside.
+	DisplayName: HoleCat Legs
+	Tooltip:
+		'''
+		10% reduced incoming damage.
+		'Despite just being a replica, some of the signature black sludge is inside.'
+		'''
 }
 
 Expedition: {
@@ -4949,11 +4980,7 @@ CosmicCrisis: {
 
 WispStaff: {
 	DisplayName: Wisp Staff
-	Tooltip:
-		'''
-		Summons a wisp to fight for you.
-		Right click to call the wisps to possess you, granting increased damage but slower movement speed.
-		'''
+	Tooltip: Summons a wisp to fight for you.
 }
 
 SunvineSting: {
@@ -5026,7 +5053,7 @@ ReanimationBow: {
 	DisplayName: Bow of Silencing
 	Tooltip:
 		'''
-		Using [i:DestroyerTest/SpiritArrow] Hushed Arrows allows you to 'silence' undead enemies, dealing area-of-effect damage to other undead.
+		Using [i:Talid/SpiritArrow] Hushed Arrows allows you to 'silence' undead enemies, dealing area-of-effect damage to other undead.
 		'The undead make wonderful peons, for their lifeless bodies are void of any meaningful resistance or consciousness.'
 		'''
 }
@@ -5611,12 +5638,12 @@ CaveDeck: {
 	Tooltip:
 		'''
 		In the heat of the Hellforge, much like the Origin, Terraria's material layers fuse together.
-		Combines the effects of [i:DestroyerTest/Instinct] [c/a6f244:Instinct], [i:DestroyerTest/Expedition] [c/837023:Expedition], [i:DestroyerTest/Depths] [c/1c1627:Depths], and [i:DestroyerTest/Fallen] [c/b04024:Fallen].
-		[i:DestroyerTest/Instinct] You get a dodge on a cooldown.
-		[i:DestroyerTest/Expedition] 22% faster pick speed.
-		[i:DestroyerTest/Expedition] 10% movement speed.
-		[i:DestroyerTest/Depths] You build up heat in hot areas that increases damage but decreases defense.
-		[i:DestroyerTest/Fallen] Increased Melee Scale
+		Combines the effects of [i:Talid/Instinct] [c/a6f244:Instinct], [i:Talid/Expedition] [c/837023:Expedition], [i:Talid/Depths] [c/1c1627:Depths], and [i:Talid/Fallen] [c/b04024:Fallen].
+		[i:Talid/Instinct] You get a dodge on a cooldown.
+		[i:Talid/Expedition] 22% faster pick speed.
+		[i:Talid/Expedition] 10% movement speed.
+		[i:Talid/Depths] You build up heat in hot areas that increases damage but decreases defense.
+		[i:Talid/Fallen] Increased Melee Scale
 		'''
 }
 
@@ -5961,18 +5988,18 @@ VisionOfNil: {
 	DisplayName: Vision Of Nil
 	Tooltip:
 		'''
-		Combines and enhances the effects of the [i:DestroyerTest/ShadeHeart], the [i:CalamityEntropy/ThiefsPocketwatchOfEclipse] Eclipse Pocketwatch, the [i:DestroyerTest/HematoidVisage] Hematoid Visage, and the [i:4006] Stalkers Quiver.
-		[i:DestroyerTest/ShadeHeart][i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 21% increased damage 
-		[i:DestroyerTest/ShadeHeart] Attacks ignore 30 points of enemy defense.
-		[i:DestroyerTest/ShadeHeart] Grants immunity to Shimmering Flames and Void Touched.
-		[i:DestroyerTest/ShadeHeart] 17% reduced incoming damage.
-		[i:DestroyerTest/ShadeHeart] You emit light and get a pet that doesn't consume pet slots.
-		[i:DestroyerTest/ShadeHeart] When damaged you release bursts of homing Void Stars.
-		[i:DestroyerTest/ShadeHeart] Minions inflict Void Touched and have a chance to create bursts of homing Void Stars when hitting an enemy.
-		[i:DestroyerTest/ShadeHeart] Massively boosted natural life regen.
+		Combines and enhances the effects of the [i:Talid/ShadeHeart], the [i:CalamityEntropy/ThiefsPocketwatchOfEclipse] Eclipse Pocketwatch, the [i:Talid/HematoidVisage] Hematoid Visage, and the [i:4006] Stalkers Quiver.
+		[i:Talid/ShadeHeart][i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 21% increased damage 
+		[i:Talid/ShadeHeart] Attacks ignore 30 points of enemy defense.
+		[i:Talid/ShadeHeart] Grants immunity to Shimmering Flames and Void Touched.
+		[i:Talid/ShadeHeart] 17% reduced incoming damage.
+		[i:Talid/ShadeHeart] You emit light and get a pet that doesn't consume pet slots.
+		[i:Talid/ShadeHeart] When damaged you release bursts of homing Void Stars.
+		[i:Talid/ShadeHeart] Minions inflict Void Touched and have a chance to create bursts of homing Void Stars when hitting an enemy.
+		[i:Talid/ShadeHeart] Massively boosted natural life regen.
 		[i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 20% increased ultimate charge rate.
 		[i:CalamityEntropy/ThiefsPocketwatchOfEclipse] 15% increased damage during a Solar Eclipse.
-		[i:DestroyerTest/HematoidVisage] Thrower and Ranged proejctiles have a chance to create bursts of homing Void Stars when hitting an enemy.
+		[i:Talid/HematoidVisage] Thrower and Ranged proejctiles have a chance to create bursts of homing Void Stars when hitting an enemy.
 		[i:4006] Arrows inflict Void Touched.
 		[i:4006] Reduced aggro.
 		You are surrounded by void clouds.

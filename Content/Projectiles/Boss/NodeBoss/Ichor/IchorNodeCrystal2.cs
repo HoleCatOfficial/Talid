@@ -1,6 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
+namespace Talid.Content.Projectiles.Boss.NodeBoss.Ichor
 {
     public class IchorNodeCrystal2 : ModProjectile
     {
@@ -106,7 +105,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/CrystalBreak") with { MaxInstances = 0, PitchVariance = 0.5f }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/CrystalBreak") with { MaxInstances = 0, PitchVariance = 0.5f }, Projectile.Center);
             SoundEngine.PlaySound(SoundID.Item14);
             for (int g = 0; g < 4; g++)
             {

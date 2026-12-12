@@ -1,14 +1,10 @@
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
 
     public class SoulEdge : ModItem
@@ -24,7 +20,7 @@ namespace DestroyerTest.Content.MeleeWeapons
             Item.height = 40;
 
             Item.useStyle = ItemUseStyleID.Swing;
-            Item.useTime = 20; 
+            Item.useTime = 20;
             Item.useAnimation = 20;
             Item.autoReuse = true;
 

@@ -1,15 +1,15 @@
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
+using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using OpusLib.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
+namespace Talid.Content.Projectiles.Boss.TenebrousConstruct
 {
     public class DarkEnergyOrb : ModProjectile
     {
@@ -42,7 +42,12 @@ namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
             ro += 0.08f;
             DTTrail.DrawTrail(Main.spriteBatch, DTAssetLib.Streak(14).Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 15, ColorLib.TenebrisGradient * Projectile.Opacity, ro);
 
+
+            Opus.DrawTextureOnProj(DTAssetLib.FeatheredCircle, Projectile, ColorLib.TenebrisGradient with { A = 0 }, false, 0f, Opus.Sine(1.3f, 1f, 0.1f), Opus.Sine(1f, 1.3f, 0.1f));
+
             Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, ColorLib.TenebrisGradient));
+
+            Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, Color.White with { A = 0 }) with { scale = new Vector2(Opus.Sine(1.3f, 1f, 0.1f), Opus.Sine(1f, 1.3f, 0.1f)) });
 
             return false;
         }
@@ -114,11 +119,12 @@ namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item14);
-            for (int i = 0; i < 8; i++)
-            {
-                Dust.NewDustPerfect(Projectile.Center, DustID.TintableDustLighted, Main.rand.NextVector2Circular(3, 3), 0, ColorLib.TenebrisGradient);
-            }
+            SoundEngine.PlaySound(DTAssetLib.Zap with { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
+
+            BloomRingSharp ring = new();
+            ring.Prepare(Projectile.Center, Vector2.Zero, ColorLib.TenebrisGradient, 0.05f, 0.001f, 1f, BlendState.Additive);
+            ParticleEngine.BehindProjectiles.Add(ring);
+
         }
     }
 }

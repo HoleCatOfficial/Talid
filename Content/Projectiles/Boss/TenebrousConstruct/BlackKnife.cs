@@ -1,6 +1,5 @@
 ﻿using System.Linq;
 using BreadLibrary.Core;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -9,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
+namespace Talid.Content.Projectiles.Boss.TenebrousConstruct
 {
     public class BlackKnife : ModProjectile
     {

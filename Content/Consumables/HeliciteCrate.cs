@@ -1,14 +1,9 @@
-using DestroyerTest.Content.Consumables.Flasks;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     // Basic code for a fishing crate
     // The catch code is in a separate ModPlayer class (ExampleFishingPlayer)

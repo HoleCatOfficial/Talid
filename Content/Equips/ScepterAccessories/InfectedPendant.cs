@@ -1,16 +1,12 @@
 
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class InfectedPendant : ModItem
     {

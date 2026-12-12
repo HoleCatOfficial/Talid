@@ -9,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
     // This is great if you want to make melee weapons with complex swing behavior
@@ -283,7 +283,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
                 if (Timer == (int)(execTime * SPINTIME * 3 / 4))
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionT3Slash")); // Play sword sound again
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ConstitutionT3Slash")); // Play sword sound again
                     Projectile.ResetLocalNPCHitImmunity(); // Reset the local npc hit immunity for second half of spin
                 }
 

@@ -1,16 +1,16 @@
 
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class Endemy2Swing : BaseBroadswordProjectile

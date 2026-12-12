@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Particles;
@@ -14,7 +12,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon
+namespace Talid.Content.Projectiles.Weapon.Summon
 {
     public class TenebrisElementalMinion : ModProjectile
     {

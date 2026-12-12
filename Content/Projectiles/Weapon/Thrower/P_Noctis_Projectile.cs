@@ -1,9 +1,5 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -11,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class P_Noctis_Projectile : ModProjectile
     {

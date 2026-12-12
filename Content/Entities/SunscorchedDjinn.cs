@@ -1,9 +1,4 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -14,7 +9,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class SunscorchedDjinn : ModNPC
     {
@@ -168,7 +163,7 @@ namespace DestroyerTest.Content.Entities
                 SoundEngine.PlaySound(SoundID.DD2_BookStaffCast, NPC.Center);
                 DashCount++;
 
-                if (!DestroyerTestMod.EternityIsActive)
+                if (!TalidMod.EternityIsActive)
                 {
                     if (DashCount % 3 == 0)
                     {

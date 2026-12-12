@@ -1,11 +1,11 @@
 ﻿using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class ShadeWorldBestiary : ModBiome
     {
-        public override string BestiaryIcon => "DestroyerTest/Assets/Textures/ShadeWorldIcon";
+        public override string BestiaryIcon => "Talid/Assets/Textures/ShadeWorldIcon";
 
-        public override string MapBackground => "DestroyerTest/Assets/Textures/ShadeWorld";
+        public override string MapBackground => "Talid/Assets/Textures/ShadeWorld";
     }
 }

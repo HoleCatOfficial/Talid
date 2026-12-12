@@ -1,5 +1,4 @@
-﻿using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using Terraria;
@@ -7,7 +6,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources
+namespace Talid.Content.Resources
 {
     public class PhantasmalRemnant : ModItem
     {

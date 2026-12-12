@@ -1,11 +1,9 @@
-﻿
-using DestroyerTest.Content.Entities;
-using Terraria;
+﻿using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.CheatItems
+namespace Talid.Content.CheatItems
 {
     // This is the item used to summon a boss, in this case the modded Minion Boss from Example Mod. For vanilla boss summons, see comments in SetStaticDefaults
     public class TenebrousConstructSummoner : ModItem

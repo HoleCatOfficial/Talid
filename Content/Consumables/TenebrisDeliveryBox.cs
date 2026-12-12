@@ -1,12 +1,10 @@
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Content.Resources;
 using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class TenebrisDeliveryBox : ModItem
     {

@@ -1,4 +1,3 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -7,7 +6,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class WondersWillTealShot : ModProjectile
     {

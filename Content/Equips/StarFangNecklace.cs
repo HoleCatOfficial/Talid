@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class StarFangNecklace : ModItem
     {

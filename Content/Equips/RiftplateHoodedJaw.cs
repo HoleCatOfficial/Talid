@@ -1,14 +1,9 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     // The AutoloadEquip attribute automatically attaches an equip texture to this item.
     // Providing the EquipType.Head value here will result in TML expecting a X_Head.png file to be placed next to the item's main texture.

@@ -1,12 +1,7 @@
-using DestroyerTest.Content.Projectiles.Weapon.Summon.HeliciteWhip;
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class HeliciteWhip : ModItem
     {

@@ -1,10 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Fargos.ReusableSummons;
+using Talid.Common;
+using Talid.Common.Systems;
+using Talid.Content.Fargos.ReusableSummons;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Fargos
+namespace Talid.Content.Fargos
 {
     [JITWhenModsEnabled(DTCrossMod.FargosMutantName)]
     public class FargosNPCShopFiller : GlobalNPC

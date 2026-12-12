@@ -1,15 +1,14 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class Hellfire : ModProjectile, IHomingProjectile
     {

@@ -1,14 +1,13 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class PixelParticle : BaseParticle<PixelParticle>
     {
@@ -59,7 +58,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/PixelParticle").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/PixelParticle").Value;
             Vector2 origin = texture.Size() / 2f;
 
             var Cap = spriteBatch.Capture();
@@ -134,7 +133,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/PixelParticle").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/PixelParticle").Value;
             Vector2 origin = texture.Size() / 2f;
 
             var Cap = spriteBatch.Capture();

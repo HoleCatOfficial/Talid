@@ -1,8 +1,5 @@
 ﻿using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.RangedItems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -11,7 +8,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
+namespace Talid.Content.Projectiles.Weapon.Ranged
 {
     public class IchorDisruptorHoldout : ModProjectile
     {
@@ -97,20 +94,23 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
                 Projectile.timeLeft = 60;
                 Projectile.ai[0]++;
 
-                if (Projectile.ai[0] == 60)
+                if (Owner.HasAmmo(Owner.HeldItem))
                 {
-                    SoundEngine.PlaySound(SoundID.Item149 with { Pitch = -0.5f }, Projectile.Center);
-                }
-                if (Projectile.ai[0] >= 120)
-                {
-                    Projectile.ai[0] = 0;
-                    if (DTConfig.instance.WeaponKickback)
+                    if (Projectile.ai[0] == 60)
                     {
-                        Owner.velocity += -dir * 5f;
+                        SoundEngine.PlaySound(SoundID.Item149 with { Pitch = -0.5f }, Projectile.Center);
                     }
-                    SoundEngine.PlaySound(FireSound, Projectile.Center);
-                    Fire();
-                    Effects();
+                    if (Projectile.ai[0] >= 120)
+                    {
+                        Projectile.ai[0] = 0;
+                        if (DTConfig.instance.WeaponKickback)
+                        {
+                            Owner.velocity += -dir * 5f;
+                        }
+                        SoundEngine.PlaySound(FireSound, Projectile.Center);
+                        Fire();
+                        Effects();
+                    }
                 }
 
             }

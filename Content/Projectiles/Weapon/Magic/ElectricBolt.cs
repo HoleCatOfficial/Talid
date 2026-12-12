@@ -1,11 +1,10 @@
 using System.Collections.Generic;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class ElectricBolt : ModProjectile
     {

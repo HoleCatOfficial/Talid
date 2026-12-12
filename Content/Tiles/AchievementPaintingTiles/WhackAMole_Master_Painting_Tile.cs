@@ -6,7 +6,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.AchievementPaintingTiles
+namespace Talid.Content.Tiles.AchievementPaintingTiles
 {
     // This class shows off many things common to Lamp tiles in Terraria. The process for creating this example is detailed in: https://github.com/tModLoader/tModLoader/wiki/Advanced-Vanilla-Code-Adaption#examplelamp-tile
     // If you can't figure out how to recreate a vanilla tile, see that guide for instructions on how to figure it out yourself.

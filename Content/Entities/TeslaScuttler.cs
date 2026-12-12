@@ -1,12 +1,4 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -17,7 +9,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class TeslaScuttler : ModNPC
     {
@@ -181,7 +173,7 @@ namespace DestroyerTest.Content.Entities
                 {
                     player.AddBuff(ModContent.BuffType<HeliouricShock>(), 600);
                     int DamDir1 = (NPC.Center.X > player.Center.X) ? -1 : 1;
-                    player.Hurt(new PlayerDeathReason() { CustomReason = NetworkText.FromKey("Mods.DestroyerTest.NPCs.TeslaScuttler.ZapDeathReason") }, 20, 0, false, false, DamDir1, false, 10, 5, 6);
+                    player.Hurt(new PlayerDeathReason() { CustomReason = NetworkText.FromKey("Mods.Talid.NPCs.TeslaScuttler.ZapDeathReason") }, 20, 0, false, false, DamDir1, false, 10, 5, 6);
                 }
             }
 

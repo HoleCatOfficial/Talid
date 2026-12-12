@@ -1,22 +1,22 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class FleshVolleyFleshBomb : ModProjectile, IHomingProjectile
     {
         public SoundStyle BombPlant = SoundID.Item50;
-        public SoundStyle BombBlow = new SoundStyle("DestroyerTest/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 };
+        public SoundStyle BombBlow = new SoundStyle("Talid/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 };
 
         public bool Homing = false;
         float TSpeed = 1f;

@@ -1,5 +1,4 @@
 using System;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +7,7 @@ using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class OnyxWave : ModProjectile
     {

@@ -1,14 +1,11 @@
-﻿
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using OpusLib.Content.Helpers;
+﻿using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.AstirDeck
+namespace Talid.Content.Equips.Cards.AstirDeck
 {
     public class Soiled : ModItem
     {

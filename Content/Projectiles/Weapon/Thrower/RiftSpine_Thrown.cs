@@ -1,12 +1,10 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class RiftSpine_Thrown : ModProjectile
     {
@@ -38,7 +36,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
             if (Main.GameUpdateCount % 10 == 0 && Projectile.velocity.Length() > 2)
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StarShot") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.15f }, Projectile.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StarShot") with { MaxInstances = 0, PitchVariance = 0.3f, Volume = 0.15f }, Projectile.Center);
                 Projectile.NewProjectile(Entity.GetSource_FromAI(), Projectile.Center, FlankLeft * 0.25f, ModContent.ProjectileType<HeliciteStarFriendly>(), Projectile.damage / 2, 3, ai2: 1);
                 Projectile.NewProjectile(Entity.GetSource_FromAI(), Projectile.Center, FlankRight * 0.25f, ModContent.ProjectileType<HeliciteStarFriendly>(), Projectile.damage / 2, 3, ai2: 1);
             }

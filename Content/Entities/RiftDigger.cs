@@ -1,7 +1,4 @@
 using System.IO;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -12,7 +9,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.Utilities;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     internal class RiftDiggerHead : WormHead
     {
@@ -20,7 +17,7 @@ namespace DestroyerTest.Content.Entities
 
         public override int TailType => ModContent.NPCType<RiftDiggerTail>();
 
-        SoundStyle Roar = new SoundStyle("DestroyerTest/Assets/Audio/WormRoar")
+        SoundStyle Roar = new SoundStyle("Talid/Assets/Audio/WormRoar")
         {
             Volume = 0.4f,
             PitchVariance = 0.2f,
@@ -31,7 +28,7 @@ namespace DestroyerTest.Content.Entities
         {
             var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
-                CustomTexturePath = "DestroyerTest/Content/Entities/RiftDiggerHeadBestiary",
+                CustomTexturePath = "Talid/Content/Entities/RiftDiggerHeadBestiary",
                 Position = new Vector2(40f, 24f),
                 PortraitPositionXOverride = 0f,
                 PortraitPositionYOverride = 12f

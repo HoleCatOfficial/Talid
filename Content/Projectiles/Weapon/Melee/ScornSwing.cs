@@ -1,16 +1,16 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class ScornSwing : BaseBroadswordProjectile
@@ -40,7 +40,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         private void DrawSweepFX2()
         {
             Player player = Main.player[Projectile.owner];
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash4").Value;
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash4").Value;
             float TexBasedMod = (Projectile.Size.Length() * 0.015f);
             float rOffset = 0f;
 

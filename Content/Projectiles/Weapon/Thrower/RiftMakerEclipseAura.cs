@@ -1,9 +1,5 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Comaceratic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -13,7 +9,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class RiftMakerEclipseAura : ModProjectile
     {
@@ -100,7 +96,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
                         if (Scale <= 0.0001f)
                         {
-                            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f, Volume = 1.5f }, Projectile.Center);
+                            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f, Volume = 1.5f }, Projectile.Center);
 
                             SmallShine shine = new();
                             shine.Prepare(Projectile.Center, Vector2.Zero, Color.White, 1f);
@@ -234,7 +230,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
                         if (Scale <= 0.0001f)
                         {
-                            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f, Volume = 1.5f }, Projectile.Center);
+                            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f, Volume = 1.5f }, Projectile.Center);
 
                             SmallShine shine = new();
                             shine.Prepare(Projectile.Center, Vector2.Zero, Color.White, 1f);

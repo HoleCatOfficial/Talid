@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftTundraResources
+namespace Talid.Content.RiftBiome.RiftTundraResources
 {
     public class Item_RiftIce : ModItem
     {
@@ -22,11 +21,7 @@ namespace DestroyerTest.Content.RiftBiome.RiftTundraResources
 
         public override void AddRecipes()
         {
-            CreateRecipe(2)
-                .AddIngredient<Living_Shadow>(2)
-                .AddIngredient(ItemID.IceBlock, 2)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
 
     }

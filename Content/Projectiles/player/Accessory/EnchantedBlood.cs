@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class EnchantedBlood : ModProjectile
     {

@@ -1,10 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter.DiscordScepter;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter.DiscordScepter.Power;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
@@ -13,7 +7,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     public class CelestialDiscord : ScepterItem
     {
@@ -46,8 +40,8 @@ namespace DestroyerTest.Content.Scepter
             ShootID = ModContent.ProjectileType<SolarDart>();
             ThrowID = ModContent.ProjectileType<CelestialDiscordThrown>();
 
-            ShootSound = new SoundStyle("DestroyerTest/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.4f, MaxInstances = 0 };
-            ThrowSound = new SoundStyle("DestroyerTest/Assets/Audio/HellWeaponDash", 3) with { PitchVariance = 0.4f, MaxInstances = 0 };
+            ShootSound = new SoundStyle("Talid/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.4f, MaxInstances = 0 };
+            ThrowSound = new SoundStyle("Talid/Assets/Audio/HellWeaponDash", 3) with { PitchVariance = 0.4f, MaxInstances = 0 };
 
             base.SetDefaults();
         }

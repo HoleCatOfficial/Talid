@@ -1,12 +1,8 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons.AncientSword;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Fargos.Melee
+namespace Talid.Content.Fargos.Melee
 {
     public class Celestine : ModItem
     {

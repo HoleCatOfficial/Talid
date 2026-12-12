@@ -1,9 +1,5 @@
 
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.RiftBiome;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -18,7 +14,7 @@ using Terraria.ModLoader;
 using Terraria.ModLoader.Default;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     /// <summary>
     /// An example for creating a Pylon, identical to how they function in Vanilla. Shows off <seealso cref="ModPylon"/>, an abstract
@@ -76,7 +72,7 @@ namespace DestroyerTest.Content.Tiles
             AddMapEntry(ColorLib.Rift, pylonName);
 
             DustType = ModContent.DustType<RiftDust>();
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldHit", 3)
+            HitSound = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldHit", 3)
             {
                 PitchVariance = 0.5f
             };

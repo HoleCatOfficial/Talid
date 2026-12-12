@@ -1,7 +1,7 @@
 using Terraria;
 using Terraria.ID;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class TurbulenceScroll : PreBossScroll
     {

@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +7,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
+namespace Talid.Content.Projectiles.Boss.ConstitutionBoss
 {
     public class StellarBomb : ModProjectile
     {

@@ -9,7 +9,7 @@ using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.Utilities;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_BloodMoonTier1MusicBox : ModTile
     {

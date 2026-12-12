@@ -1,5 +1,4 @@
-﻿using DestroyerTest.Content.Tiles;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using Terraria;
 using Terraria.ID;
@@ -7,7 +6,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class CorruptionModificationSystem : ModSystem
     {
@@ -15,7 +14,7 @@ namespace DestroyerTest.Common.Systems
 
         public override void SetStaticDefaults()
         {
-            ConversionMessage = Language.GetText("Mods.DestroyerTest.WorldGen.TenebrisCorruption");
+            ConversionMessage = Language.GetText("Mods.Talid.WorldGen.TenebrisCorruption");
         }
 
         //Adding this back in for testing purposes.

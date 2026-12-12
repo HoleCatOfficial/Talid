@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Effects;
 
-namespace DestroyerTest.Content.RiftBiome
+namespace Talid.Content.RiftBiome
 {
     public class RiftDarkSky : CustomSky
     {

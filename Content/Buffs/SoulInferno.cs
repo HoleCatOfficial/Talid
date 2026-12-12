@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Dusts;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class SoulInferno : ModBuff
     {

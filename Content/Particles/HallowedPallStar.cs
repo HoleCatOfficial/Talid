@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class HallowedPallStar : BaseParticle<HallowedPallStar>
     {
@@ -57,7 +57,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/HallowedPallStar").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/HallowedPallStar").Value;
             Vector2 origin = texture.Size() / 2f;
 
             Opus.StartSpriteBatchWithBlending(spriteBatch, BlendState.AlphaBlend, SpriteSortMode.Immediate);

@@ -1,15 +1,9 @@
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Content.ClasslessItems;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.SummonItems;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class WyvernCorpseLootBag : ModItem
     {

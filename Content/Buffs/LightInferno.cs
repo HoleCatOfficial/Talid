@@ -1,8 +1,6 @@
 
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Helpers;
@@ -11,7 +9,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class LightInferno : ModBuff
     {

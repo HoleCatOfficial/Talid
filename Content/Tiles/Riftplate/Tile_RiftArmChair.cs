@@ -1,5 +1,3 @@
-
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -12,7 +10,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.Riftplate
+namespace Talid.Content.Tiles.Riftplate
 {
     public class Tile_RiftArmChair : ModTile
     {
@@ -28,7 +26,7 @@ namespace DestroyerTest.Content.Tiles.Riftplate
             TileID.Sets.CanBeSatOnForPlayers[Type] = true; // Facilitates calling ModifySittingTargetInfo for Players
             TileID.Sets.DisableSmartCursor[Type] = true;
 
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Hit", 5)
+            HitSound = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Hit", 5)
             {
                 PitchVariance = 0.2f,
                 MaxInstances = 0

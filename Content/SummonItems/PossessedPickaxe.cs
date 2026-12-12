@@ -1,5 +1,4 @@
 using System;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +9,7 @@ using Terraria.GameContent.Drawing;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     // This file contains all the code necessary for a minion
     // - ModItem - the weapon which you use to summon the minion with
@@ -126,7 +125,7 @@ namespace DestroyerTest.Content.SummonItems
         private MinionState state = MinionState.Idle;
 
 
-        public override string Texture => "DestroyerTest/Content/SummonItems/PosessedPickaxeMinion";
+        public override string Texture => "Talid/Content/SummonItems/PosessedPickaxeMinion";
 
         public bool PlayedSound = false;
         private void GenerateDust()
@@ -196,7 +195,7 @@ namespace DestroyerTest.Content.SummonItems
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/PosessedPickaxeGlowmaskColor").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Particles/PosessedPickaxeGlowmaskColor").Value;
             Main.EntitySpriteDraw(
                 glowTexture,
                 Projectile.Center - Main.screenPosition,
@@ -376,7 +375,7 @@ namespace DestroyerTest.Content.SummonItems
 
         private void PlayRadioINSound()
         {
-            SoundStyle ChimeIn = new SoundStyle("DestroyerTest/Assets/Audio/ChimeIn");
+            SoundStyle ChimeIn = new SoundStyle("Talid/Assets/Audio/ChimeIn");
             SoundEngine.PlaySound(ChimeIn, Projectile.Center);
         }
 

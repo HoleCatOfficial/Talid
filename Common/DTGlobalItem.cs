@@ -1,14 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Resources.Cloths;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
@@ -22,7 +14,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
 
     public class SootFromFurnace : GlobalItem
@@ -69,7 +61,7 @@ namespace DestroyerTest.Common
         {
             if (SpecifysThatItCannotBeUsedByClentaminator.Contains(item.type))
             {
-                TooltipLine line = new TooltipLine(Mod, "NoClentaminatorUse", "DestroyerTest.Items.Sets.CannotBeUsedByClentaminator")
+                TooltipLine line = new TooltipLine(Mod, "NoClentaminatorUse", "Talid.Items.Sets.CannotBeUsedByClentaminator")
                 {
                     OverrideColor = Color.GreenYellow
                 };
@@ -847,7 +839,7 @@ namespace DestroyerTest.Common
 
         public override void ModifyTooltips(Item item, List<TooltipLine> tooltips)
         {
-            TooltipLine line = new TooltipLine(Mod, "CobaltShieldRework", Language.GetTextValue("Mods.DestroyerTest.Extras.CobaltShieldRework"));
+            TooltipLine line = new TooltipLine(Mod, "CobaltShieldRework", Language.GetTextValue("Mods.Talid.Extras.CobaltShieldRework"));
             if (DTVanillaChangesConfig.instance.CobaltShieldRework)
             {
                 if (item.type == ItemID.CobaltShield || item.type == ItemID.ObsidianShield)

@@ -1,8 +1,4 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
@@ -10,7 +6,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class Malachite : ModItem
     {
@@ -107,7 +103,7 @@ namespace DestroyerTest.Content.SummonItems
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            string Key = "Mods.DestroyerTest.Items.Malachite";
+            string Key = "Mods.Talid.Items.Malachite";
             TooltipLine Level1Tooltip = new TooltipLine(Mod, "Level1Tooltip", Language.GetTextValue(Key + ".Level1Tooltip")) { OverrideColor = Level >= 1 ? Color.Goldenrod : Color.Gray };
             TooltipLine Level2Tooltip = new TooltipLine(Mod, "Level2Tooltip", Language.GetTextValue(Key + ".Level2Tooltip")) { OverrideColor = Level >= 2 ? Color.Goldenrod : Color.Gray };
             TooltipLine Level3Tooltip = new TooltipLine(Mod, "Level3Tooltip", Language.GetTextValue(Key + ".Level3Tooltip")) { OverrideColor = Level >= 3 ? Color.Goldenrod : Color.Gray };

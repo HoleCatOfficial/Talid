@@ -1,12 +1,11 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Tile_DecoCrate : ModTile
     {

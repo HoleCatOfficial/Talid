@@ -1,13 +1,10 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class UnstableSeedPouch : ModItem
     {

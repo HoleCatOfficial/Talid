@@ -1,12 +1,9 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class VisceraPendant : ModItem
     {

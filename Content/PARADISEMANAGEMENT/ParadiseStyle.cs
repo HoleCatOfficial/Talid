@@ -1,6 +1,6 @@
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.PARADISEMANAGEMENT
+namespace Talid.Content.PARADISEMANAGEMENT
 {
     public class ParadiseStyle : ModSurfaceBackgroundStyle
     {

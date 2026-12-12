@@ -4,12 +4,12 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources;
+namespace Talid.Content.Resources;
 
 
 public class TeslaScrap : ModItem
 {
-    public override string Texture => "DestroyerTest/Content/Resources/TeslaScrap";
+    public override string Texture => "Talid/Content/Resources/TeslaScrap";
 
 
     public override void SetDefaults()

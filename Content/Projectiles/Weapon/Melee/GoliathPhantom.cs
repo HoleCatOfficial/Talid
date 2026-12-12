@@ -1,6 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +7,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class GoliathPhantom : ModProjectile
     {
@@ -27,7 +25,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         private ref float Timer => ref Projectile.ai[1];
 
-        public SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/ShortShine", 3) with { PitchVariance = 1.0f, MaxInstances = 0 };
+        public SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/Impacts/ShortShine", 3) with { PitchVariance = 1.0f, MaxInstances = 0 };
 
         public override void SetDefaults()
         {

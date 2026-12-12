@@ -3,15 +3,14 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.ScreenShake;
 using BreadLibrary.Core.Utilities;
 using CalamityEntropy.Content.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using InnoVault.PRT;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.RuntimeDetour;
-using OpusLib;
 using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Content.Buffs;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -19,7 +18,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     [JITWhenModsEnabled(DTCrossMod.CallOfVoidName)]
     [ExtendsFromMod(DTCrossMod.CallOfVoidName)]
@@ -213,7 +212,7 @@ namespace DestroyerTest.Content.Projectiles.Pets
             }
         }
 
-        SoundStyle Heartbeat = new SoundStyle("DestroyerTest/Assets/Audio/ShadeHeartHeartbeat") { MaxInstances = 2, Pitch = 0.5f, PitchVariance = 0.3f };
+        SoundStyle Heartbeat = new SoundStyle("Talid/Assets/Audio/ShadeHeartHeartbeat") { MaxInstances = 2, Pitch = 0.5f, PitchVariance = 0.3f };
         float LightAmount = 0f;
 
 
@@ -235,7 +234,7 @@ namespace DestroyerTest.Content.Projectiles.Pets
             if (InStartAnimation)
             {
                 StartTime++;
-                StartScale = MathHelper.Lerp(0f, 1f, (float)StartTime / 180f);
+                StartScale = MathHelper.Lerp(0f, 1f, StartTime / 180f);
                 Projectile.aiStyle = -1;
 
 

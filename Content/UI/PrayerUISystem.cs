@@ -1,6 +1,6 @@
 using System.Collections.Generic;
-using DestroyerTest.Content.UI;
 using Microsoft.Xna.Framework;
+using Talid.Content.UI;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
@@ -54,7 +54,7 @@ public class PrayerUISystem : ModSystem
         if (inventoryIndex != -1 && PrayerUI.Visible)
         {
             layers.Insert(inventoryIndex, new LegacyGameInterfaceLayer(
-                "DestroyerTest: Prayer UI",
+                "Talid: Prayer UI",
                 () => { pInterface.Draw(Main.spriteBatch, new GameTime()); return true; },
                 InterfaceScaleType.UI)
             );

@@ -1,16 +1,14 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
+namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
 {
     public class Tooth : ModProjectile
     {
 
-        public override string GlowTexture => "DestroyerTest/Content/Projectiles/Boss/WyvernCorpseBoss/Tooth";
+        public override string GlowTexture => "Talid/Content/Projectiles/Boss/WyvernCorpseBoss/Tooth";
 
         public override void SetStaticDefaults()
         {

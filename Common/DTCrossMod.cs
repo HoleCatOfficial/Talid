@@ -3,7 +3,7 @@ using System.Reflection;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public static class DTCrossMod
     {

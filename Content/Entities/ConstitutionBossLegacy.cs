@@ -1,11 +1,11 @@
 /*
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
 
     [AutoloadBossHead]
     public class ConstitutionBoss : ModNPC
     {
-        public override string BossHeadTexture => "DestroyerTest/Content/Entities/ConstitutionBoss_Head_Boss";
+        public override string BossHeadTexture => "Talid/Content/Entities/ConstitutionBoss_Head_Boss";
         public override void SetStaticDefaults()
         {
             NPCID.Sets.CanHitPastShimmer[Type] = true;
@@ -19,7 +19,7 @@ namespace DestroyerTest.Content.Entities
             NPCID.Sets.MPAllowedEnemies[Type] = true;
             var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
             { // Influences how the NPC looks in the Bestiary
-                CustomTexturePath = "DestroyerTest/Content/Entities/ConstitutionBestiary", // If the NPC is multiple parts like a worm, a custom texture for the Bestiary is encouraged.
+                CustomTexturePath = "Talid/Content/Entities/ConstitutionBestiary", // If the NPC is multiple parts like a worm, a custom texture for the Bestiary is encouraged.
                 Position = Vector2.Zero,
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(NPC.type, drawModifier);
@@ -33,8 +33,8 @@ namespace DestroyerTest.Content.Entities
             NPC.damage = 24;
             NPC.defense = 24;
             NPC.lifeMax = 4500;
-            NPC.HitSound = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossHit") with { PitchVariance = 1, MaxInstances = 100 };
-            NPC.DeathSound = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossKill") with { PitchVariance = 1, MaxInstances = 1, Volume = 8 };
+            NPC.HitSound = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossHit") with { PitchVariance = 1, MaxInstances = 100 };
+            NPC.DeathSound = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossKill") with { PitchVariance = 1, MaxInstances = 1, Volume = 8 };
             NPC.noGravity = true;
             NPC.lavaImmune = true;
             NPC.noTileCollide = true;
@@ -76,10 +76,10 @@ namespace DestroyerTest.Content.Entities
             if (NPC.type == ModContent.NPCType<ConstitutionBoss>())
             {
                 Texture2D texture = TextureAssets.Npc[Type].Value;
-                Texture2D WhiteOutline = ModContent.Request<Texture2D>("DestroyerTest/Content/Entities/ConstitutionBossOutline").Value;
+                Texture2D WhiteOutline = ModContent.Request<Texture2D>("Talid/Content/Entities/ConstitutionBossOutline").Value;
 
                 Vector2 drawOrigin = new(texture.Width * 0.5f, NPC.height * 0.5f);
-                //Effect shader = ModContent.Request<Effect>("DestroyerTest/Assets/HSHLShaders/SlashTrans", AssetRequestMode.ImmediateLoad).Value;
+                //Effect shader = ModContent.Request<Effect>("Talid/Assets/HSHLShaders/SlashTrans", AssetRequestMode.ImmediateLoad).Value;
 
                 spriteBatch.End();
                 spriteBatch.Begin(SpriteSortMode.BackToFront, BlendState.AlphaBlend, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
@@ -363,7 +363,7 @@ namespace DestroyerTest.Content.Entities
             {
                 if (!HasPlayedPhase2Roar)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionBossKill") with { PitchVariance = 1, MaxInstances = 1 });
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionBossKill") with { PitchVariance = 1, MaxInstances = 1 });
                     HasPlayedPhase2Roar = true;
                 }
                 ColorGradientOverlaySystem.ColorVisibility = 0.7f;
@@ -872,8 +872,8 @@ namespace DestroyerTest.Content.Entities
 
     public class ConstitutionClone : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Entities/ConstitutionBossClone";
-        public override string GlowTexture => "DestroyerTest/Content/Entities/ConstitutionBossClone";
+        public override string Texture => "Talid/Content/Entities/ConstitutionBossClone";
+        public override string GlowTexture => "Talid/Content/Entities/ConstitutionBossClone";
 
 
 
@@ -1044,7 +1044,7 @@ namespace DestroyerTest.Content.Entities
 
             // Prepare for sprite drawing
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/WarningTriangle").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Particles/WarningTriangle").Value;
 
             // End previous batch before starting a new one
             spriteBatch.End();
@@ -1158,7 +1158,7 @@ namespace DestroyerTest.Content.Entities
 
             // Prepare for sprite drawing
             SpriteBatch spriteBatch = Main.spriteBatch;
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/Boom1").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Particles/Boom1").Value;
 
             // End previous batch before starting a new one
             spriteBatch.End();
@@ -1267,7 +1267,7 @@ namespace DestroyerTest.Content.Entities
 			// Used for tracking checklist progress
 			Func<bool> downed = () => DownedBossSystem.downedConstitutionBoss;
 
-			LocalizedText Hint = Language.GetText("Mods.DestroyerTest.BossChecklist.Constitution.Hint");
+			LocalizedText Hint = Language.GetText("Mods.Talid.BossChecklist.Constitution.Hint");
 
 			// The NPC type of the boss
 			int bossType = ModContent.NPCType<ConstitutionBoss>();
@@ -1291,7 +1291,7 @@ namespace DestroyerTest.Content.Entities
 			// But we want to draw the bestiary texture instead, so we create the code for that to draw centered on the intended location
 			var customPortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
 			{
-				Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/ConstitutionBossChecklist").Value;
+				Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/ConstitutionBossChecklist").Value;
 				Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
 				sb.Draw(texture, centered, color);
 			};
@@ -1310,7 +1310,7 @@ namespace DestroyerTest.Content.Entities
                     ["customPortrait"] = customPortrait,
                     ["spawnInfo"] = Hint,
                     ["despawnMessage"] = (Func<NPC, LocalizedText>)(npc =>
-                        Language.GetText("Mods.DestroyerTest.NPCs.ConstitutionBoss.DespawnMessage").WithFormatArgs(npc.FullName)
+                        Language.GetText("Mods.Talid.NPCs.ConstitutionBoss.DespawnMessage").WithFormatArgs(npc.FullName)
                     ),
 
 					// Other optional arguments as needed are inferred from the wiki

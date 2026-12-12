@@ -1,5 +1,4 @@
 using System;
-using DestroyerTest.Content.RiftBiome;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -7,7 +6,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     /// <summary>
     /// This file shows off a critter npc. The unique thing about critters is how you can catch them with a bug net.
@@ -89,7 +88,7 @@ namespace DestroyerTest.Content.Entities
                     TurnTowardsTarget();
                     if (HasTurnedToTarget())
                     {
-                        SoundStyle Dash = new SoundStyle("DestroyerTest/Assets/Audio/RiftSchadeDash");
+                        SoundStyle Dash = new SoundStyle("Talid/Assets/Audio/RiftSchadeDash");
                         SoundEngine.PlaySound(Dash);
                         state = 2; // Transition to moving state
                     }

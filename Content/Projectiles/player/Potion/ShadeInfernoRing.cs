@@ -1,18 +1,16 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Potion
+namespace Talid.Content.Projectiles.player.Potion
 {
     public class ShadeInfernoRing : ModProjectile
     {
         public override string Texture => DTUtils.NoTexture;
-        public Asset<Texture2D> RingTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/ShadeInfernoRing");
+        public Asset<Texture2D> RingTexture = ModContent.Request<Texture2D>("Talid/Content/Extras/ShadeInfernoRing");
 
         public override void SetStaticDefaults()
         {

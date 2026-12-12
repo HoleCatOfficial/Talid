@@ -1,9 +1,8 @@
-
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     // The item used to place the statue.
     public class Item_GargoyleTrepidation : ModItem

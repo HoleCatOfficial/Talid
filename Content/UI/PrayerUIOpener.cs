@@ -1,4 +1,3 @@
-using DestroyerTest.Content.UI;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -6,7 +5,7 @@ using Terraria.ModLoader;
 
 public class PrayerUIOpener : ModItem
 {
-    public override string Texture => "DestroyerTest/Content/SummonItems/VanxarkBuff";
+    public override string Texture => "Talid/Content/SummonItems/VanxarkBuff";
     public override void SetDefaults()
     {
         Item.width = 28;

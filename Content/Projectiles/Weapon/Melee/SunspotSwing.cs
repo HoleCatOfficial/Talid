@@ -1,19 +1,18 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.ScreenShake;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class SunspotSwing : BaseBroadswordProjectile
@@ -24,8 +23,8 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             base.SetDefaults();
             Projectile.width = 96;
             Projectile.height = 96;
-            SweepColor = ColorLib.DarkRift2;
-            SweepHighlightColor = ColorLib.Rift;
+            SweepColor = ColorLib.HeliciteYellow;
+            SweepHighlightColor = ColorLib.HeliciteBlue;
             SwingSpeed = 0.15f;
             WaitTimeMultiplier = 1.3f;
             ScaleMult = 1.6f;

@@ -1,9 +1,8 @@
-using DestroyerTest.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Back)]
     public class ConstantineTail : ModItem

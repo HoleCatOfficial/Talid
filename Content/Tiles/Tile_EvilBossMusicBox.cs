@@ -10,7 +10,7 @@ using Terraria.ModLoader;
 using Terraria.ObjectData;
 using Terraria.Utilities;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     // See ExampleMod/Common/Systems/MusicLoadingSystem for an explanation on music.
     public class Tile_EvilBossMusicBox : ModTile

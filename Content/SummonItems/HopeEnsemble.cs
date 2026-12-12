@@ -1,8 +1,6 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -13,7 +11,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     // This file contains all the code necessary for a minion
     // - ModItem - the weapon which you use to summon the minion with
@@ -69,7 +67,7 @@ namespace DestroyerTest.Content.SummonItems
             Item.useStyle = ItemUseStyleID.RaiseLamp; // how the player's arm moves when using the item
             Item.value = 18000;
             Item.rare = ItemRarityID.Expert;
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/HopeScabbardOpen") with
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/HopeScabbardOpen") with
             {
                 Volume = 1.0f,
                 Pitch = 0.0f,
@@ -447,7 +445,7 @@ namespace DestroyerTest.Content.SummonItems
 
     public class Copper_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -482,7 +480,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Tin_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -518,7 +516,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Lead_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -553,7 +551,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Iron_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -588,7 +586,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Gold_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -624,7 +622,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Silver_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -659,7 +657,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Platinum_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -694,7 +692,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Tungsten_Broadsword : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -729,7 +727,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Blood_Butcherer : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
@@ -811,7 +809,7 @@ namespace DestroyerTest.Content.SummonItems
     }
     public class Lights_Bane : SwordMinionTemplate
     {
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/HopeScabbardTele") with { PitchVariance = 1 };
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();

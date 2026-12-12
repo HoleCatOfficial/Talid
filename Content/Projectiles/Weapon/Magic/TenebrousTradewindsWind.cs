@@ -1,6 +1,4 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class TenebrousTradewindsWind : ModProjectile
     {
@@ -67,7 +65,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/TenebrousTradewindsParticle").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Particles/TenebrousTradewindsParticle").Value;
             Main.EntitySpriteDraw(
                 glowTexture,
                 Projectile.Center - Main.screenPosition,
@@ -84,7 +82,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
-            Texture2D glowTextureDim = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/TenebrousTradewindsParticleDim").Value;
+            Texture2D glowTextureDim = ModContent.Request<Texture2D>("Talid/Content/Particles/TenebrousTradewindsParticleDim").Value;
             Main.EntitySpriteDraw(
                 glowTextureDim,
                 Projectile.Center - Main.screenPosition,

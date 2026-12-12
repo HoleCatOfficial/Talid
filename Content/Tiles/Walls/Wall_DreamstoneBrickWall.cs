@@ -1,10 +1,9 @@
-﻿using DestroyerTest.Content.Dusts;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.Walls
+namespace Talid.Content.Tiles.Walls
 {
     public class Wall_DreamstoneBrickWall : ModWall
     {

@@ -1,6 +1,3 @@
-
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -12,14 +9,14 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.Riftplate
+namespace Talid.Content.Tiles.Riftplate
 {
     public class Tile_RiftCache : ModTile
     {
         public override void SetStaticDefaults()
         {
             // Properties
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Hit", 5)
+            HitSound = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Hit", 5)
             {
                 PitchVariance = 0.2f,
                 MaxInstances = 0
@@ -207,7 +204,7 @@ namespace DestroyerTest.Content.Tiles.Riftplate
                 player.editedChestName = false;
             }
 
-            SoundStyle DecodeSound = new SoundStyle($"DestroyerTest/Assets/Audio/PasswordDecoding") with
+            SoundStyle DecodeSound = new SoundStyle($"Talid/Assets/Audio/PasswordDecoding") with
             {
                 Volume = 1.0f,
                 Pitch = 0.0f,

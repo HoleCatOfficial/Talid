@@ -1,10 +1,10 @@
-using DestroyerTest.Content.Buffs.Imbues;
-using DestroyerTest.Content.Consumables.Flasks;
 using Microsoft.Xna.Framework;
+using Talid.Content.Buffs.Imbues;
+using Talid.Content.Consumables.Flasks;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class BrineFlask : BaseFlask
     {

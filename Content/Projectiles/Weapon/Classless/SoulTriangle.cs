@@ -2,20 +2,20 @@
 using System;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.Graphics.Renderers;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Classless
+namespace Talid.Content.Projectiles.Weapon.Classless
 {
     public class SoulTriangle : ModProjectile, IHomingProjectile
     {
@@ -160,7 +160,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Classless
 
         public Tuple<Texture2D, Rectangle, Vector2> GetTextureProperties()
         {
-            Texture2D TexValue = ModContent.Request<Texture2D>($"DestroyerTest/Content/Projectiles/Weapon/Classless/SoulTriangle_Trail").Value;
+            Texture2D TexValue = ModContent.Request<Texture2D>($"Talid/Content/Projectiles/Weapon/Classless/SoulTriangle_Trail").Value;
             Rectangle frameRect = new Rectangle(0, 0, TexValue.Width, TexValue.Height);
 
             Vector2 origin = new Vector2(TexValue.Width / 2f, TexValue.Height - 8);

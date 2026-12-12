@@ -1,10 +1,10 @@
-﻿using DestroyerTest.Content.Projectiles.ParentClasses;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class TestSpearProjectile : BaseSpearProjectile
     {

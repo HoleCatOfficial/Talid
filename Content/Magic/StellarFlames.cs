@@ -1,13 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class StellarFlames : ModItem
     {
@@ -28,7 +23,7 @@ namespace DestroyerTest.Content.Magic
             Item.DefaultToStaff(ModContent.ProjectileType<StellarFlameFriendly>(), 20, 2, 8);
             Item.width = 14;
             Item.height = 15;
-            Item.UseSound = new Terraria.Audio.SoundStyle("DestroyerTest/Assets/Audio/RiftWretcher") with
+            Item.UseSound = new Terraria.Audio.SoundStyle("Talid/Assets/Audio/RiftWretcher") with
             {
                 Volume = 0.9f,
                 PitchVariance = 0.2f,

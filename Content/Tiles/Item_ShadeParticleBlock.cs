@@ -1,6 +1,3 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +5,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Item_ShadeParticleBlock : ModItem
     {

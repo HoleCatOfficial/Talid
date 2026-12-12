@@ -1,6 +1,4 @@
 using System;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -11,7 +9,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class NightmareBouqetTile : ModTile
     {

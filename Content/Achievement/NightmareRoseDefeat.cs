@@ -1,7 +1,6 @@
-using DestroyerTest.Content.Entities;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Achievement
+namespace Talid.Content.Achievement
 {
     public class NightmareRoseDefeat : ModAchievement
     {

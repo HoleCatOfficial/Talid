@@ -1,8 +1,6 @@
 ﻿using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using ReLogic.Utilities;
@@ -14,7 +12,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Equips.Cards.AstirDeck
+namespace Talid.Content.Equips.Cards.AstirDeck
 {
     public class Depths : ModItem
     {
@@ -94,7 +92,7 @@ namespace DestroyerTest.Content.Equips.Cards.AstirDeck
 
                 if (Heat >= MaxHeat)
                 {
-                    SoundStyle Ping = new SoundStyle("DestroyerTest/Assets/Audio/DepthsPing") { Volume = 0.6f };
+                    SoundStyle Ping = new SoundStyle("Talid/Assets/Audio/DepthsPing") { Volume = 0.6f };
                     if (CanPlaySound)
                     {
                         SoundEngine.PlaySound(Ping);
@@ -207,7 +205,7 @@ namespace DestroyerTest.Content.Equips.Cards.AstirDeck
 
 
         public SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/SpiritAura", 4)
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/SpiritAura", 4)
         {
             MaxInstances = 0,
             IsLooped = true,

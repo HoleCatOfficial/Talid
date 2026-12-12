@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Content.Buffs.Imbues;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables.Flasks
+namespace Talid.Content.Consumables.Flasks
 {
     public class HoneyFlask : BaseFlask
     {

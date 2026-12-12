@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
 
     public class ElectricArc : BaseParticle<ElectricArc>
@@ -68,7 +68,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>($"DestroyerTest/Content/Particles/PreMultiplied/ElectricArc{variant}").Value;
+            Texture2D texture = ModContent.Request<Texture2D>($"Talid/Content/Particles/PreMultiplied/ElectricArc{variant}").Value;
             Vector2 origin = texture.Size() / 2f;
 
             Opus.StartSpriteBatchWithBlending(spritebatch, BlendState.AlphaBlend, SpriteSortMode.Immediate);

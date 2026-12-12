@@ -1,10 +1,9 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Content.UI;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Lorebooks
+namespace Talid.Content.Lorebooks
 {
     public class HekateBookPrologue : BaseLoreBook
     {
@@ -21,9 +20,9 @@ namespace DestroyerTest.Content.Lorebooks
 
             var pages = new List<string>()
             {
-                Language.GetText("Mods.DestroyerTest.BookText.HekateBookPrologue.Page1").Value,
-                Language.GetText("Mods.DestroyerTest.BookText.HekateBookPrologue.Page2").Value,
-                Language.GetText("Mods.DestroyerTest.BookText.HekateBookPrologue.Page3").Value
+                Language.GetText("Mods.Talid.BookText.HekateBookPrologue.Page1").Value,
+                Language.GetText("Mods.Talid.BookText.HekateBookPrologue.Page2").Value,
+                Language.GetText("Mods.Talid.BookText.HekateBookPrologue.Page3").Value
             };
 
             ModContent.GetInstance<TextReaderSystem>().OpenLocalizedBook("HekateBookPrologue", 2000, pages.Count);

@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
 
     public class Room

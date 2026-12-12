@@ -1,13 +1,8 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Body)]
     public class HeliciteRobe : ModItem
@@ -38,10 +33,14 @@ namespace DestroyerTest.Content.Equips
             Item.defense = 35;
         }
 
+        public override void UpdateEquip(Player player)
+        {
+            player.GetAttackSpeed(DamageClass.Default) += 0.08f;
+        }
+
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<Living_Shadow>(60)
                 .AddIngredient<Item_HeliciteCrystal>(30)
                 .AddIngredient<Item_RiftClay>(22)
                 .AddIngredient(ItemID.Silk, 15)

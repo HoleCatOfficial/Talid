@@ -1,7 +1,7 @@
 ﻿using Terraria.GameContent.ItemDropRules;
 using Terraria.Localization;
 
-namespace DestroyerTest.Common.DropRules
+namespace Talid.Common.DropRules
 {
     //See also
     //Example Drop Condition: https://github.com/tModLoader/tModLoader/blob/1.4.4/ExampleMod/Common/ItemDropRules/DropConditions/ExampleDropCondition.cs
@@ -12,17 +12,17 @@ namespace DestroyerTest.Common.DropRules
 
         public MasochistDropRuleCondition()
         {
-            Description ??= Language.GetOrRegister("Mods.DestroyerTest.DropConditions.MasochistMode");
+            Description ??= Language.GetOrRegister("Mods.Talid.DropConditions.MasochistMode");
         }
 
         public bool CanDrop(DropAttemptInfo info)
         {
-            return DestroyerTestMod.MasochistIsActive;
+            return TalidMod.MasochistIsActive;
         }
 
         public bool CanShowItemDropInUI()
         {
-            return DestroyerTestMod.MasochistIsActive;
+            return TalidMod.MasochistIsActive;
         }
 
         public string GetConditionDescription()

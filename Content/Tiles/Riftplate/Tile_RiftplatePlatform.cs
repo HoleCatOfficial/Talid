@@ -1,4 +1,3 @@
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -6,7 +5,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.Riftplate
+namespace Talid.Content.Tiles.Riftplate
 {
     public class Tile_RiftplatePlatform : ModTile
     {
@@ -26,7 +25,7 @@ namespace DestroyerTest.Content.Tiles.Riftplate
             AddToArray(ref TileID.Sets.RoomNeeds.CountsAsDoor);
             AddMapEntry(new Color(200, 100, 00));
 
-            HitSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Hit", 5)
+            HitSound = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Hit", 5)
             {
                 PitchVariance = 0.2f,
                 MaxInstances = 0

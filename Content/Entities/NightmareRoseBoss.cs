@@ -6,26 +6,6 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.BossBar;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Consumables;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.Boss;
-using DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss;
-using DestroyerTest.Content.Projectiles.Boss.NodeBoss.CursedFlame;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.UI;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
@@ -44,12 +24,12 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Conditions = Terraria.GameContent.ItemDropRules.Conditions;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     [AutoloadBossHead]
     public class NightmareRoseBoss : ModNPC, IDrawPixelated
     {
-        public override string BossHeadTexture => "DestroyerTest/Content/Entities/NightmareRoseBoss_Head_Boss";
+        public override string BossHeadTexture => "Talid/Content/Entities/NightmareRoseBoss_Head_Boss";
 
 
         public void immunities()
@@ -85,19 +65,19 @@ namespace DestroyerTest.Content.Entities
             Main.npcFrameCount[NPC.type] = 12;
         }
 
-        public SoundStyle SpawnIdle = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/RoseSpawnIdle") with { MaxInstances = 0 };
-        public SoundStyle SpawnRoar = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/RoseSpawnRoar") with { MaxInstances = 0 };
-        public SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/NightmareRoseKill") with { Volume = 2, MaxInstances = 0 };
-        public SoundStyle Fire = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/CursedFlameShoot") with { Volume = 2, PitchVariance = 1f, MaxInstances = 0 };
-        public SoundStyle ArenaDivide = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/HellWeaponImpact") with { Volume = 2, PitchVariance = 1f, MaxInstances = 0 };
-        public SoundStyle DespShootMine = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/MetalImpactV1_", 3) with { Volume = 2, PitchVariance = 1f, MaxInstances = 0 };
-        public SoundStyle NodeSpawnSound = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/NodeSpawn") with { PitchVariance = 1f, MaxInstances = 0 };
-        public SoundStyle Napalm = new SoundStyle("DestroyerTest/Assets/Audio/NodeAttackNapalm") with { PitchVariance = 1f, MaxInstances = 0 };
-        public SoundStyle Desperation = new SoundStyle("DestroyerTest/Assets/Audio/RoseDesperation") with { MaxInstances = 0 };
+        public SoundStyle SpawnIdle = new SoundStyle("Talid/Assets/Audio/NightmareRose/RoseSpawnIdle") with { MaxInstances = 0 };
+        public SoundStyle SpawnRoar = new SoundStyle("Talid/Assets/Audio/NightmareRose/RoseSpawnRoar") with { MaxInstances = 0 };
+        public SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/NightmareRose/NightmareRoseKill") with { Volume = 2, MaxInstances = 0 };
+        public SoundStyle Fire = new SoundStyle("Talid/Assets/Audio/NightmareRose/CursedFlameShoot") with { Volume = 2, PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle ArenaDivide = new SoundStyle("Talid/Assets/Audio/Impacts/HellWeaponImpact") with { Volume = 2, PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle DespShootMine = new SoundStyle("Talid/Assets/Audio/Impacts/MetalImpactV1_", 3) with { Volume = 2, PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle NodeSpawnSound = new SoundStyle("Talid/Assets/Audio/NightmareRose/NodeSpawn") with { PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle Napalm = new SoundStyle("Talid/Assets/Audio/NodeAttackNapalm") with { PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle Desperation = new SoundStyle("Talid/Assets/Audio/RoseDesperation") with { MaxInstances = 0 };
 
-        public SoundStyle WingDisable = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/WingDisable") with { MaxInstances = 0 };
+        public SoundStyle WingDisable = new SoundStyle("Talid/Assets/Audio/NightmareRose/WingDisable") with { MaxInstances = 0 };
 
-        public SoundStyle IdleCroak = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/Ambient/AmbientCroak", 5) with { MaxInstances = 0 };
+        public SoundStyle IdleCroak = new SoundStyle("Talid/Assets/Audio/NightmareRose/Ambient/AmbientCroak", 5) with { MaxInstances = 0 };
 
         public override void SetDefaults()
         {
@@ -107,17 +87,17 @@ namespace DestroyerTest.Content.Entities
             NPC.damage = 0;
             NPC.lifeMax = 342000;
             NPC.defense = 50;
-            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
             {
                 NPC.lifeMax = 342000;
                 NPC.defense = 50;
             }
-            if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive)
+            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive)
             {
                 NPC.lifeMax = 420000;
                 NPC.defense = 60;
             }
-            if (DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive)
             {
                 NPC.lifeMax = 700000;
                 NPC.defense = 70;
@@ -139,9 +119,9 @@ namespace DestroyerTest.Content.Entities
             NPC.netID = ModContent.NPCType<NightmareRoseBoss>();
             NPC.BossBar = ModContent.GetInstance<CorruptBossBar>();
 
-            if (DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive)
             {
-                SpawnRoar = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/MasoSpawn") with { MaxInstances = 0 };
+                SpawnRoar = new SoundStyle("Talid/Assets/Audio/NightmareRose/MasoSpawn") with { MaxInstances = 0 };
             }
         }
 
@@ -154,8 +134,8 @@ namespace DestroyerTest.Content.Entities
         public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
         {
             bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.BestiaryEntry1")),
-                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.BestiaryEntry2")),
+                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.BestiaryEntry1")),
+                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.BestiaryEntry2")),
                 BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheCorruption
             });
         }
@@ -237,8 +217,8 @@ namespace DestroyerTest.Content.Entities
         private void SetChances(AttackState State)
         {
             var weights = stateWeights;
-            bool Eternity = (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive;
-            bool Masochist = DestroyerTestMod.MasochistIsActive;
+            bool Eternity = (TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive;
+            bool Masochist = TalidMod.MasochistIsActive;
 
             switch (State)
             {
@@ -451,7 +431,7 @@ namespace DestroyerTest.Content.Entities
             // TODO: Reimplement this in a way that doesnt suck.
 
             /*
-            ShouldCheckForTilesOnSpawn = !DTUtils.CalamityBossRushActive() && !DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive;
+            ShouldCheckForTilesOnSpawn = !DTUtils.CalamityBossRushActive() && !TalidMod.EternityIsActive && !TalidMod.DeathIsActive;
 
             if (ShouldCheckForTilesOnSpawn)
             {
@@ -508,17 +488,17 @@ namespace DestroyerTest.Content.Entities
 
                 if (GroundValid && !AirValid)
                 {
-                    Main.NewText(Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.AirClutterDespawn"), Color.Red);
+                    Main.NewText(Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.AirClutterDespawn"), Color.Red);
                 }
 
                 if (!GroundValid && AirValid)
                 {
-                    Main.NewText(Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.GroundHolesDespawn"), Color.Red);
+                    Main.NewText(Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.GroundHolesDespawn"), Color.Red);
                 }
 
                 if (!GroundValid && !AirValid)
                 {
-                    Main.NewText(Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.GroundHolesAndAirClutterDespawn"), Color.Red);
+                    Main.NewText(Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.GroundHolesAndAirClutterDespawn"), Color.Red);
                 }
 
                 if (GroundValid && AirValid)
@@ -559,7 +539,7 @@ namespace DestroyerTest.Content.Entities
 
             SunlightModification.Reset();
         }
-        
+
         void ShineHead()
         {
             SmallShine shine = new SmallShine();
@@ -574,9 +554,9 @@ namespace DestroyerTest.Content.Entities
         {
             Texture2D Tex()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
-                    return NPC.GetMasoTexture("DestroyerTest/Content/Entities/MasoMode", "NightmareRoseBoss").Value;
+                    return NPC.GetMasoTexture("Talid/Content/Entities/MasoMode", "NightmareRoseBoss").Value;
                 }
                 else
                 {
@@ -629,7 +609,7 @@ namespace DestroyerTest.Content.Entities
 
                 Main.EntitySpriteDraw(Tex(), NPC.Center, sourceRect, Color.White, 0, sourceRect.Size() / 2, 1f, SpriteEffects.None, 0);
 
-                if (!DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.MasochistIsActive)
                 {
                     Main.EntitySpriteDraw(MaskTex, NPC.Center, sourceRect, Color.White * BestiaryMaskOpacity, 0, sourceRect.Size() / 2, 1f, SpriteEffects.None, 0);
                     Main.EntitySpriteDraw(IdriTex, NPC.Center, null, Color.White * IdriOpacity, 0, IdriTex.Size() / 2, 1f, SpriteEffects.None, 0);
@@ -643,9 +623,9 @@ namespace DestroyerTest.Content.Entities
 
             Texture2D GlowTex()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
-                    return NPC.GetMasoGlowTexture("DestroyerTest/Content/Entities/MasoMode", "NightmareRoseBoss").Value;
+                    return NPC.GetMasoGlowTexture("Talid/Content/Entities/MasoMode", "NightmareRoseBoss").Value;
                 }
                 else
                 {
@@ -664,7 +644,7 @@ namespace DestroyerTest.Content.Entities
             {
                 Opus.StartSpriteBatchWithBlending(spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
 
-                if (!DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.MasochistIsActive)
                 {
                     Main.EntitySpriteDraw(DTAssetLib.CorruptSigil.Value, NPC.Center - screenPos, null, ColorLib.CursedFlames, 0f, DTAssetLib.CorruptSigil.Value.Size() / 2, Opus.Sine(1.7f, 2f), SpriteEffects.None, 0f);
                 }
@@ -736,8 +716,8 @@ namespace DestroyerTest.Content.Entities
                 }
             }
 
-            string Maso = DestroyerTestMod.MasochistIsActive ? "_Maso" : "";
-            Asset<Texture2D> White = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/NightmareRoseDeathFade" + Maso);
+            string Maso = TalidMod.MasochistIsActive ? "_Maso" : "";
+            Asset<Texture2D> White = ModContent.Request<Texture2D>("Talid/Content/Extras/NightmareRoseDeathFade" + Maso);
             if (currentState == AttackState.KillIdle)
             {
                 Main.EntitySpriteDraw(White.Value, NPC.Center - Main.screenPosition, null, Color.White * OverlayAlpha, 0f, new Vector2(White.Value.Width / 2, White.Value.Height / 2), 1f, SpriteEffects.None, 0);
@@ -798,11 +778,11 @@ namespace DestroyerTest.Content.Entities
             if (FlameStartTimer < 120 && FlameStartTimer >= 0 && currentState == AttackState.CursedFlames)
             {
                 spriteBatch.UseBlendState(BlendState.Additive);
-                if (!DestroyerTestMod.EternityIsActive)
+                if (!TalidMod.EternityIsActive)
                 {
                     GlowConeWarning_CursedFlames();
                 }
-                if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive)
+                if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive)
                 {
                     GlowConeWarning_CursedFlamesEternity();
                 }
@@ -1037,12 +1017,12 @@ namespace DestroyerTest.Content.Entities
                     selectedTrack = secretSeed;
                     selectedID = secretSeedID;
                 }
-                else if (DestroyerTestMod.MasochistIsActive && DTMusicConfig.instance.EternityMusic)
+                else if (TalidMod.MasochistIsActive && DTMusicConfig.instance.EternityMusic)
                 {
                     selectedTrack = masochist;
                     selectedID = masoID;
                 }
-                else if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive && DTMusicConfig.instance.EternityMusic)
+                else if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive && DTMusicConfig.instance.EternityMusic)
                 {
                     selectedTrack = eternity;
                     selectedID = eternID;
@@ -1126,7 +1106,7 @@ namespace DestroyerTest.Content.Entities
                 {
                     SoundEngine.PlaySound(IdleCroak, NPCHead);
                 }
-                if (!DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.MasochistIsActive)
                 {
                     BorderCol = ColorLib.CursedFlames;
                     BorderDustType = DustID.CursedTorch;
@@ -1141,7 +1121,7 @@ namespace DestroyerTest.Content.Entities
             {
 
 
-                if (!DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.MasochistIsActive)
                 {
                     BorderCol = ColorLib.Soul;
                     BorderDustType = ModContent.DustType<SoulDust>();
@@ -1181,7 +1161,7 @@ namespace DestroyerTest.Content.Entities
                     ParticleEngine.BehindProjectiles.Add(Border);
                 }
 
-                if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive || DestroyerTestMod.MasochistIsActive && currentState != AttackState.SpawnIdle)
+                if (TalidMod.EternityIsActive || TalidMod.DeathIsActive || TalidMod.MasochistIsActive && currentState != AttackState.SpawnIdle)
                 {
                     ModifyClouds();
                 }
@@ -1197,7 +1177,7 @@ namespace DestroyerTest.Content.Entities
 
             if (player.Distance(NPC.Center) >= BorderRad && BorderActive && BorderRad > 150)
             {
-                player.Hurt(new PlayerDeathReason() { CustomReason = NetworkText.FromKey("Mods.DestroyerTest.NPCs.NightmareRoseBossBossBoss.ExitBarrierDeath", player.name) }, 90, 0, false, true, -1, false, 9, 9, 0);
+                player.Hurt(new PlayerDeathReason() { CustomReason = NetworkText.FromKey("Mods.Talid.NPCs.NightmareRoseBossBossBoss.ExitBarrierDeath", player.name) }, 90, 0, false, true, -1, false, 9, 9, 0);
             }
             if (player.Distance(NPC.Center) < BorderRad && BorderActive)
             {
@@ -1312,15 +1292,15 @@ namespace DestroyerTest.Content.Entities
                 //Mod.Logger.Info($"[NightmareRose] cfNodes.Count={cfNodes.Count} cfNodes=[{nodeList}] anyNodesAlive={anyNodesAlive}");
             }
 
-            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
             {
                 HealAmount = 15;
             }
-            if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive)
+            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive)
             {
                 HealAmount = 50;
             }
-            if (DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive)
             {
                 HealAmount = 80;
             }
@@ -1336,7 +1316,7 @@ namespace DestroyerTest.Content.Entities
                 nodeHealShineRot -= 0.1f;
                 bool AnyAuras = Main.projectile.Any(n => n.active && n.type == ModContent.ProjectileType<NodeDefilementAura>());
 
-                if (Main.GameUpdateCount % 150 == 0 && (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive))
+                if (Main.GameUpdateCount % 150 == 0 && (TalidMod.EternityIsActive || TalidMod.DeathIsActive))
                 {
                     int choice = Main.rand.Next(nodeCount);
                     choice = choice == LastChoice ? Main.rand.Next(nodeCount) : choice;
@@ -1449,7 +1429,7 @@ namespace DestroyerTest.Content.Entities
 
                         if (SpawnCount == (60 * 8) - 40)
                         {
-                            if (DestroyerTestMod.MasochistIsActive)
+                            if (TalidMod.MasochistIsActive)
                             {
                                 SoundEngine.PlaySound(SpawnRoar, NPCHead);
                             }
@@ -1463,7 +1443,7 @@ namespace DestroyerTest.Content.Entities
 
                             FablesTitleCard();
 
-                            if (!DestroyerTestMod.MasochistIsActive)
+                            if (!TalidMod.MasochistIsActive)
                             {
                                 SoundEngine.PlaySound(SpawnRoar, NPCHead);
                             }
@@ -1509,15 +1489,15 @@ namespace DestroyerTest.Content.Entities
                         }
 
                         int IdleMax = -1;
-                        if (!Main.expertMode && !Main.masterMode && !DestroyerTestMod.EternityIsActive)
+                        if (!Main.expertMode && !Main.masterMode && !TalidMod.EternityIsActive)
                         {
                             IdleMax = 100;
                         }
-                        if (Main.expertMode && !Main.masterMode && !DestroyerTestMod.EternityIsActive)
+                        if (Main.expertMode && !Main.masterMode && !TalidMod.EternityIsActive)
                         {
                             IdleMax = 80;
                         }
-                        if (Main.masterMode || DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                        if (Main.masterMode || TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                         {
                             IdleMax = 60;
                         }
@@ -1554,11 +1534,11 @@ namespace DestroyerTest.Content.Entities
                     break;
                 case AttackState.CursedFlames:
                     {
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
                             if (FlameStartTimer >= 120)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/CursedFlamesWarn2") with { Volume = 0.75f, PitchVariance = 0.4f });
+                                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/NightmareRose/CursedFlamesWarn2") with { Volume = 0.75f, PitchVariance = 0.4f });
                                 ShineHead();
                             }
                             FlameStartTimer--;
@@ -1590,12 +1570,12 @@ namespace DestroyerTest.Content.Entities
                                 ResetState();
                             }
                         }
-                        if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                        if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                         {
 
                             if (FlameStartTimer >= 120)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/CursedFlamesWarn2") with { Volume = 0.75f, PitchVariance = 0.4f });
+                                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/NightmareRose/CursedFlamesWarn2") with { Volume = 0.75f, PitchVariance = 0.4f });
                                 ShineHead();
                                 if (!SetDir1)
                                 {
@@ -1628,7 +1608,7 @@ namespace DestroyerTest.Content.Entities
                         {
                             ResetState();
                         }
-                        if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !Divided)
+                        if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !Divided)
                         {
                             if (DartTimer < 800)
                             {
@@ -1649,11 +1629,11 @@ namespace DestroyerTest.Content.Entities
                 case AttackState.FlameRing:
                     {
 
-                        if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                        if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                         {
                             if (FlameRingCount < 9 && Main.GameUpdateCount % 60 == 0)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ChargeBreak") with { PitchVariance = 1f });
+                                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ChargeBreak") with { PitchVariance = 1f });
 
                                 int amount = anyNodesAlive ? 3 : 5;
                                 var P = Opus.GetEquidistantVectors(amount, player.MountedCenter, 300, 0);
@@ -1678,7 +1658,7 @@ namespace DestroyerTest.Content.Entities
 
                             if (FlameRingCount < 9 && Main.GameUpdateCount % 60 == 0)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/NodeAttackTS") with { PitchVariance = 1f, Volume = 3f });
+                                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/NodeAttackTS") with { PitchVariance = 1f, Volume = 3f });
                                 float off = Main.rand.NextFloat(MathHelper.TwoPi);
                                 Opus.RadialSpreadProjectile(ModContent.ProjectileType<NightmareRoseCursedCrystal>(), 9, NPC.Center, 40, 4, 12, ai1: 1, offset: off);
                                 Opus.RadialSpreadProjectile(ModContent.ProjectileType<NightmareRoseCursedCrystal>(), 9, NPC.Center, 40, 4, 12, ai1: -1, offset: off);
@@ -1693,7 +1673,7 @@ namespace DestroyerTest.Content.Entities
                     }
                 case AttackState.Lances:
                     {
-                        if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                        if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                         {
                             int numProjectiles = anyNodesAlive ? 4 : 7;
                             float rotationStep = MathHelper.TwoPi / numProjectiles;
@@ -1727,12 +1707,12 @@ namespace DestroyerTest.Content.Entities
                     {
 
                         VileThornCooldown++;
-                        if (!DestroyerTestMod.MasochistIsActive)
+                        if (!TalidMod.MasochistIsActive)
                         {
                             player.wingTime = 0;
                             if (NapalmDelay >= 120)
                             {
-                                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/NapalmWarn") with { Volume = 0.75f, PitchVariance = 0.4f });
+                                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/NightmareRose/NapalmWarn") with { Volume = 0.75f, PitchVariance = 0.4f });
                                 SoundEngine.PlaySound(WingDisable);
 
 
@@ -1793,7 +1773,7 @@ namespace DestroyerTest.Content.Entities
                                 }
                             }
                         }
-                        if (DestroyerTestMod.MasochistIsActive)
+                        if (TalidMod.MasochistIsActive)
                         {
                             int amount = anyNodesAlive ? 1 : 3;
                             if (Main.GameUpdateCount % 120 == 0)
@@ -1855,7 +1835,7 @@ namespace DestroyerTest.Content.Entities
                         ResetState();
                         if (NPC.life < NPC.lifeMax * 0.4f && !HammerActive)
                         {
-                            bool eternity = DestroyerTestMod.EternityIsActive;
+                            bool eternity = TalidMod.EternityIsActive;
                             //Main.NewText("EternityIsActive returned: " + eternity);
                             /*
                             if (!eternity)
@@ -1896,14 +1876,14 @@ namespace DestroyerTest.Content.Entities
                             return 180;
                         }
 
-                        int interval = (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) ? 180 : getinterval();
+                        int interval = (TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? 180 : getinterval();
                         if (Main.GameUpdateCount % interval == 0)
                         {
                             SummonSouls();
                             SoulSpawnCount++;
-                            if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                            if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                             {
-                                Opus.RadialSpreadProjectile(ModContent.ProjectileType<BigSoul>(), DestroyerTestMod.MasochistIsActive ? 3 : 2, NPCHead, 30, 7, 6f, offset: Main.rand.NextFloat(MathHelper.TwoPi));
+                                Opus.RadialSpreadProjectile(ModContent.ProjectileType<BigSoul>(), TalidMod.MasochistIsActive ? 3 : 2, NPCHead, 30, 7, 6f, offset: Main.rand.NextFloat(MathHelper.TwoPi));
                             }
                         }
                         if (SoulSpawnCount >= 4)
@@ -1914,9 +1894,9 @@ namespace DestroyerTest.Content.Entities
                     break;
                 case AttackState.ArenaDivide:
                     {
-                        if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                        if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                         {
-                            int interval = DestroyerTestMod.MasochistIsActive ? 15 : 60;
+                            int interval = TalidMod.MasochistIsActive ? 15 : 60;
                             if (Main.GameUpdateCount % interval == 0)
                             {
                                 VortexFire(player);
@@ -2002,7 +1982,7 @@ namespace DestroyerTest.Content.Entities
                             BorderActive = false;
                             //Main.NewText("Get away from the Rose!!", ColorLib.Soul);
                             LerpingBloomRingSharp Ring = new();
-                            Color[] P = new Color[4] { Color.White, DestroyerTestMod.MasochistIsActive ? Color.White : ColorLib.Soul, DestroyerTestMod.MasochistIsActive ? Color.White : ColorLib.Soul2, DestroyerTestMod.MasochistIsActive ? Color.White : ColorLib.Soul3 };
+                            Color[] P = new Color[4] { Color.White, TalidMod.MasochistIsActive ? Color.White : ColorLib.Soul, TalidMod.MasochistIsActive ? Color.White : ColorLib.Soul2, TalidMod.MasochistIsActive ? Color.White : ColorLib.Soul3 };
                             Ring.Prepare(NPCHead, Vector2.Zero, P, 0.2f, 0.03f, 2f);
                             ParticleEngine.ShaderParticles.Add(Ring);
                         }
@@ -2077,13 +2057,13 @@ namespace DestroyerTest.Content.Entities
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    Dust spark = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DestroyerTestMod.MasochistIsActive ? DustID.SnowSpray : ModContent.DustType<SoulDust>(), Main.rand.NextFloat(-0.02f, 0.02f), Main.rand.NextFloat(-3.5f, -2.5f), 40, default, 0.75f);
+                    Dust spark = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, TalidMod.MasochistIsActive ? DustID.SnowSpray : ModContent.DustType<SoulDust>(), Main.rand.NextFloat(-0.02f, 0.02f), Main.rand.NextFloat(-3.5f, -2.5f), 40, default, 0.75f);
                     spark.noGravity = true;
                 }
 
                 Spark Spark = new Spark();
 
-                Spark.PrepareSpark(Main.rand.NextVector2FromRectangle(NPC.Hitbox), new Vector2(Main.rand.NextFloat(-0.2f, 0.2f), Main.rand.NextFloat(-10.5f, -2.5f)), 0f, DestroyerTestMod.MasochistIsActive ? Color.White : ColorLib.Soul, 0.5f, false, 40, SparkDrawMode.Additive, 2f);
+                Spark.PrepareSpark(Main.rand.NextVector2FromRectangle(NPC.Hitbox), new Vector2(Main.rand.NextFloat(-0.2f, 0.2f), Main.rand.NextFloat(-10.5f, -2.5f)), 0f, TalidMod.MasochistIsActive ? Color.White : ColorLib.Soul, 0.5f, false, 40, SparkDrawMode.Additive, 2f);
                 ParticleEngine.ShaderParticles.Add(Spark);
 
                 Lighting.AddLight(NPC.Center, ColorLib.Soul.ToVector3() * 0.5f);
@@ -2092,20 +2072,20 @@ namespace DestroyerTest.Content.Entities
             {
                 for (int i = 0; i < 4; i++)
                 {
-                    Dust spark = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, DestroyerTestMod.MasochistIsActive ? DustID.SnowSpray : ModContent.DustType<SoulDust>(), Main.rand.NextFloat(-0.02f, 0.02f), Main.rand.NextFloat(-3.5f, -2.5f), 40, default, 0.75f);
+                    Dust spark = Dust.NewDustDirect(NPC.position, NPC.width, NPC.height, TalidMod.MasochistIsActive ? DustID.SnowSpray : ModContent.DustType<SoulDust>(), Main.rand.NextFloat(-0.02f, 0.02f), Main.rand.NextFloat(-3.5f, -2.5f), 40, default, 0.75f);
                     spark.noGravity = true;
                 }
 
                 Spark Spark = new Spark();
 
-                Spark.PrepareSpark(Main.rand.NextVector2FromRectangle(NPC.Hitbox), new Vector2(Main.rand.NextFloat(-0.2f, 0.2f), Main.rand.NextFloat(-10.5f, -2.5f)), 0f, DestroyerTestMod.MasochistIsActive ? Color.White : ColorLib.Soul, 0.5f, false, 40, SparkDrawMode.Additive, 2f);
+                Spark.PrepareSpark(Main.rand.NextVector2FromRectangle(NPC.Hitbox), new Vector2(Main.rand.NextFloat(-0.2f, 0.2f), Main.rand.NextFloat(-10.5f, -2.5f)), 0f, TalidMod.MasochistIsActive ? Color.White : ColorLib.Soul, 0.5f, false, 40, SparkDrawMode.Additive, 2f);
                 ParticleEngine.ShaderParticles.Add(Spark);
 
                 Lighting.AddLight(NPC.Center, ColorLib.Soul.ToVector3() * 0.5f);
             }
             else
             {
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     if (Main.rand.NextBool(8))
                     {
@@ -2119,7 +2099,7 @@ namespace DestroyerTest.Content.Entities
                     }
                     Lighting.AddLight(NPC.Center, ColorLib.CursedFlames.ToVector3() * 0.5f);
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     if (Main.rand.NextBool(8))
                     {
@@ -2133,7 +2113,7 @@ namespace DestroyerTest.Content.Entities
                     }
                     Lighting.AddLight(NPC.Center, ColorLib.CursedFlames.ToVector3() * 0.5f);
                 }
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
                     if (Main.rand.NextBool(8))
                     {
@@ -2304,7 +2284,7 @@ namespace DestroyerTest.Content.Entities
 
         public void SoulBombSpawn()
         {
-            if (!DestroyerTestMod.MasochistIsActive)
+            if (!TalidMod.MasochistIsActive)
             {
                 for (int j = 0; j < 2; j++)
                 {
@@ -2385,10 +2365,10 @@ namespace DestroyerTest.Content.Entities
             {
                 Player player = Main.player[NPC.target];
                 SoundEngine.PlaySound(DTAssetLib.Impacts.Void with { MaxInstances = 0, PitchVariance = 0.5f, Volume = 0.6f });
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/SoulSummon") with { MaxInstances = 0, PitchVariance = 0.2f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/NightmareRose/SoulSummon") with { MaxInstances = 0, PitchVariance = 0.2f });
                 player.GetModPlayer<ScreenshakePlayer>().screenshakeTimer = 10;
                 player.GetModPlayer<ScreenshakePlayer>().screenshakeMagnitude = 8;
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                 {
                     for (int a = 0; a < 10; a++)
                     {
@@ -2396,7 +2376,7 @@ namespace DestroyerTest.Content.Entities
                         Projectile.NewProjectile(Entity.GetSource_FromThis(), SpawnPoint, new Vector2(0, -8), ModContent.ProjectileType<TormentedSoul>(), 25, 2);
                     }
                 }
-                if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                 {
                     for (int a = 0; a < 5; a++)
                     {
@@ -2431,7 +2411,7 @@ namespace DestroyerTest.Content.Entities
         public void BlossomMines(Vector2 SpawnPos)
         {
             SoundEngine.PlaySound(SoundID.Item163);
-            if (!DestroyerTestMod.MasochistIsActive)
+            if (!TalidMod.MasochistIsActive)
             {
                 for (int e = 0; e < 6; e++)
                 {
@@ -2513,7 +2493,7 @@ namespace DestroyerTest.Content.Entities
 
             float rotationOffset = ContemptAttackRotationOffset;
 
-            if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive)
+            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive)
             {
 
                 if (Main.GameUpdateCount % 10 == 0)
@@ -2555,11 +2535,11 @@ namespace DestroyerTest.Content.Entities
                     flame.Kill();
                 }
             }
-            if (DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive)
             {
                 if (LaserWarnTimer == 119)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasersCharge"), NPC.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasersCharge"), NPC.Center);
                 }
                 if (LaserWarnTimer > 0)
                 {
@@ -2585,7 +2565,7 @@ namespace DestroyerTest.Content.Entities
                         Flag4 = true;
                     }
 
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TenebrisLasers"), NPCHead);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TenebrisLasers"), NPCHead);
 
                     int Dir = FireLR ? -1 : 1;
                     LaserCol = Opus.RadialSpreadProjectile(ModContent.ProjectileType<TenebrisLaser>(), 6, NPCHead, 60, 1, 0.005f, ai1: Dir, offset: LaserRotOffset);
@@ -2614,15 +2594,15 @@ namespace DestroyerTest.Content.Entities
 
             int DartDamage()
             {
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                 {
                     return 30;
                 }
-                if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive)
+                if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive)
                 {
                     return 35;
                 }
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
                     return 40;
                 }
@@ -2698,7 +2678,7 @@ namespace DestroyerTest.Content.Entities
 
 
 
-            if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && !DestroyerTestMod.MasochistIsActive)
+            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !TalidMod.MasochistIsActive)
             {
                 for (int r = 0; r < 3; r++)
                 {
@@ -2709,7 +2689,7 @@ namespace DestroyerTest.Content.Entities
                     Projectile.NewProjectile(NPC.GetSource_FromAI(), spawn, new Vector2(0, dirY), ModContent.ProjectileType<CursedFlameVortex>(), 20, 5);
                 }
             }
-            if (DestroyerTestMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive)
             {
                 for (int r = 0; r < 3; r++)
                 {
@@ -2920,8 +2900,8 @@ namespace DestroyerTest.Content.Entities
                 NPC.lifeMax = 400000;
                 NPC.defense = 60;
             }
-            NPC.HitSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeHit");
-            NPC.DeathSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeExplode");
+            NPC.HitSound = new SoundStyle("Talid/Assets/Audio/NodeHit");
+            NPC.DeathSound = new SoundStyle("Talid/Assets/Audio/NodeExplode");
             NPC.noGravity = true;
             NPC.lavaImmune = true;
             NPC.noTileCollide = true;
@@ -3048,7 +3028,7 @@ namespace DestroyerTest.Content.Entities
     /*
     public class NightmareeRoseBackgroundProj : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Extras/FadeLine";
+        public override string Texture => "Talid/Content/Extras/FadeLine";
         private Asset<Texture2D> WindTex;
         private Asset<Texture2D> RainTex;
         public override void SetDefaults()
@@ -3063,8 +3043,8 @@ namespace DestroyerTest.Content.Entities
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
             Projectile.hide = true;
-            WindTex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/EvilBossWind", AssetRequestMode.AsyncLoad);
-            RainTex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/RainOverlay", AssetRequestMode.AsyncLoad);
+            WindTex = ModContent.Request<Texture2D>("Talid/Content/Extras/EvilBossWind", AssetRequestMode.AsyncLoad);
+            RainTex = ModContent.Request<Texture2D>("Talid/Content/Extras/RainOverlay", AssetRequestMode.AsyncLoad);
         }
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)

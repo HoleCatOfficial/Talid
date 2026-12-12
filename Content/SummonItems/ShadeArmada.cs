@@ -1,8 +1,3 @@
-
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -10,7 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class ShadeArmada : ModItem
     {
@@ -34,7 +29,7 @@ namespace DestroyerTest.Content.SummonItems
             Item.useStyle = ItemUseStyleID.RaiseLamp;
             Item.value = 18000;
             Item.rare = ModContent.RarityType<ShimmeringRarity>();
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/HellSword", 3);
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/SwordSounds/HellSword", 3);
 
             Item.autoReuse = true;
             Item.noMelee = true;

@@ -1,11 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.PotionFlowers
+namespace Talid.Content.Equips.PotionFlowers
 {
     public class EphemeralSolvent : ModItem
     {

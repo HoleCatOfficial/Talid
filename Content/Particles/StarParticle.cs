@@ -6,7 +6,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class StarParticle : BaseParticle<StarParticle>
     {
@@ -102,7 +102,7 @@ namespace DestroyerTest.Content.Particles
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
             string Add = blendState == BlendState.Additive ? "_Add" : "";
-            Texture2D texture = ModContent.Request<Texture2D>($"DestroyerTest/Content/Particles/StarParticle{Style}{Add}").Value;
+            Texture2D texture = ModContent.Request<Texture2D>($"Talid/Content/Particles/StarParticle{Style}{Add}").Value;
             Vector2 origin = texture.Size() / 2f;
 
             spriteBatch.UseBlendState(blendState);

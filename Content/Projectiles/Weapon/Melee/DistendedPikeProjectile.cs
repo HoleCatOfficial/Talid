@@ -1,15 +1,15 @@
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.Weapon.Magic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class DistendedPikeProjectile : BaseSpearProjectile
     {
@@ -36,7 +36,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         Vector2 DPos;
         public override void PostDraw(Color lightColor)
         {
-            Texture2D Highlight = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/DistendedPikeHighlight").Value;
+            Texture2D Highlight = ModContent.Request<Texture2D>("Talid/Content/Extras/DistendedPikeHighlight").Value;
 
             DPos = Projectile.Center + (new Vector2(50, -50) * Projectile.scale).RotatedBy(Projectile.rotation);
             Main.EntitySpriteDraw(Highlight, DPos - Main.screenPosition, null, SC with { A = 0 } * ShineOpacity, Projectile.rotation, Highlight.Size() / 2, 1f * Projectile.scale, SpriteEffects.None, 0f);

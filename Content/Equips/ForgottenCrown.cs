@@ -1,8 +1,5 @@
 
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.ArmorSet;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -10,7 +7,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class ForgottenCrown : ModItem

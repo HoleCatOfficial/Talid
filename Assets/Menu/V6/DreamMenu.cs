@@ -1,14 +1,14 @@
 ﻿using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
+using Talid.Common;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Assets.Menu.V6
+namespace Talid.Assets.Menu.V6
 {
     //Copied from Calamity Mod Github.
     public class DreamMenu : ModMenu, IDrawPixelated
@@ -17,11 +17,11 @@ namespace DestroyerTest.Assets.Menu.V6
 
         //public override bool IsAvailable => DTUtils.NPCDownTally[ModContent.NPCType<WyvernCorpseHead>()] > 0;
 
-        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("DestroyerTest/Assets/Menu/V6/TalidMenuIconAnim");
+        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("Talid/Assets/Menu/V6/TalidMenuIconAnim");
         public override Asset<Texture2D> SunTexture => ModContent.Request<Texture2D>(DTUtils.NoTexture);
         public override Asset<Texture2D> MoonTexture => ModContent.Request<Texture2D>(DTUtils.NoTexture);
 
-        public override int Music => MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/MainMenu");
+        public override int Music => MusicLoader.GetMusicSlot("Talid/Assets/Music/MainMenu");
 
         public override ModSurfaceBackgroundStyle MenuBackgroundStyle => ModContent.GetInstance<DreamMenuBackgroundStyle>();
 
@@ -41,7 +41,7 @@ namespace DestroyerTest.Assets.Menu.V6
         // Before drawing the logo, draw the entire Calamity background. This way, the typical parallax background is skipped entirely.
         public override bool PreDrawLogo(SpriteBatch spriteBatch, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)
         {
-            Texture2D FarTex = ModContent.Request<Texture2D>("DestroyerTest/Assets/Menu/V6/TalidMenuBackground").Value;
+            Texture2D FarTex = ModContent.Request<Texture2D>("Talid/Assets/Menu/V6/TalidMenuBackground").Value;
 
             BGScroll += 0.1f;
 

@@ -1,16 +1,16 @@
 ﻿using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class RiftSpark : ModProjectile, IHomingProjectile
     {

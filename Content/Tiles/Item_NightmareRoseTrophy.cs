@@ -1,9 +1,8 @@
-using DestroyerTest.Common.Systems;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Item_NightmareRoseTrophy : ModItem
     {
@@ -23,7 +22,7 @@ namespace DestroyerTest.Content.Tiles
             CreateRecipe(1)
                 .AddIngredient(ItemID.CorruptSeeds, 4)
                 .AddIngredient(ItemID.DemoniteBar, 12)
-                .AddCondition(Terraria.Localization.Language.GetOrRegister("Mods.DestroyerTest.RecipeCondition.DefeatNightmareRose", () => "Defeat Nightmare Rose"), () => DownedBossSystem.downedNightmareRoseBoss)
+                .AddCondition(Terraria.Localization.Language.GetOrRegister("Mods.Talid.RecipeCondition.DefeatNightmareRose", () => "Defeat Nightmare Rose"), () => DownedBossSystem.downedNightmareRoseBoss)
                 .AddTile(TileID.DemonAltar)
                 .Register();
         }

@@ -1,12 +1,8 @@
-﻿
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Rarity.Scepter;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class SwirlStone : ModItem
     {

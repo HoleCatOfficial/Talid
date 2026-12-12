@@ -1,7 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Rarity.Scepter;
 
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
@@ -13,7 +10,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class HallowedPall : ModItem
@@ -124,7 +121,7 @@ namespace DestroyerTest.Content.Equips
 
                 if (currentCooldown == 1)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Charge/QuixotismCharge"), Player.position);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Charge/QuixotismCharge"), Player.position);
 
 
                 }

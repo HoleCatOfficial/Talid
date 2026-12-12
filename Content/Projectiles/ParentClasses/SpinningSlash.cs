@@ -6,11 +6,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.ParentClasses
+namespace Talid.Content.Projectiles.ParentClasses
 {
     public abstract class SpinningSlash : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Extras/144Slash";
+        public override string Texture => "Talid/Content/Extras/144Slash";
         public override void SetStaticDefaults()
         {
             Main.projFrames[Type] = 4;
@@ -142,7 +142,7 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
 
         private void AnimateProjectile()
         {
-            if (++Projectile.frameCounter >= (int)((float)initTime / (float)Main.projFrames[Type]))
+            if (++Projectile.frameCounter >= (int)(initTime / (float)Main.projFrames[Type]))
             {
                 Projectile.frameCounter = 0;
                 if (++Projectile.frame >= Main.projFrames[Projectile.type])

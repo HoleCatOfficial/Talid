@@ -1,4 +1,3 @@
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -6,7 +5,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class KeeperStaff : ModItem
     {
@@ -34,7 +33,7 @@ namespace DestroyerTest.Content.Magic
             Item.crit = 16;
             Item.noMelee = false;
             Item.noUseGraphic = false;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/Corpse/Enrage") with { PitchVariance = 1.0f, Volume = 4 };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/Corpse/Enrage") with { PitchVariance = 1.0f, Volume = 4 };
 
             Item.shoot = ModContent.ProjectileType<KeeperSoulProj>();
         }
@@ -54,7 +53,7 @@ namespace DestroyerTest.Content.Magic
 
         public override bool CanUseItem(Player player)
         {
-            if (!DestroyerTestMod.EternityIsActive)
+            if (!TalidMod.EternityIsActive)
             {
                 return false;
             }

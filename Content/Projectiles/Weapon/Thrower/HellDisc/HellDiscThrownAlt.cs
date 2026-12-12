@@ -1,12 +1,4 @@
-﻿using System;
-using BreadLibrary.Core;
-using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike;
-using GlowmaskHelper.Content;
+﻿using BreadLibrary.Core.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -18,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
+namespace Talid.Content.Projectiles.Weapon.Thrower.HellDisc
 {
     public class HellDiscThrownAlt : ModProjectile
     {
@@ -64,7 +56,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.HellDisc
                     fx2 = SpriteEffects.FlipHorizontally;
                 }
 
-                Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, Projectile.OldCenter()[i] - Main.screenPosition, null, Color.White with { A = 0 } * ((float)i / (float)Projectile.oldPos.Length).Inverse()  * 0.4f, Projectile.rotation, TextureAssets.Projectile[Type].Value.Size() / 2, Projectile.scale, fx2);
+                Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, Projectile.OldCenter()[i] - Main.screenPosition, null, Color.White with { A = 0 } * (i / (float)Projectile.oldPos.Length).Inverse() * 0.4f, Projectile.rotation, TextureAssets.Projectile[Type].Value.Size() / 2, Projectile.scale, fx2);
             }
 
             Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, TextureAssets.Projectile[Type].Value.Size() / 2, Projectile.scale, fx);

@@ -1,7 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.ArmorSet;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -10,7 +6,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.MalakhimSet
+namespace Talid.Content.Equips.MalakhimSet
 {
     [AutoloadEquip(EquipType.Head)]
     public class MalakhimChaplet : ModItem
@@ -36,7 +32,7 @@ namespace DestroyerTest.Content.Equips.MalakhimSet
 
         public override void UpdateArmorSet(Player player)
         {
-            player.setBonus = Language.GetTextValue("Mods.DestroyerTest.Items.MalakhimChaplet.SetBonus");
+            player.setBonus = Language.GetTextValue("Mods.Talid.Items.MalakhimChaplet.SetBonus");
             player.maxMinions += 1;
             if (player.TryGetModPlayer<MalakhimPlayer>(out MalakhimPlayer MK))
             {
@@ -86,12 +82,12 @@ namespace DestroyerTest.Content.Equips.MalakhimSet
 
                 if (ThornCooldown == 1)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
                 }
 
-                if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed && ThornCooldown <= 0)
+                if (TalidMod.ArmorSetBonusHotKey.JustPressed && ThornCooldown <= 0)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/NodeAttackTS") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/NodeAttackTS") with { PitchVariance = 0.5f }, Player.Center);
 
                     Opus.RadialSpreadProjectileRandom(ModContent.ProjectileType<VesperThorn>(), 10, Player.Center, 15, 1, 0.00001f);
 

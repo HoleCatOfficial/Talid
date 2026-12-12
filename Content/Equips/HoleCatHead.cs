@@ -1,12 +1,8 @@
-
-
-using DestroyerTest.Common;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
 
     [AutoloadEquip(EquipType.Head)]
@@ -27,6 +23,10 @@ namespace DestroyerTest.Content.Equips
             Item.defense = 23;
         }
 
+        public override void UpdateEquip(Player player)
+        {
+            player.ScepterClass().ThrowSpeedModifier += 0.4f;
+        }
 
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {

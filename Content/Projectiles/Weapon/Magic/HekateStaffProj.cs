@@ -1,6 +1,5 @@
 using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Utilities;
@@ -9,7 +8,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class HekateStaffProj : ModProjectile
     {
@@ -60,7 +59,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
         public float TextureScale = 1f;
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/ShadowflameAuraLoop")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/ShadowflameAuraLoop")
         {
             MaxInstances = 0,
             IsLooped = true,

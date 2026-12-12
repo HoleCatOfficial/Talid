@@ -1,11 +1,10 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Assets.Menu.V5
+namespace Talid.Assets.Menu.V5
 {
     //Copied from Calamity Mod Github.
     public class MenuWyvern : ModMenu
@@ -14,18 +13,18 @@ namespace DestroyerTest.Assets.Menu.V5
 
         //public override bool IsAvailable => DTUtils.NPCDownTally[ModContent.NPCType<WyvernCorpseHead>()] > 0;
 
-        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("DestroyerTest/Assets/Menu/V5/Logo_ShadeWorld");
+        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("Talid/Assets/Menu/V5/Logo_ShadeWorld");
         public override Asset<Texture2D> SunTexture => ModContent.Request<Texture2D>(DTUtils.NoTexture);
         public override Asset<Texture2D> MoonTexture => ModContent.Request<Texture2D>(DTUtils.NoTexture);
 
-        public override int Music => MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/WyvernSoulAmbience");
+        public override int Music => MusicLoader.GetMusicSlot("Talid/Assets/Music/WyvernSoulAmbience");
 
         public override ModSurfaceBackgroundStyle MenuBackgroundStyle => ModContent.GetInstance<MenuEvilBossesBackgroundStyle>();
 
         // Before drawing the logo, draw the entire Calamity background. This way, the typical parallax background is skipped entirely.
         public override bool PreDrawLogo(SpriteBatch spriteBatch, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Assets/Menu/V5/MenuBackgroundWyvern").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Assets/Menu/V5/MenuBackgroundWyvern").Value;
 
             // Calculate the draw position offset and scale in the event that someone is using a non-16:9 monitor
             Vector2 drawOffset = Vector2.Zero;
@@ -73,18 +72,18 @@ namespace DestroyerTest.Assets.Menu.V5
         public override string DisplayName => "Talid v2.3: Nightmare Rose";
 
         //public override bool IsAvailable => DTUtils.NPCDownTally[ModContent.NPCType<NightmareRoseBoss>()] > 0;
-        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("DestroyerTest/Assets/Menu/V5/Logo_ShadeWorld");
+        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("Talid/Assets/Menu/V5/Logo_ShadeWorld");
         public override Asset<Texture2D> SunTexture => ModContent.Request<Texture2D>(DTUtils.NoTexture);
         public override Asset<Texture2D> MoonTexture => ModContent.Request<Texture2D>(DTUtils.NoTexture);
 
-        public override int Music => MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/RoseSoulAmbience");
+        public override int Music => MusicLoader.GetMusicSlot("Talid/Assets/Music/RoseSoulAmbience");
 
         public override ModSurfaceBackgroundStyle MenuBackgroundStyle => ModContent.GetInstance<MenuEvilBossesBackgroundStyle>();
 
         // Before drawing the logo, draw the entire Calamity background. This way, the typical parallax background is skipped entirely.
         public override bool PreDrawLogo(SpriteBatch spriteBatch, ref Vector2 logoDrawCenter, ref float logoRotation, ref float logoScale, ref Color drawColor)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Assets/Menu/V5/MenuBackgroundRose").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Assets/Menu/V5/MenuBackgroundRose").Value;
 
             // Calculate the draw position offset and scale in the event that someone is using a non-16:9 monitor
             Vector2 drawOffset = Vector2.Zero;

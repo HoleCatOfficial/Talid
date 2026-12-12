@@ -1,4 +1,3 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -7,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
+namespace Talid.Content.Projectiles.Boss.NodeBoss.Ichor
 {
     public class CrystalBomb : ModProjectile
     {

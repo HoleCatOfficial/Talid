@@ -1,7 +1,5 @@
 ﻿
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -12,7 +10,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class SoulOrb : ModNPC
     {
@@ -54,7 +52,7 @@ namespace DestroyerTest.Content.Entities
             Color Out = Color.Lerp(ColorLib.Soul3, ColorLib.Soul, ChargeProgress);
 
             Vector2[] Directions = Opus.GetEquidistantVectors(12, NPC.Center, 80);
-            Texture2D Telegraph = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/DirectionalTelegraph").Value;
+            Texture2D Telegraph = ModContent.Request<Texture2D>("Talid/Content/Extras/DirectionalTelegraph").Value;
             Vector2 Orig = new Vector2(0, Telegraph.Width / 2);
             Vector2 Scl = new Vector2(MathHelper.Lerp(0f, 1f, ChargeProgress), 1f);
 
@@ -88,7 +86,7 @@ namespace DestroyerTest.Content.Entities
         Player target => Main.player[(int)NPC.ai[0]];
 
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/LaserLoop1")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/LaserLoop1")
         {
             MaxInstances = 0,
             IsLooped = true,

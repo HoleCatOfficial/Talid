@@ -7,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class LasergunLaser : ModProjectile
     {

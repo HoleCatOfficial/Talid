@@ -1,6 +1,5 @@
 
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class HolyOrb : ModProjectile
     {
@@ -103,7 +102,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
 
 
 
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Impacts/IceMagicImpact", 3) with { PitchVariance = 0.4f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Impacts/IceMagicImpact", 3) with { PitchVariance = 0.4f, MaxInstances = 0 }, Projectile.Center);
             Opus.RadialSpreadProjectile(ModContent.ProjectileType<Condemnation>(), 4, Projectile.Center, Projectile.damage, 4, 2f, offset: Main.rand.NextFloat(MathHelper.TwoPi));
         }
 

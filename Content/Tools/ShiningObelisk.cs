@@ -4,7 +4,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tools
+namespace Talid.Content.Tools
 {
     [AutoloadHead]
     public class ShiningObelisk : ModItem
@@ -25,7 +25,7 @@ namespace DestroyerTest.Content.Tools
             Item.useAnimation = 60;
             Item.useTime = 60;
             Item.useStyle = ItemUseStyleID.HoldUp;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrisImpact");
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/TenebrisImpact");
             Item.maxStack = 1;
         }
     }

@@ -1,13 +1,7 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DestroyerTest.Content.Entities;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class ProjCleanupSystem : ModSystem
     {
@@ -26,7 +20,7 @@ namespace DestroyerTest.Common.Systems
                 {
                     if (n.type == DTUtils.OwnedByBossNPC[projectile.type] && !n.active)
                     {
-                        if (n.type == ModContent.NPCType<WyvernCorpseHead>() && DestroyerTestMod.EternityIsActive)
+                        if (n.type == ModContent.NPCType<WyvernCorpseHead>() && TalidMod.EternityIsActive)
                         {
                             SunlightModification.Reset();
                         }

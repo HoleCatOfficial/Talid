@@ -1,11 +1,8 @@
-﻿using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Rarity.Scepter;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     public class SpectrumScepter : ScepterItem
     {

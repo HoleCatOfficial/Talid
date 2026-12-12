@@ -1,9 +1,4 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -16,7 +11,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class RiftObserver : ModNPC
     {
@@ -156,7 +151,7 @@ namespace DestroyerTest.Content.Entities
             NPC.rotation = look.ToRotation();
             //NPC.spriteDirection = look.X > 0 ? 1 : -1;
 
-            if (!DestroyerTestMod.EternityIsActive)
+            if (!TalidMod.EternityIsActive)
             {
 
                 if (NPC.life < NPC.lifeMax / 2)

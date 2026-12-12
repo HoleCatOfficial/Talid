@@ -1,9 +1,5 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -13,11 +9,11 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
+namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
 {
     public class DivineRadiance : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/player/Accessory/ProvidenceRadiance";
+        public override string Texture => "Talid/Content/Projectiles/player/Accessory/ProvidenceRadiance";
 
         public override void SetStaticDefaults()
         {

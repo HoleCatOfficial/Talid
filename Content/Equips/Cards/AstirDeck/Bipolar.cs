@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Content.Resources;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.AstirDeck
+namespace Talid.Content.Equips.Cards.AstirDeck
 {
     public class Bipolar : ModItem
     {

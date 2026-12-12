@@ -1,11 +1,8 @@
-﻿
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class LuminantMedallion : ModItem
     {

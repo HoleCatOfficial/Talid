@@ -5,7 +5,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Tile_IdriPainting : ModTile
     {
@@ -31,7 +31,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(42, 80, 68), Language.GetText("Mods.DestroyerTest.Garden.IdriPainting"));
+            AddMapEntry(new Color(42, 80, 68), Language.GetText("Mods.Talid.Garden.IdriPainting"));
         }
     }
 }

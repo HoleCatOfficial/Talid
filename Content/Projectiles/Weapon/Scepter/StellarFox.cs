@@ -1,9 +1,6 @@
 using System;
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles.Stellar;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -14,7 +11,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class StellarFox : ModProjectile
     {
@@ -52,7 +49,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
         /// <summary>
         /// The Sound that plays when bouncing off of a tile.
         /// </summary>
-        public SoundStyle BounceSound = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/Tink1") with { PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle BounceSound = new SoundStyle("Talid/Assets/Audio/Impacts/Tink1") with { PitchVariance = 1f, MaxInstances = 0 };
 
         /// <summary>
         /// The debuff the projectile applies to enemies and players

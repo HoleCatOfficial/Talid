@@ -1,12 +1,9 @@
-
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Consumables;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class DTFishing : ModPlayer
     {

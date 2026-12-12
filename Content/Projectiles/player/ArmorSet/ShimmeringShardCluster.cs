@@ -1,7 +1,5 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using OpusLib;
 using OpusLib.Content.Particles;
@@ -9,7 +7,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.ArmorSet
+namespace Talid.Content.Projectiles.player.ArmorSet
 {
     public class ShimmeringShardCluster : ModProjectile
     {

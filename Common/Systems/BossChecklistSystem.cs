@@ -1,26 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
-using DestroyerTest.Content.BossSummons;
-using DestroyerTest.Content.CheatItems;
-using DestroyerTest.Content.Consumables.Flasks;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Content.Tiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class BossChecklistEntry
     {
@@ -89,7 +75,7 @@ namespace DestroyerTest.Common.Systems
             {
                 ModContent.ItemType<Constitution>(),
                 ModContent.ItemType<GalantineKnife>(),
-                ModContent.ItemType<GalantineLance>(),
+                ModContent.ItemType<Content.ThrowerItems.GalantineLance>(),
                 ModContent.ItemType<StellarBow>(),
                 ModContent.ItemType<StellarFoxScepter>(),
                 ModContent.ItemType<StellarFlames>(),
@@ -187,13 +173,13 @@ namespace DestroyerTest.Common.Systems
 
             public static Action<SpriteBatch, Rectangle, Color> ConstitutionPortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
             {
-                Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/ConstitutionBossChecklist").Value;
+                Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/ConstitutionBossChecklist").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
                 sb.Draw(texture, centered, color);
             };
             public static BossChecklistEntry Constitution = new BossChecklistEntry(
-                Language.GetText("Mods.DestroyerTest.NPCs.ConstitutionBoss.InternalName"),
-                Language.GetText("Mods.DestroyerTest.BossChecklist.ConstitutionBoss.Hint"),
+                Language.GetText("Mods.Talid.NPCs.ConstitutionBoss.InternalName"),
+                Language.GetText("Mods.Talid.BossChecklist.ConstitutionBoss.Hint"),
                 ModContent.NPCType<ConstitutionBoss>(),
                 6.9999999f,
                 DownedBossSystem.downedConstitutionCondition,
@@ -204,13 +190,13 @@ namespace DestroyerTest.Common.Systems
 
             public static Action<SpriteBatch, Rectangle, Color> BlessedNodePortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
             {
-                Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/BlessedNodeBCL").Value;
+                Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/BlessedNodeBCL").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
                 sb.Draw(texture, centered, color);
             };
             public static BossChecklistEntry BlessedNode = new BossChecklistEntry(
-                Language.GetText("Mods.DestroyerTest.NPCs.BlessedNodeMB.InternalName"),
-                Language.GetText("Mods.DestroyerTest.BossChecklist.BlessedNodeMB.Hint"),
+                Language.GetText("Mods.Talid.NPCs.BlessedNodeMB.InternalName"),
+                Language.GetText("Mods.Talid.BossChecklist.BlessedNodeMB.Hint"),
                 ModContent.NPCType<BlessedNodeMB>(),
                 12.8f,
                 DownedBossSystem.downedBlessedNodeCondition,
@@ -221,13 +207,13 @@ namespace DestroyerTest.Common.Systems
 
             public static Action<SpriteBatch, Rectangle, Color> IchorNodePortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
             {
-                Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/IchorNodeBCL").Value;
+                Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/IchorNodeBCL").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
                 sb.Draw(texture, centered, color);
             };
             public static BossChecklistEntry IchorNode = new BossChecklistEntry(
-                Language.GetText("Mods.DestroyerTest.NPCs.IchorNodeMB.InternalName"),
-                Language.GetText("Mods.DestroyerTest.BossChecklist.IchorNodeMB.Hint"),
+                Language.GetText("Mods.Talid.NPCs.IchorNodeMB.InternalName"),
+                Language.GetText("Mods.Talid.BossChecklist.IchorNodeMB.Hint"),
                 ModContent.NPCType<IchorNodeMB>(),
                 12.7f,
                 DownedBossSystem.downedIchorNodeCondition,
@@ -237,13 +223,13 @@ namespace DestroyerTest.Common.Systems
 
             public static Action<SpriteBatch, Rectangle, Color> CursedFlameNodePortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
             {
-                Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CursedFlameNodeBCL").Value;
+                Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/CursedFlameNodeBCL").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
                 sb.Draw(texture, centered, color);
             };
             public static BossChecklistEntry CursedFlameNode = new BossChecklistEntry(
-                Language.GetText("Mods.DestroyerTest.NPCs.CursedFlameNodeMB.InternalName"),
-                Language.GetText("Mods.DestroyerTest.BossChecklist.CursedFlameNodeMB.Hint"),
+                Language.GetText("Mods.Talid.NPCs.CursedFlameNodeMB.InternalName"),
+                Language.GetText("Mods.Talid.BossChecklist.CursedFlameNodeMB.Hint"),
                 ModContent.NPCType<CursedFlameNodeMB>(),
                 12.7f,
                 DownedBossSystem.downedCursedFlameNodeCondition,
@@ -254,13 +240,13 @@ namespace DestroyerTest.Common.Systems
 
             public static Action<SpriteBatch, Rectangle, Color> WyvernCorpsePortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
             {
-                Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/WyvernCorpseBossChecklist").Value;
+                Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/WyvernCorpseBossChecklist").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
                 sb.Draw(texture, centered, color);
             };
             public static BossChecklistEntry WyvernCorpse = new BossChecklistEntry(
-                Language.GetText("Mods.DestroyerTest.NPCs.WyvernCorpseHead.InternalName"),
-                Language.GetText("Mods.DestroyerTest.BossChecklist.WyvernCorpse.Hint"),
+                Language.GetText("Mods.Talid.NPCs.WyvernCorpseHead.InternalName"),
+                Language.GetText("Mods.Talid.BossChecklist.WyvernCorpse.Hint"),
                 ModContent.NPCType<WyvernCorpseHead>(),
                 18.0001f,
                 DownedBossSystem.downedWyvernCorpseBossCondition,
@@ -270,13 +256,13 @@ namespace DestroyerTest.Common.Systems
 
             public static Action<SpriteBatch, Rectangle, Color> NightmareRosePortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
             {
-                Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/NightmareRoseBossBossChecklist").Value;
+                Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/NightmareRoseBossBossChecklist").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
                 sb.Draw(texture, centered, color);
             };
             public static BossChecklistEntry NightmareRose = new BossChecklistEntry(
-                Language.GetText("Mods.DestroyerTest.NPCs.NightmareRoseBoss.InternalName"),
-                Language.GetText("Mods.DestroyerTest.BossChecklist.NightmareRose.Hint"),
+                Language.GetText("Mods.Talid.NPCs.NightmareRoseBoss.InternalName"),
+                Language.GetText("Mods.Talid.BossChecklist.NightmareRose.Hint"),
                 ModContent.NPCType<NightmareRoseBoss>(),
                 18.0001f,
                 DownedBossSystem.downedNightmareRoseBossCondition,
@@ -286,13 +272,13 @@ namespace DestroyerTest.Common.Systems
 
             public static Action<SpriteBatch, Rectangle, Color> TenebrousConstructPortrait = (SpriteBatch sb, Rectangle rect, Color color) =>
             {
-                Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructBestiary").Value;
+                Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructBestiary").Value;
                 Vector2 centered = new Vector2(rect.X + (rect.Width / 2) - (texture.Width / 2), rect.Y + (rect.Height / 2) - (texture.Height / 2));
                 sb.Draw(texture, centered, color);
             };
             public static BossChecklistEntry TenebrousConstruct = new BossChecklistEntry(
-                Language.GetText("Mods.DestroyerTest.NPCs.TenebrousConstruct.InternalName"),
-                Language.GetText("Mods.DestroyerTest.BossChecklist.TenebrousConstruct.Hint"),
+                Language.GetText("Mods.Talid.NPCs.TenebrousConstruct.InternalName"),
+                Language.GetText("Mods.Talid.BossChecklist.TenebrousConstruct.Hint"),
                 ModContent.NPCType<TenebrousConstruct>(),
                 !ModLoader.HasMod("CalamityMod") ? 17.7195f : 21.7f,
                 DownedBossSystem.downedTenebrousConstructBossCondition,

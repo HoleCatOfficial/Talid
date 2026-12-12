@@ -1,6 +1,6 @@
 using Terraria;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class ChristmasCarol2 : LateHardmodeScroll
     {

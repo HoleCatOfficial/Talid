@@ -1,16 +1,11 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     [AutoloadGlowmask]
     public class RiftHypersabre : ModItem

@@ -3,9 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -15,7 +12,7 @@ using Terraria.Graphics;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon
+namespace Talid.Content.Projectiles.Weapon.Summon
 {
 
     public class EnceladusProjectile : ModProjectile

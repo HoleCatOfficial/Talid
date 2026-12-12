@@ -1,16 +1,13 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
+using Talid.Content.Resources;
+using Talid.Rarity;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.MalignantSet
+namespace Talid.Content.Equips.MalignantSet
 {
     [AutoloadEquip(EquipType.Head)]
     [AutoloadGlowmask]
@@ -68,6 +65,11 @@ namespace DestroyerTest.Content.Equips.MalignantSet
             player.DefaultSetBonusText(player.armor[0]);
         }
 
+        public override void UpdateEquip(Player player)
+        {
+            player.GetModPlayer<MalignantPlayer>().Helm = true;
+        }
+
         public override void ArmorSetShadows(Player player)
         {
             player.armorEffectDrawOutlines = true;
@@ -87,10 +89,12 @@ namespace DestroyerTest.Content.Equips.MalignantSet
     public class MalignantPlayer : ModPlayer
     {
         public bool Active = false;
+        public bool Helm = false;
 
         public override void ResetEffects()
         {
             Active = false;
+            Helm = false;
         }
 
         public override float UseSpeedMultiplier(Item item)
@@ -137,9 +141,9 @@ namespace DestroyerTest.Content.Equips.MalignantSet
 
         public override void ModifyManaCost(Item item, ref float reduce, ref float mult)
         {
-            if (Active)
+            if (Helm)
             {
-                mult = 0.85f;
+                mult = 0.82f;
             }
         }
         public override void ModifyItemScale(Item item, ref float scale)

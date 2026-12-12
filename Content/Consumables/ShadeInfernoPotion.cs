@@ -1,13 +1,9 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using OpusLib.Content.Helpers;
+﻿using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class ShadeInfernoPotion : ModItem
     {

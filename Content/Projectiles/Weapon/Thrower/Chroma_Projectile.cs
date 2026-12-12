@@ -1,19 +1,19 @@
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using ReLogic.Content;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.Weapon.Thrower.StealthStrike;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class Chroma_Projectile : ModProjectile
     {
@@ -25,12 +25,12 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
         public override void SetDefaults()
         {
-            Projectile.width = 48;
-            Projectile.height = 48;
+            Projectile.width =  32;
+            Projectile.height = 32;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Throwing;
-            Projectile.penetrate = 3;
+            Projectile.penetrate = 2;
             Projectile.timeLeft = 600;
             Projectile.light = 0.5f;
             Projectile.ignoreWater = true;
@@ -41,6 +41,9 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
         float offset = 0f;
 
         float ShakeMag = 0f;
+
+        Vector2 Pos => Projectile.Center + Main.rand.NextVector2Circular(ShakeMag, ShakeMag);
+
         public override bool PreDraw(ref Color lightColor)
         {
             offset += 0.02f;
@@ -56,8 +59,6 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
                 ShakeMag += 0.06f;
             }
 
-            Vector2 Pos = Projectile.Center + Main.rand.NextVector2Circular(ShakeMag, ShakeMag);
-
             Main.EntitySpriteDraw(Tex.Value, Pos - Main.screenPosition, null, Color.White, Projectile.rotation + rotationoffset, Tex.Value.Size() / 2, Projectile.scale, FX, 0f);
 
             return false;
@@ -66,13 +67,12 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
         public float GlowOpacity = 0f;
         public override void PostDraw(Color lightColor)
         {
-            Asset<Texture2D> Glow = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/ChromaFade");
+            Asset<Texture2D> Glow = ModContent.Request<Texture2D>("Talid/Content/Extras/ChromaFade");
 
             SpriteEffects FX = Projectile.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             float rotationoffset = Projectile.direction < 0 ? MathHelper.PiOver2 : 0f;
-            Vector2 Pos = Projectile.Center + Main.rand.NextVector2Circular(ShakeMag, ShakeMag);
-
+            
             Main.EntitySpriteDraw(Glow.Value, Pos - Main.screenPosition, null, Color.White * GlowOpacity, Projectile.rotation + rotationoffset, Glow.Value.Size() / 2, Projectile.scale, FX, 0f);
         }
 
@@ -96,7 +96,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
             if (Dying)
             {
-                Projectile.velocity *= 0.99f;
+                Projectile.velocity *= 0.93f;
                 if (GlowOpacity < 1f)
                 {
 
@@ -188,7 +188,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
                 ParticleEngine.BehindProjectiles.Add(Star);
             }
 
-            if (Dying && Projectile.StealthStrike(Main.player[Projectile.owner]))
+            if (Dying)
             {
                 Vector2 Vel = Projectile.oldVelocity;
                 Vel.Normalize();

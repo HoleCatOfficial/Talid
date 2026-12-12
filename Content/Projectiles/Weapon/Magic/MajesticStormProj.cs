@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
@@ -14,7 +12,7 @@ using Terraria.ModLoader;
 
 
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class MajesticStormProj : ModProjectile
     {
@@ -69,7 +67,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
             PauseBehavior = PauseBehavior.PauseWithGame
         };
 
-        public SoundStyle Killed = new SoundStyle("DestroyerTest/Assets/Audio/RiftCharge")
+        public SoundStyle Killed = new SoundStyle("Talid/Assets/Audio/RiftCharge")
         {
             MaxInstances = 0,
             PitchVariance = 0.5f
@@ -251,7 +249,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/VoltaicFenzimImpact") { PitchVariance = 0.2f, MaxInstances = 0 });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/VoltaicFenzimImpact") { PitchVariance = 0.2f, MaxInstances = 0 });
             BloomRingSharp Ring = new BloomRingSharp();
             Ring.Prepare(Projectile.Center, Vector2.Zero, new Color(29, 226, 186) * 0.1f, 0.02f, 0.01f, 0.6f, BlendState.Additive);
             ParticleEngine.BehindProjectiles.Add(Ring);

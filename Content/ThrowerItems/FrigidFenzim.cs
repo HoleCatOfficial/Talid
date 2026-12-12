@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Content.Resources;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class FrigidFenzim : ModItem
     {

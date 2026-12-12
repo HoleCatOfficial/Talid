@@ -1,12 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
     public class Icemourne : ModItem
     {

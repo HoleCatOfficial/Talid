@@ -5,7 +5,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     //Approach modeled after Wrath of the Gods. I would not have been able to figure this out myself.
     public class WorldIconSystem : ModSystem

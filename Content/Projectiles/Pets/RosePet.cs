@@ -1,6 +1,4 @@
 using System;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using OpusLib;
@@ -10,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     [AutoloadGlowmask]
     public class RosePet : ModProjectile
@@ -20,7 +18,7 @@ namespace DestroyerTest.Content.Projectiles.Pets
             Main.projPet[Type] = true;
             Main.projFrames[Type] = 6;
         }
-        public SoundStyle TP = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/SoulSummon")
+        public SoundStyle TP = new SoundStyle("Talid/Assets/Audio/NightmareRose/SoulSummon")
         {
             PitchRange = (0.5f, 1f),
             MaxInstances = 0

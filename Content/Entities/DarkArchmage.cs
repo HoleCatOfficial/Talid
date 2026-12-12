@@ -1,9 +1,4 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -13,7 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     public class DarkArchmage : ModNPC
     {
@@ -55,7 +50,7 @@ namespace DestroyerTest.Content.Entities
         {
             bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
                 new FlavorTextBestiaryInfoElement(DTUtils.GetModNPCLocalizationEntry(this, 1)),
-                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.DestroyerTest.Extras.ShadeWorldCommonBestiary")),
+                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Talid.Extras.ShadeWorldCommonBestiary")),
             });
 
             bestiaryEntry.Info.AddRange([
@@ -63,14 +58,14 @@ namespace DestroyerTest.Content.Entities
             ]);
         }
 
-        SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/TPKill")
+        SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/TPKill")
         {
             Volume = 0.3f,
             PitchVariance = 1f,
             MaxInstances = 0
         };
 
-        SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/DAHit")
+        SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/DAHit")
         {
             Volume = 0.3f,
             PitchVariance = 1f,
@@ -135,7 +130,7 @@ namespace DestroyerTest.Content.Entities
             {
                 Vector2 vel = (player.Center - NPC.Center);
                 vel.Normalize();
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ChargeBreak") with { PitchVariance = 1f, Volume = 3f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ChargeBreak") with { PitchVariance = 1f, Volume = 3f });
                 Projectile.NewProjectile(Entity.GetSource_FromAI(), NPC.Center, vel.RotatedByRandom(1) * 7f, ModContent.ProjectileType<TenebrisStarHostile>(), 26, 8);
             }
         }

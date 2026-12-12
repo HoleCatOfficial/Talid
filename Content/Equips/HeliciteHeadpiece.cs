@@ -1,17 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class HeliciteHeadpiece : ModItem
@@ -99,13 +92,13 @@ namespace DestroyerTest.Content.Equips
 
                 if (Cooldown == 1)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
                 }
-                if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0)
+                if (TalidMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0)
                 {
                     ImmunityTime = 180;
                     Cooldown = 1200;
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.5f }, Player.Center);
                     for (int o = 0; o < 7; o++)
                     {
                         Projectile.NewProjectile(Player.GetSource_Accessory(Player.armor[0]), Player.Center, Main.rand.NextVector2Circular(2, 2), ModContent.ProjectileType<SolarTrail>(), 22, 10, Player.whoAmI);
@@ -123,7 +116,7 @@ namespace DestroyerTest.Content.Equips
                     hurtInfo.Damage *= 0;
                     ImmunityTime = 180;
                     Cooldown = 1200;
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.5f }, Player.Center);
                     for (int o = 0; o < 7; o++)
                     {
                         Projectile.NewProjectile(Player.GetSource_Accessory(Player.armor[0]), Player.Center, Main.rand.NextVector2Circular(2, 2), ModContent.ProjectileType<SolarTrail>(), 22, 10, Player.whoAmI);
@@ -141,7 +134,7 @@ namespace DestroyerTest.Content.Equips
                     hurtInfo.Damage *= 0;
                     ImmunityTime = 180;
                     Cooldown = 1200;
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.5f }, Player.Center);
                     for (int o = 0; o < 7; o++)
                     {
                         Projectile.NewProjectile(Player.GetSource_Accessory(Player.armor[0]), Player.Center, Main.rand.NextVector2Circular(2, 2), ModContent.ProjectileType<SolarTrail>(), 22, 10, Player.whoAmI);

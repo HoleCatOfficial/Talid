@@ -9,7 +9,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class TenebrousCloudParticle : BaseParticle<PointGlow>
     {
@@ -70,7 +70,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/TenebrousCloudParticle").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/TenebrousCloudParticle").Value;
             Vector2 origin = texture.Size() / 2f;
 
             var Cap = spriteBatch.Capture();

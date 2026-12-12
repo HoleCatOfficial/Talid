@@ -1,7 +1,6 @@
 using System;
 using System.Collections.Generic;
 using System.IO;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -13,7 +12,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.ParentClasses
+namespace Talid.Content.Projectiles.ParentClasses
 {
     public class ThrownScepter : ModProjectile
     {
@@ -370,7 +369,7 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
 
         private void CommonTileCollideEffects(ref Vector2 oldVelocity)
         {
-            SoundStyle Break = new SoundStyle("DestroyerTest/Assets/Audio/TO_Break") with
+            SoundStyle Break = new SoundStyle("Talid/Assets/Audio/TO_Break") with
             {
                 PitchVariance = 0.5f
             };

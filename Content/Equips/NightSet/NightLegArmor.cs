@@ -1,26 +1,25 @@
-using DestroyerTest.Rarity.Scepter;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.NightSet
+namespace Talid.Content.Equips.NightSet
 {
-    // The AutoloadEquip attribute automatically attaches an equip texture to this item.
-    // Providing the EquipType.Legs value here will result in TML expecting a X_Legs.png file to be placed next to the item's main texture.
     [AutoloadEquip(EquipType.Legs)]
     public class NightLegArmor : ModItem
     {
         public override void SetDefaults()
         {
-            Item.width = 22; // Width of the item
-            Item.height = 18; // Height of the item
-            Item.value = Item.sellPrice(gold: 1); // How many coins the item is worth
-            Item.rare = ModContent.RarityType<WineRarity>(); // The rarity of the item
-            Item.defense = 10; // The amount of defense the item will give when equipped
+            Item.width = 22;
+            Item.height = 18;
+            Item.value = Item.sellPrice(gold: 1);
+            Item.rare = ModContent.RarityType<WineRarity>();
+            Item.defense = 10;
         }
 
         public override void UpdateEquip(Player player)
         {
+            player.GetDamage<ScepterClass>() += 0.11f;
         }
 
         public override void AddRecipes()

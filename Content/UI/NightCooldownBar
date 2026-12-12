@@ -3,9 +3,9 @@ using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ModLoader;
 using Terraria.UI;
-using DestroyerTest.Common;
+using Talid.Common;
 
-namespace DestroyerTest.Content.UI
+namespace Talid.Content.UI
 {
     public class NightCooldownBar : UIState
     {
@@ -16,7 +16,7 @@ namespace DestroyerTest.Content.UI
         public override void OnInitialize()
         {
             // Load your bar texture
-            barTexture = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightSetCooldownBar").Value;
+            barTexture = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightSetCooldownBar").Value;
         }
 
         public override void Update(GameTime gameTime)
@@ -77,7 +77,7 @@ namespace DestroyerTest.Content.UI
                 if (mouseTextIndex != -1)
                 {
                     layers.Insert(mouseTextIndex, new LegacyGameInterfaceLayer(
-                        "DestroyerTest: NightCooldown",
+                        "Talid: NightCooldown",
                         delegate
                         {
                             nightUI.Draw(Main.spriteBatch, new GameTime());

@@ -1,9 +1,8 @@
 using BreadLibrary.Core.Graphics.Particles;
-
 using Microsoft.Xna.Framework;
 using Terraria.Graphics.Renderers;
 
-namespace DestroyerTest.Content.Particles.Orchestrated
+namespace Talid.Content.Particles.Orchestrated
 {
     public class GargantuaParticle : BaseParticle<GargantuaParticle>
     {

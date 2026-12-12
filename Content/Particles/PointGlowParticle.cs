@@ -1,4 +1,4 @@
-﻿namespace DestroyerTest.Content.Particles
+﻿namespace Talid.Content.Particles
 {
     /*
     public class PointGlowParticle : DTBaseParticle

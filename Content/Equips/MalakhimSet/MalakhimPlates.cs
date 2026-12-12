@@ -1,11 +1,9 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.MalakhimSet
+namespace Talid.Content.Equips.MalakhimSet
 {
     [AutoloadEquip(EquipType.Body)]
     public class MalakhimPlates : ModItem
@@ -55,7 +53,8 @@ namespace DestroyerTest.Content.Equips.MalakhimSet
                 HurtSounds.Active = true;
             }
 
-
+            player.GetDamage(DamageClass.Ranged) += 0.11f;
+            player.GetDamage(DamageClass.Summon) += 0.22f;
         }
 
 
@@ -78,7 +77,7 @@ namespace DestroyerTest.Content.Equips.MalakhimSet
             Active = false;
         }
 
-        public readonly SoundStyle HurtSound = new SoundStyle("DestroyerTest/Assets/Audio/Malakhim/Hurt", 3) with { PitchVariance = 0.4f, MaxInstances = 0 };
+        public readonly SoundStyle HurtSound = new SoundStyle("Talid/Assets/Audio/Malakhim/Hurt", 3) with { PitchVariance = 0.4f, MaxInstances = 0 };
         public override void OnHurt(Player.HurtInfo info)
         {
             if (Active)

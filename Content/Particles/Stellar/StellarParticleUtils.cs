@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using OpusLib.Content.Particles;
 using Terraria.Graphics.Renderers;
 
-namespace DestroyerTest.Content.Particles.Stellar
+namespace Talid.Content.Particles.Stellar
 {
     public static class StellarParticleUtils
     {

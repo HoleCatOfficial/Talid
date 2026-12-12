@@ -1,6 +1,5 @@
 using System;
 using System.IO;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,13 +9,13 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class StarHammerSwing : ModProjectile
     {
-        public SoundStyle Swing = new SoundStyle("DestroyerTest/Assets/Audio/Constitution/ConSwing", 6);
-        public SoundStyle Throw = new SoundStyle("DestroyerTest/Assets/Audio/StarHammerThrow") with { Volume = 3 };
+        public SoundStyle Swing = new SoundStyle("Talid/Assets/Audio/Constitution/ConSwing", 6);
+        public SoundStyle Throw = new SoundStyle("Talid/Assets/Audio/StarHammerThrow") with { Volume = 3 };
         private const float SWINGRANGE = 1.67f * (float)Math.PI;
         private const float FIRSTHALFSWING = 0.45f;
         private const float WINDUP = 0.05f;

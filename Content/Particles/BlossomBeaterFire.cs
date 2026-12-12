@@ -8,7 +8,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class BlossomBeaterFire : BaseParticle<BlossomBeaterFire>
     {
@@ -51,7 +51,7 @@ namespace DestroyerTest.Content.Particles
 
         public Tuple<Texture2D, Rectangle, Vector2> GetTextureProperties()
         {
-            Texture2D TexValue = ModContent.Request<Texture2D>($"DestroyerTest/Content/Particles/BlossomBeaterFire").Value;
+            Texture2D TexValue = ModContent.Request<Texture2D>($"Talid/Content/Particles/BlossomBeaterFire").Value;
             Rectangle frameRect = new Rectangle(0, 0, TexValue.Width, TexValue.Height);
 
             Vector2 origin = new Vector2(TexValue.Width / 2f, TexValue.Height - 8);

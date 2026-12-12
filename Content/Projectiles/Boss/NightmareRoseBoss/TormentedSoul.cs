@@ -1,18 +1,17 @@
 using System.Collections.Generic;
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using ReLogic.Content;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
+namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
 {
     public class TormentedSoul : ModProjectile, IHomingProjectile
     {
@@ -34,7 +33,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
 
         float IHomingProjectile.DetectRadius => 120f;
 
-        bool IHomingProjectile.CanHome => (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive) && homingTime < 120;
+        bool IHomingProjectile.CanHome => (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive) && homingTime < 120;
 
         public static bool EternityIsActive()
         {

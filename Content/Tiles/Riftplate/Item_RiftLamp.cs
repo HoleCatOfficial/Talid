@@ -1,9 +1,7 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.Riftplate
+namespace Talid.Content.Tiles.Riftplate
 {
     internal class Item_RiftLamp : ModItem
     {

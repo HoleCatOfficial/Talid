@@ -1,4 +1,4 @@
-﻿namespace DestroyerTest.Common.ChatTagItems
+﻿namespace Talid.Common.ChatTagItems
 {
     /*
     When it comes to these types of things prioritize clarity

@@ -1,13 +1,10 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed
+namespace Talid.Content.Projectiles.Boss.NodeBoss.Blessed
 {
     public class HolyMarker : ModProjectile
     {
@@ -49,7 +46,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasers"), Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasers"), Projectile.Center);
             Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center + new Vector2(1500, 0).RotatedBy(Projectile.rotation), (Projectile.Center + new Vector2(1500, 0).RotatedBy(Projectile.rotation)).DirectionTo(Projectile.Center) * 0.001f, ModContent.ProjectileType<BlessedLaser2>(), Projectile.damage, Projectile.knockBack);
         }
     }

@@ -1,10 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
 using BreadLibrary.Common.Whip;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Buffs.Whip;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -13,7 +9,7 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon.SoulBoundWhip
+namespace Talid.Content.Projectiles.Weapon.Summon.SoulBoundWhip
 {
     public class SoulBoundWhipProjectile : BaseWhipProjectile
     {
@@ -35,7 +31,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Summon.SoulBoundWhip
             Projectile.aiStyle = -1;
         }
 
-        public override SoundStyle? WhipCrack_SFX => new SoundStyle("DestroyerTest/Assets/Audio/SoulWhipCrack") { MaxInstances = 0, PitchVariance = 0.2f };
+        public override SoundStyle? WhipCrack_SFX => new SoundStyle("Talid/Assets/Audio/SoulWhipCrack") { MaxInstances = 0, PitchVariance = 0.2f };
         public override void Prepare()
         {
             AddHitEffects(ModContent.BuffType<SoulInferno>(), 600);
@@ -87,7 +83,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Summon.SoulBoundWhip
             return x;
         }
 
-        public string Path = "DestroyerTest/Content/Projectiles/Weapon/Summon/SoulBoundWhip";
+        public string Path = "Talid/Content/Projectiles/Weapon/Summon/SoulBoundWhip";
         protected override void DrawOverPrimitive(List<Vector2> points)
         {
             _Head_y = (int)(5 * Math.Abs(MathF.Sin(Main.GlobalTimeWrappedHourly)));

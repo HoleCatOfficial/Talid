@@ -1,18 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles;
+﻿using System.Linq;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using OpusLib;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class MoonlordProjectileFX : GlobalProjectile
     {
@@ -30,7 +23,7 @@ namespace DestroyerTest.Common
             if (!DTVanillaChangesConfig.instance.BossRework)
             {
                 return base.PreDraw(projectile, ref lightColor);
-            }   
+            }
             if (projectile.type == ProjectileID.PhantasmalBolt)
             {
                 offset -= 0.02f;

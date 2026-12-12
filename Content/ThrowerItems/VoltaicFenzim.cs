@@ -1,10 +1,9 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     [AutoloadGlowmask]
     public class VoltaicFenzim : ModItem

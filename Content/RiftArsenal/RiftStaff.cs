@@ -1,15 +1,10 @@
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     [AutoloadGlowmask]
     public class RiftStaff : ModItem, IRechargeFunctionality
@@ -22,7 +17,7 @@ namespace DestroyerTest.Content.RiftArsenal
             }
         }
 
-        public override string Texture => "DestroyerTest/Content/RiftArsenal/RiftStaff";
+        public override string Texture => "Talid/Content/RiftArsenal/RiftStaff";
         public override void SetStaticDefaults()
         {
             Item.staff[Type] = true;
@@ -42,7 +37,7 @@ namespace DestroyerTest.Content.RiftArsenal
 
             Item.noMelee = true;
             Item.noUseGraphic = true;
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/RiftClaymorePowerStrike");
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/RiftClaymorePowerStrike");
             Item.channel = true;
 
             Item.DamageType = DamageClass.Magic;

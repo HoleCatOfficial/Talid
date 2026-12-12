@@ -1,15 +1,11 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Rarity;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
 using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons.AncientSword
+namespace Talid.Content.MeleeWeapons.AncientSword
 {
     [AutoloadGlowmask]
     public class LostWonder : ModItem

@@ -1,10 +1,8 @@
-using DestroyerTest.Content.Projectiles.ShadeThrasherFriendly;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class ShadeThrasherBuff : ModBuff
     {

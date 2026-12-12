@@ -2,17 +2,17 @@ using System.Linq;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Scepter;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Scepter;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter.DiscordScepter
+namespace Talid.Content.Projectiles.Weapon.Scepter.DiscordScepter
 {
     public class SolarDart : ModProjectile, IDrawPixelated, IHomingProjectile
     {

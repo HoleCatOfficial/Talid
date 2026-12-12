@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Common;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
-using Terraria.WorldBuilding;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class Stocky : ModBuff
     {
@@ -19,7 +17,7 @@ namespace DestroyerTest.Content.Buffs
         public override void Update(Player player, ref int buffIndex)
         {
             player.GetModPlayer<StockyPlayer>().Active = true;
-            
+
             player.buffImmune[BuffID.Weak] = true;
         }
     }

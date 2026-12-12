@@ -1,4 +1,3 @@
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -7,7 +6,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     // ExampleFlail and ExampleFlailProjectile show the minimum amount of code needed for a flail using the existing vanilla code and behavior. ExampleAdvancedFlail and ExampleAdvancedFlailProjectile need to be consulted if more advanced customization is desired, or if you want to learn more advanced modding techniques.
     // ExampleFlailProjectile is a copy of the Sunfury flail projectile.
@@ -20,7 +19,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         }
         public override void Load()
         {
-            ChainTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/IceRope");
+            ChainTexture = ModContent.Request<Texture2D>("Talid/Content/Extras/IceRope");
         }
 
         public override void SetDefaults()

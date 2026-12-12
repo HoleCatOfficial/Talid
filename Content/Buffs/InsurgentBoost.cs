@@ -1,10 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Equips;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class InsurgentBoost : ModBuff
     {

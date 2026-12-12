@@ -5,11 +5,11 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.RiftBiome.RiftSurfaceResources
+namespace Talid.Content.RiftBiome.RiftSurfaceResources
 {
     public abstract class RiftStoneRubble2x1Base : ModTile
     {
-        public override string Texture => "DestroyerTest/Content/RiftBiome/RiftSurfaceResources/Tile_RiftStoneRubble2x1";
+        public override string Texture => "Talid/Content/RiftBiome/RiftSurfaceResources/Tile_RiftStoneRubble2x1";
 
         public override void SetStaticDefaults()
         {

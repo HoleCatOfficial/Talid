@@ -1,8 +1,6 @@
 ﻿using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Equips.Cards.AstirDeck;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class TinySun : ModProjectile, IDrawPixelated
     {
@@ -138,7 +136,7 @@ namespace DestroyerTest.Content.Projectiles.player.Accessory
             {
                 Vis = 0.2f;
             }
-           
+
 
 
             Projectile.scale = 1f + Owner.GetAdjustedItemScale(Owner.HeldItem);
@@ -150,7 +148,7 @@ namespace DestroyerTest.Content.Projectiles.player.Accessory
             Rot += spd;
             Sc = Opus.Sine(0.2f, 0.8f, 0.01f);
 
-            Dis = Opus.Sine(80f, 140f, 0.01f) * Owner.GetTotalAttackSpeed(DamageClass.Generic);
+            Dis = Opus.Sine(80f, 140f, 0.01f) * Projectile.scale;
 
             Lighting.AddLight(Projectile.Center, Color.Orange.ToVector3() * Sc);
 

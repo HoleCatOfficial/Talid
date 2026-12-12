@@ -1,10 +1,8 @@
-using DestroyerTest.Content.Projectiles.Weapon.Ranged;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class IchorDisruptor : ModItem
     {

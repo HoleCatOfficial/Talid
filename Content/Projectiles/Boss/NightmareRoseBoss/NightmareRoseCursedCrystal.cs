@@ -1,6 +1,4 @@
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,11 +9,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
+namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
 {
     public class NightmareRoseCursedCrystal : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/Boss/NodeBoss/CursedFlame/CursedNodeCrystal";
+        public override string Texture => "Talid/Content/Projectiles/Boss/NodeBoss/CursedFlame/CursedNodeCrystal";
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Type] = 300;
@@ -93,7 +91,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/CrystalBreak") with { MaxInstances = 0, PitchVariance = 0.5f }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/CrystalBreak") with { MaxInstances = 0, PitchVariance = 0.5f }, Projectile.Center);
             for (int g = 0; g < 4; g++)
             {
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.CursedTorch, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, default, 1.2f);

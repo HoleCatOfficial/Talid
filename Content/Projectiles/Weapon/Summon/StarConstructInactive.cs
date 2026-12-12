@@ -1,6 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon
+namespace Talid.Content.Projectiles.Weapon.Summon
 {
     public class StarConstructInactive : ModProjectile
     {
@@ -61,7 +58,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Summon
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StellarBow/StellarBowEmpoweredShoot", 3)
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StellarBow/StellarBowEmpoweredShoot", 3)
             {
                 PitchVariance = 0.4f,
                 MaxInstances = 0

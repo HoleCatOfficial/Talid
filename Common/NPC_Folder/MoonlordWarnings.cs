@@ -1,15 +1,7 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.Boss;
-using FargowiltasSouls.Core.Toggler;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -19,7 +11,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.NPC_Folder
+namespace Talid.Common.NPC_Folder
 {
     /*
     __/\\\________/\\\______/\\\_        
@@ -39,25 +31,25 @@ namespace DestroyerTest.Common.NPC_Folder
         public override bool InstancePerEntity => true;
 
         //If you have soundstyles, you should make them static for ease of access from other classes.
-        public static SoundStyle LaserWarning = new SoundStyle("DestroyerTest/Assets/Audio/Moonlord/LaserCharge")
+        public static SoundStyle LaserWarning = new SoundStyle("Talid/Assets/Audio/Moonlord/LaserCharge")
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
         };
 
-        public static SoundStyle CoreLaserWarning = new SoundStyle("DestroyerTest/Assets/Audio/Moonlord/CoreLaserCharge")
+        public static SoundStyle CoreLaserWarning = new SoundStyle("Talid/Assets/Audio/Moonlord/CoreLaserCharge")
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
         };
 
-        public static SoundStyle CoreBoltWarning = new SoundStyle("DestroyerTest/Assets/Audio/Moonlord/CoreBoltCharge")
+        public static SoundStyle CoreBoltWarning = new SoundStyle("Talid/Assets/Audio/Moonlord/CoreBoltCharge")
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
         };
 
-        public static SoundStyle LaserWarning2 = new SoundStyle("DestroyerTest/Assets/Audio/Moonlord/LaserCharge2")
+        public static SoundStyle LaserWarning2 = new SoundStyle("Talid/Assets/Audio/Moonlord/LaserCharge2")
         {
             Volume = 0.9f,
             Pitch = 0f,
@@ -65,13 +57,13 @@ namespace DestroyerTest.Common.NPC_Folder
             MaxInstances = 0
         };
 
-        public static SoundStyle LaserFire = new SoundStyle("DestroyerTest/Assets/Audio/Moonlord/LaserFire")
+        public static SoundStyle LaserFire = new SoundStyle("Talid/Assets/Audio/Moonlord/LaserFire")
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
         };
 
-        public static SoundStyle BoltWarning = new SoundStyle("DestroyerTest/Assets/Audio/Moonlord/BoltCharge")
+        public static SoundStyle BoltWarning = new SoundStyle("Talid/Assets/Audio/Moonlord/BoltCharge")
         {
             Volume = 0.6f,
             PitchVariance = 0.2f,
@@ -132,7 +124,7 @@ namespace DestroyerTest.Common.NPC_Folder
         int DecideShieldCore = 0;
         void CoreAI(NPC npc)
         {
-           
+
             if (npc.aiStyle == NPCAIStyleID.MoonLordCore)
             {
                 Player target = Main.player[npc.target];
@@ -140,7 +132,7 @@ namespace DestroyerTest.Common.NPC_Folder
                 {
                     npc.localAI[0]++;
 
-                    
+
                     if (npc.localAI[0] == 270)
                     {
                         if (npc.localAI[1] % 2 == 0)
@@ -169,7 +161,7 @@ namespace DestroyerTest.Common.NPC_Folder
 
                             Vector2 vector239 = npc.Center + ((float)Main.rand.NextDouble() * ((float)Math.PI * 2f)).ToRotationVector2() * new Vector2(30f) / 2f;
                             int dustIdx = Dust.NewDust(vector239 - Vector2.One * 8f, 16, 16, DustType, npc.velocity.X / 2f, npc.velocity.Y / 2f);
-                            Main.dust[dustIdx].velocity = Vector2.Normalize(npc.Center - vector239) * 3.5f * (10f - (float)i * 2f) / 10f;
+                            Main.dust[dustIdx].velocity = Vector2.Normalize(npc.Center - vector239) * 3.5f * (10f - i * 2f) / 10f;
                             Main.dust[dustIdx].noGravity = true;
                             Main.dust[dustIdx].scale = velocityMult;
 
@@ -206,10 +198,10 @@ namespace DestroyerTest.Common.NPC_Folder
                                     DecideShieldCore++;
 
                                     makeCoreShield = true;
-                                    
+
                                 }
 
-                                
+
                             }
                         }
                     }
@@ -219,7 +211,7 @@ namespace DestroyerTest.Common.NPC_Folder
                         if (npc.localAI[1] % 2 != 0)
                         {
                             Opus.RadialSpreadProjectile(ProjectileID.PhantasmalBolt, 18, npc.Center, 25, 3, 7);
-                           
+
                         }
                     }
 
@@ -262,7 +254,7 @@ namespace DestroyerTest.Common.NPC_Folder
                     }
                 }
             }
-            
+
         }
 
         void HeadAI(NPC npc)
@@ -282,7 +274,7 @@ namespace DestroyerTest.Common.NPC_Folder
                     for (; current < 5; current++)
                     {
                         duration = NPC.MoonLordAttacksArray[attackPattern, set, 1, current];
-                        if (!(duration + (float)elapsed <= npc.ai[1]))
+                        if (!(duration + elapsed <= npc.ai[1]))
                         {
                             break;
                         }
@@ -387,8 +379,6 @@ namespace DestroyerTest.Common.NPC_Folder
                 float num1218 = -flag79.ToDirectionInt();
                 float mainTimer = 0f;
                 float duration = 0f;
-                bool flag80 = true;
-                int num1221 = 0;
                 if (npc.ai[0] != -2f)
                 {
                     float num1222 = npc.ai[0];
@@ -399,7 +389,7 @@ namespace DestroyerTest.Common.NPC_Folder
                     for (; num1225 < 5; num1225++)
                     {
                         duration = NPC.MoonLordAttacksArray[num1223, num1224, 1, num1225];
-                        if (!(duration + (float)num1226 <= npc.ai[1]))
+                        if (!(duration + num1226 <= npc.ai[1]))
                         {
                             break;
                         }
@@ -445,9 +435,9 @@ namespace DestroyerTest.Common.NPC_Folder
 
                             HandBoltFlag = false;
                         }
-                        
 
-                        
+
+
                     }
                 }
                 if (npc.ai[0] != 3f)
@@ -500,7 +490,7 @@ namespace DestroyerTest.Common.NPC_Folder
                 for (; current < 10; current++)
                 {
                     duration = NPC.MoonLordAttacksArray2[1, current];
-                    if (!(duration + (float)scale <= npc.ai[1]))
+                    if (!(duration + scale <= npc.ai[1]))
                     {
                         break;
                     }
@@ -630,7 +620,7 @@ namespace DestroyerTest.Common.NPC_Folder
 
                     spriteBatch.ResetToDefault();
                     return true;
-                }    
+                }
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
         }
@@ -679,7 +669,7 @@ namespace DestroyerTest.Common.NPC_Folder
                     for (; current < 5; current++)
                     {
                         duration = NPC.MoonLordAttacksArray[attackPattern, set, 1, current];
-                        if (!(duration + (float)elapsed <= npc.ai[1]))
+                        if (!(duration + elapsed <= npc.ai[1]))
                         {
                             break;
                         }
@@ -746,7 +736,7 @@ namespace DestroyerTest.Common.NPC_Folder
                     for (; current < 5; current++)
                     {
                         duration = NPC.MoonLordAttacksArray[attackPattern, set, 1, current];
-                        if (!(duration + (float)elapsed <= npc.ai[1]))
+                        if (!(duration + elapsed <= npc.ai[1]))
                         {
                             break;
                         }
@@ -793,7 +783,7 @@ namespace DestroyerTest.Common.NPC_Folder
 
                 Main.EntitySpriteDraw(DTAssetLib.DirectionalTelegraph.Value, npc.Center - Main.screenPosition, null, Color.Aquamarine with { A = 0 }, toTarget.ToRotation(), new Vector2(0f, DTAssetLib.DirectionalTelegraph.Value.Height / 2), new Vector2(2.5f, 0.35f) * HeadWarningMultiplier, SpriteEffects.None);
 
-                Rectangle screen = new Rectangle((int)Main.screenPosition.X, (int)Main.screenPosition.Y, (int)Main.screenWidth, (int)Main.screenHeight);
+                Rectangle screen = new Rectangle((int)Main.screenPosition.X, (int)Main.screenPosition.Y, Main.screenWidth, Main.screenHeight);
                 if (!screen.Contains((int)npc.Center.X, (int)npc.Center.Y))
                 {
                     if (mainTimer < 180f)
@@ -879,8 +869,6 @@ namespace DestroyerTest.Common.NPC_Folder
                 float num1218 = -flag79.ToDirectionInt();
                 float mainTimer = 0f;
                 float duration = 0f;
-                bool flag80 = true;
-                int num1221 = 0;
                 if (npc.ai[0] != -2f)
                 {
                     float num1222 = npc.ai[0];
@@ -891,7 +879,7 @@ namespace DestroyerTest.Common.NPC_Folder
                     for (; num1225 < 5; num1225++)
                     {
                         duration = NPC.MoonLordAttacksArray[num1223, num1224, 1, num1225];
-                        if (!(duration + (float)num1226 <= npc.ai[1]))
+                        if (!(duration + num1226 <= npc.ai[1]))
                         {
                             break;
                         }
@@ -972,7 +960,7 @@ namespace DestroyerTest.Common.NPC_Folder
                 for (; current < 10; current++)
                 {
                     duration = NPC.MoonLordAttacksArray2[1, current];
-                    if (!(duration + (float)scale <= npc.ai[1]))
+                    if (!(duration + scale <= npc.ai[1]))
                     {
                         break;
                     }
@@ -1027,7 +1015,7 @@ namespace DestroyerTest.Common.NPC_Folder
             }
         }
 
-            float FreeEyeLaserExtraRot = 0f;
+        float FreeEyeLaserExtraRot = 0f;
         void FreeEyeLaserTelegraph(NPC npc)
         {
             if (npc.aiStyle == NPCAIStyleID.TrueEyeOfCthulhu)
@@ -1040,7 +1028,7 @@ namespace DestroyerTest.Common.NPC_Folder
                 for (; current < 10; current++)
                 {
                     duration = NPC.MoonLordAttacksArray2[1, current];
-                    if (!(duration + (float)scale <= npc.ai[1]))
+                    if (!(duration + scale <= npc.ai[1]))
                     {
                         break;
                     }
@@ -1085,7 +1073,7 @@ namespace DestroyerTest.Common.NPC_Folder
 
                 Main.EntitySpriteDraw(DTAssetLib.DirectionalTelegraph.Value, npc.Center - Main.screenPosition, null, Color.Aquamarine with { A = 0 }, toTarget.ToRotation(), new Vector2(0f, DTAssetLib.DirectionalTelegraph.Value.Height / 2), new Vector2(2f, 0.25f) * FreeEyeWarningMultiplier, SpriteEffects.None);
 
-                Rectangle screen = new Rectangle((int)Main.screenPosition.X, (int)Main.screenPosition.Y, (int)Main.screenWidth, (int)Main.screenHeight);
+                Rectangle screen = new Rectangle((int)Main.screenPosition.X, (int)Main.screenPosition.Y, Main.screenWidth, Main.screenHeight);
                 if (!screen.Contains((int)npc.Center.X, (int)npc.Center.Y))
                 {
                     if (mainTimer < 180f)
@@ -1172,13 +1160,13 @@ namespace DestroyerTest.Common.NPC_Folder
 
                     if (npc.localAI[0] > 270 && npc.localAI[0] < 270 + 70 && basic)
                     {
-                        
+
                         if (BasicCoreBoltWarningMultiplier < 1f)
                         {
                             BasicCoreBoltWarningMultiplier += 0.01f;
                         }
 
-                        
+
                     }
                     else
                     {
@@ -1195,7 +1183,7 @@ namespace DestroyerTest.Common.NPC_Folder
 
                     if (npc.localAI[0] >= 270 + 70 && basic)
                     {
-                        
+
                     }
 
                     CoreBoltsExtraRot += 0.1f;
@@ -1219,9 +1207,9 @@ namespace DestroyerTest.Common.NPC_Folder
                             BigCoreBoltWarningMultiplier += 0.05f;
                         }
 
-                        
 
-                        
+
+
                     }
                     else
                     {
@@ -1238,13 +1226,13 @@ namespace DestroyerTest.Common.NPC_Folder
 
                     if (npc.localAI[0] >= 270 + 180 && !basic)
                     {
-                       
+
                     }
 
                 }
             }
         }
-        
+
 
     }
 }

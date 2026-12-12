@@ -1,9 +1,4 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -12,7 +7,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class TenebrousDemonVisor : ModItem
@@ -31,6 +26,12 @@ namespace DestroyerTest.Content.Equips
             Item.rare = ModContent.RarityType<ShimmeringRarity>();
             Item.defense = 17;
         }
+
+        public override void UpdateEquip(Player player)
+        {
+            player.GetDamage(DamageClass.Ranged) += 0.14f;
+        }
+
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<TenebrousDemonChestplate>() && legs.type == ModContent.ItemType<TenebrousDemonChausses>();
@@ -64,7 +65,7 @@ namespace DestroyerTest.Content.Equips
         public int ComboExpireTimer = 0;
         public int ComboCounter = 0;
         float AdvTierPitch = 0f;
-        public SoundStyle AdvTier = new SoundStyle("DestroyerTest/Assets/Audio/Charge/Anvil") with { MaxInstances = 0 };
+        public SoundStyle AdvTier = new SoundStyle("Talid/Assets/Audio/Charge/Anvil") with { MaxInstances = 0 };
         public float ColorLerpProgress = 0f;
 
         public override void ResetEffects()
@@ -170,7 +171,7 @@ namespace DestroyerTest.Content.Equips
                 if (!SoundFlag3)
                 {
                     SoundEngine.PlaySound(AdvTier with { Pitch = AdvTierPitch }, Player.Center);
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Destitute") with { PitchVariance = 0.2f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Destitute") with { PitchVariance = 0.2f }, Player.Center);
 
                     TextScale = 1.25f;
                     TextColor = Color.White;
@@ -189,7 +190,7 @@ namespace DestroyerTest.Content.Equips
                 }
                 if (ComboCounter >= 120)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.2f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.2f }, Player.Center);
                     Charge1 = Charge2 = Charge3 = false;
                     SoundFlag1 = SoundFlag2 = SoundFlag3 = false;
                     ComboCounter = 0;
@@ -260,7 +261,7 @@ namespace DestroyerTest.Content.Equips
     {
         public override bool InstancePerEntity => true;
         public float CPitch = 0f;
-        public SoundStyle C = new SoundStyle("DestroyerTest/Assets/Audio/Charge/WoodyTick3") with { MaxInstances = 0 };
+        public SoundStyle C = new SoundStyle("Talid/Assets/Audio/Charge/WoodyTick3") with { MaxInstances = 0 };
         public void ChargeSounds1()
         {
             SoundEngine.PlaySound(C with { Pitch = CPitch });
@@ -296,7 +297,7 @@ namespace DestroyerTest.Content.Equips
                     {
                         for (int t = 0; t < 7; t++)
                         {
-                            HeatseekerSilohSpark Spark = new ();
+                            HeatseekerSilohSpark Spark = new();
 
                             Spark.PrepareSpark(target.Center, (projectile.velocity.RotatedByRandom(0.2f) * 2), 0.3f, ColorLib.TenebrisGradient, 0.5f, false, 40, SparkDrawMode.Additive, 4f);
                             ParticleEngine.ShaderParticles.Add(Spark);

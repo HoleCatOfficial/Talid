@@ -7,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden.Flowers
+namespace Talid.Content.Tiles.RoseGarden.Flowers
 {
     public class Tile_HoleisBed : ModTile
     {
@@ -29,7 +29,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden.Flowers
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(224, 35, 0), Language.GetText("Mods.DestroyerTest.Garden.HoleisBedMap"));
+            AddMapEntry(new Color(224, 35, 0), Language.GetText("Mods.Talid.Garden.HoleisBedMap"));
 
             DustType = DustID.LavaMoss;
         }

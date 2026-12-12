@@ -1,14 +1,14 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using OpusLib;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
+using Talid.Content.Projectiles.Weapon.Melee;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class SpectrumScepterThrown : ThrownScepter
     {

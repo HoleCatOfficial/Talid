@@ -1,14 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     public class StellarFoxScepter : ScepterItem
     {
@@ -44,7 +39,7 @@ namespace DestroyerTest.Content.Scepter
             ThrowID = ModContent.ProjectileType<StellarFoxScepterThrown>();
 
             // Optional: change sounds
-            ShootSound = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/SwiftSwing1") { MaxInstances = 0, PitchVariance = 0.4f };
+            ShootSound = new SoundStyle("Talid/Assets/Audio/SwordSounds/SwiftSwing1") { MaxInstances = 0, PitchVariance = 0.4f };
             ThrowSound = SoundID.Item169;
 
             // Refresh defaults after overriding values

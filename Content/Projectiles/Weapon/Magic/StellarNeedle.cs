@@ -1,17 +1,15 @@
 ﻿using System.Linq;
-using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles.Stellar;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class StellarNeedle : ModProjectile, IStickyProjectile
     {

@@ -1,7 +1,5 @@
 using System.IO;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -13,7 +11,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class TenebrisWaraxeProjectile : ModProjectile
     {
@@ -21,7 +19,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
         private bool returning = false;
         private int flightTime = 0;
         private int soundCooldown = 0; // Initialize a cooldown timer
-        private SoundStyle Woosh = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/HeavySwing", 3) with { PitchVariance = 0.4f, MaxInstances = 0, Pitch = 0.7f };
+        private SoundStyle Woosh = new SoundStyle("Talid/Assets/Audio/SwordSounds/HeavySwing", 3) with { PitchVariance = 0.4f, MaxInstances = 0, Pitch = 0.7f };
         //private SoundStyle TileHit = DTAssetLib.Impacts.LightMetalHit with { PitchVariance = 0.4f, MaxInstances = 0, Pitch = -0.8f, Volume = 0.4f };
         private SoundStyle TileHit = SoundID.Item37 with { PitchVariance = 0.4f, MaxInstances = 0, Pitch = -0.3f, Volume = 1.2f };
         public Color clr = Color.White;

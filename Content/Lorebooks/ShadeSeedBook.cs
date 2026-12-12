@@ -1,10 +1,9 @@
 using System.Collections.Generic;
-using DestroyerTest.Content.UI;
 using Terraria;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Lorebooks
+namespace Talid.Content.Lorebooks
 {
     public class ShadeSeedBook : BaseLoreBook
     {
@@ -21,8 +20,8 @@ namespace DestroyerTest.Content.Lorebooks
 
             var pages = new List<string>()
             {
-                Language.GetText("Mods.DestroyerTest.BookText.ShadeSeedBook.Page1").Value,
-                Language.GetText("Mods.DestroyerTest.BookText.ShadeSeedBook.Page2").Value,
+                Language.GetText("Mods.Talid.BookText.ShadeSeedBook.Page1").Value,
+                Language.GetText("Mods.Talid.BookText.ShadeSeedBook.Page2").Value,
             };
 
             ModContent.GetInstance<TextReaderSystem>().OpenLocalizedBook("ShadeSeedBook", 2000, pages.Count);

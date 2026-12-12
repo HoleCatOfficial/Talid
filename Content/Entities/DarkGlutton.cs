@@ -1,9 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -14,7 +8,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     // These three class showcase usage of the WormHead, WormBody and WormTail classes from Worm.cs
     internal class DarkGluttonHead : WormHead
@@ -23,13 +17,13 @@ namespace DestroyerTest.Content.Entities
 
         public override int TailType => ModContent.NPCType<DarkGluttonTail>();
 
-        SoundStyle Roar = new SoundStyle("DestroyerTest/Assets/Audio/DPRoar") // The sound played when the worm roars, can be overridden by the tail or body if desired
+        SoundStyle Roar = new SoundStyle("Talid/Assets/Audio/DPRoar") // The sound played when the worm roars, can be overridden by the tail or body if desired
         {
             Volume = 0.3f,
             PitchVariance = 1f,
             MaxInstances = 0
         };
-        SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/DPKill") // The sound played when the worm roars, can be overridden by the tail or body if desired
+        SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/DPKill") // The sound played when the worm roars, can be overridden by the tail or body if desired
         {
             Volume = 0.3f,
             PitchVariance = 1f,
@@ -41,7 +35,7 @@ namespace DestroyerTest.Content.Entities
             immunities();
             var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
             { // Influences how the NPC looks in the Bestiary
-                CustomTexturePath = "DestroyerTest/Content/Entities/DarkGluttonHeadBestiary", // If the NPC is multiple parts like a worm, a custom texture for the Bestiary is encouraged.
+                CustomTexturePath = "Talid/Content/Entities/DarkGluttonHeadBestiary", // If the NPC is multiple parts like a worm, a custom texture for the Bestiary is encouraged.
                 Position = new Vector2(40f, 24f),
                 PortraitPositionXOverride = 0f,
                 PortraitPositionYOverride = 12f
@@ -89,7 +83,7 @@ namespace DestroyerTest.Content.Entities
             // We can use AddRange instead of calling Add multiple times in order to add multiple items at once
             bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
                 new FlavorTextBestiaryInfoElement(DTUtils.GetModNPCLocalizationEntry(this, 1)),
-                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.DestroyerTest.Extras.ShadeWorldCommonBestiary")),
+                new FlavorTextBestiaryInfoElement(Language.GetTextValue("Mods.Talid.Extras.ShadeWorldCommonBestiary")),
             });
 
             bestiaryEntry.Info.AddRange([
@@ -210,7 +204,7 @@ namespace DestroyerTest.Content.Entities
                 {
                     SoundEngine.PlaySound(SoundID.Item20, NPC.Center);
 
-                    if (!DestroyerTestMod.EternityIsActive)
+                    if (!TalidMod.EternityIsActive)
                     {
 
 

@@ -1,14 +1,11 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Summon.WretchedWhip;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class WretchedWhip : ModItem
     {

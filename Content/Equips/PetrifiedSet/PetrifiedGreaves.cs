@@ -1,9 +1,7 @@
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.PetrifiedSet
+namespace Talid.Content.Equips.PetrifiedSet
 {
     [AutoloadEquip(EquipType.Legs)]
     public class PetrifiedGreaves : ModItem

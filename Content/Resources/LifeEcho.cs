@@ -1,8 +1,6 @@
 ﻿using System;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
@@ -12,7 +10,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources
+namespace Talid.Content.Resources
 {
     public class LifeEcho : ModItem
     {

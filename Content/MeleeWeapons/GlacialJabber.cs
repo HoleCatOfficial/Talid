@@ -1,10 +1,9 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
     public class GlacialJabber : ModItem
     {

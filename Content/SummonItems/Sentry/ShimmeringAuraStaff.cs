@@ -1,14 +1,10 @@
-﻿
-using DestroyerTest.Content.Projectiles.Weapon.Summon.Sentry;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems.Sentry
+namespace Talid.Content.SummonItems.Sentry
 {
     public class ShimmeringAuraStaff : ModItem
     {

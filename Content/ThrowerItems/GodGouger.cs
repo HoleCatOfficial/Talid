@@ -1,11 +1,9 @@
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class GodGouger : ModItem
     {
@@ -20,7 +18,7 @@ namespace DestroyerTest.Content.ThrowerItems
             Item.shoot = ModContent.ProjectileType<GodGougerThrown>();
             Item.width = 18;
             Item.height = 102;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/SwiftSwing1") with { PitchVariance = 0.2f };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/SwordSounds/SwiftSwing1") with { PitchVariance = 0.2f };
             Item.useAnimation = 15;
             Item.useTime = 30;
             Item.noUseGraphic = true;

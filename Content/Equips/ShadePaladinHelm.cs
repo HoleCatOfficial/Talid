@@ -1,11 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class ShadePaladinHelm : ModItem
@@ -48,7 +46,7 @@ namespace DestroyerTest.Content.Equips
             Active = false;
         }
 
-        public readonly SoundStyle HurtSound = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Hit", 5) with { PitchVariance = 0.4f, MaxInstances = 0 };
+        public readonly SoundStyle HurtSound = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Hit", 5) with { PitchVariance = 0.4f, MaxInstances = 0 };
         public override void OnHurt(Player.HurtInfo info)
         {
             if (Active)

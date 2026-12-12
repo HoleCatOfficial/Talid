@@ -1,10 +1,9 @@
-using DestroyerTest.Common;
 using Terraria;
 using Terraria.ModLoader;
 
 
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public interface IRechargeFunctionality
     {

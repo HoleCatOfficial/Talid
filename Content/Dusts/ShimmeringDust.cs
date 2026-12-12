@@ -3,7 +3,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Dusts
+namespace Talid.Content.Dusts
 {
     public class ShimmeringDust : ModDust
     {

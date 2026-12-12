@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Content.Projectiles;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class BladeChunkSpawnSystem : ModSystem
     {

@@ -1,6 +1,6 @@
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class SoulEffectPlayer : ModPlayer
     {

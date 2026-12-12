@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
+namespace Talid.Content.RiftBiome.RiftDesertResources
 {
     public class Item_HardenedRiftSiltWall : ModItem
     {
@@ -22,11 +21,7 @@ namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
 
         public override void AddRecipes()
         {
-            CreateRecipe(8)
-                .AddIngredient<Living_Shadow>(2)
-                .AddIngredient(ItemID.HardenedSandWall, 2)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
     }
 }

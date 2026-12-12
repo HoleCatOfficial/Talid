@@ -1,12 +1,11 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower.StealthStrike
+namespace Talid.Content.Projectiles.Weapon.Thrower.StealthStrike
 {
     public class GodGougerExplosion : ModProjectile
     {

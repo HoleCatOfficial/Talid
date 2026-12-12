@@ -1,15 +1,14 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Buffs;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class CommittmentSwing : BaseBroadswordProjectile
@@ -55,7 +54,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         private void DrawSweepFX2()
         {
             Player player = Main.player[Projectile.owner];
-           
+
         }
         public override void DrawUnderBlade()
         {

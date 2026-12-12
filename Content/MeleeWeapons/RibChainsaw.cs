@@ -1,15 +1,10 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Content.SummonItems;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
 
     public class RibChainsaw : ModItem
@@ -37,7 +32,7 @@ namespace DestroyerTest.Content.MeleeWeapons
             Item.channel = true;
             Item.autoReuse = true;
             Item.reuseDelay = 10;
-            Item.knockBack = 7; 
+            Item.knockBack = 7;
             Item.damage = 120;
             Item.DamageType = ModContent.GetInstance<DTTrueMeleeClass>();
             Item.noMelee = true;
@@ -50,7 +45,7 @@ namespace DestroyerTest.Content.MeleeWeapons
 
         public override bool MeleePrefix()
         {
-            return true; 
+            return true;
         }
 
         public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)

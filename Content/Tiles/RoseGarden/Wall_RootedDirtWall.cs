@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Wall_RootedDirtWall : ModWall
     {

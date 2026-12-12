@@ -1,11 +1,10 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Blessings
+namespace Talid.Common.Blessings
 {
     /// <summary>
     /// OBSOLETE
@@ -47,11 +46,11 @@ namespace DestroyerTest.Common.Blessings
         {
             if (OfferingItems.Contains(item.type))
             {
-                tooltips.Add(new TooltipLine(Mod, "OfferingItemLine", Language.GetTextValue("Mods.DestroyerTest.Blessings.OfferingItemTooltip")) { OverrideColor = ColorLib.Soul });
+                tooltips.Add(new TooltipLine(Mod, "OfferingItemLine", Language.GetTextValue("Mods.Talid.Blessings.OfferingItemTooltip")) { OverrideColor = ColorLib.Soul });
             }
             if (ModifierHerbs.Contains(item.type))
             {
-                tooltips.Add(new TooltipLine(Mod, "HerbLine", Language.GetTextValue("Mods.DestroyerTest.Blessings.HerbTooltip")) { OverrideColor = ColorLib.Soul });
+                tooltips.Add(new TooltipLine(Mod, "HerbLine", Language.GetTextValue("Mods.Talid.Blessings.HerbTooltip")) { OverrideColor = ColorLib.Soul });
             }
         }
     }

@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_TemperedObsidian : ModTile
     {
@@ -12,7 +12,7 @@ namespace DestroyerTest.Content.Tiles
             Main.tileSolid[Type] = true;
             Main.tileMergeDirt[Type] = false;
             Main.tileBlockLight[Type] = true;
-            HitSound = new Terraria.Audio.SoundStyle("DestroyerTest/Assets/Audio/TO_Break") with
+            HitSound = new Terraria.Audio.SoundStyle("Talid/Assets/Audio/TO_Break") with
             {
                 PitchVariance = 0.5f
             };

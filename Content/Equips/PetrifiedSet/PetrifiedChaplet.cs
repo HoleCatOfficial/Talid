@@ -1,17 +1,16 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Rarity.Scepter;
 
 using Microsoft.Xna.Framework;
 using OpusLib;
+using Talid.Common;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.PetrifiedSet
+namespace Talid.Content.Equips.PetrifiedSet
 {
     [AutoloadEquip(EquipType.Head)]
     public class PetrifiedChaplet : ModItem
@@ -57,7 +56,7 @@ namespace DestroyerTest.Content.Equips.PetrifiedSet
             player.buffImmune[BuffID.OnFire3] = true;
             player.buffImmune[BuffID.Frostburn] = true;
             player.buffImmune[BuffID.Frostburn2] = true;
-            player.setBonus = Language.GetText("Mods.DestroyerTest.Items.PetrifiedChaplet.SetBonus").Value;
+            player.setBonus = Language.GetText("Mods.Talid.Items.PetrifiedChaplet.SetBonus").Value;
         }
 
         public override void ArmorSetShadows(Player player)
@@ -74,7 +73,7 @@ namespace DestroyerTest.Content.Equips.PetrifiedSet
             if (IsArmorSet(Item, body, legs))
             {
                 //TODO: rename this
-                var pityText = Language.GetText("Mods.DestroyerTest.ShieldPlayer.ShieldLine");
+                var pityText = Language.GetText("Mods.Talid.ShieldPlayer.ShieldLine");
                 tooltips.Add(new TooltipLine(Mod, "ShieldInfo", pityText.Value));
             }
         }
@@ -100,12 +99,12 @@ namespace DestroyerTest.Content.Equips.PetrifiedSet
 
                 if (Cooldown == 1)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/TeleportSetPosition") with { PitchVariance = 0.5f }, Player.Center);
                 }
 
-                if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0 && !Player.mount.Active)
+                if (TalidMod.ArmorSetBonusHotKey.JustPressed && Cooldown <= 0 && !Player.mount.Active)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ManaBurst") with { PitchVariance = 0.5f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ManaBurst") with { PitchVariance = 0.5f }, Player.Center);
                     Vector2 toMouse = Main.MouseWorld - Player.Center;
                     Player.velocity = toMouse.ToRotation().ToRotationVector2() * 30;
 

@@ -1,10 +1,10 @@
-using DestroyerTest.Common;
+using Talid.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class MechanicalEnhancements : OneTimeConsumable
     {

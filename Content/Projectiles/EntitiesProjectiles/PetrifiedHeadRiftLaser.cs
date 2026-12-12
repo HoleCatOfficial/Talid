@@ -1,11 +1,10 @@
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.EntitiesProjectiles
+namespace Talid.Content.Projectiles.EntitiesProjectiles
 {
     public class PetrifiedHeadRiftLaser : ModProjectile
     {

@@ -1,11 +1,8 @@
-using DestroyerTest.Content.Projectiles.Weapon.Melee.Flail;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons.Flails
+namespace Talid.Content.MeleeWeapons.Flails
 {
     public class Ambition : ModItem
     {

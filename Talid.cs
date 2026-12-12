@@ -3,37 +3,28 @@ using System.Collections.Generic;
 using System.IO;
 using System.Reflection;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Consumables;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.MeleeWeapons.TwistedLineage;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Content.Tiles.RoseGarden;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.RuntimeDetour;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using ReLogic.Content;
+using Talid.Common;
+using Talid.Content.Equips.ScepterAccessories;
 using Terraria;
 using Terraria.GameContent.UI.Elements;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 using static Terraria.Graphics.FinalFractalHelper;
 
-namespace DestroyerTest
+namespace Talid
 {
     // Please read https://github.com/tModLoader/tModLoader/wiki/Basic-tModLoader-Modding-Guide#mod-skeleton-contents for more information about the various files in a mod.
-    public class DestroyerTestMod : Mod
+    public class TalidMod : Mod
     {
-        public DestroyerTestMod()
+        public TalidMod()
         {
             MusicAutoloadingEnabled = true;
         }
@@ -130,6 +121,16 @@ namespace DestroyerTest
                     case "TenebrousConstructBossDowned":
                         {
                             return DownedBossSystem.downedNightmareRoseBoss;
+                        }
+
+                    case "RegisterElementalScepterProfile":
+                        {
+                            if (args[1] is Mod mod && args[2] is int projType && args[3] is int itemType && args[4] is Color color && args[5] is LocalizedText desc)
+                            {
+                                ElementalScepterProfile profile = new(mod, projType, itemType, color, desc);
+                                ElementalScepter.Profiles.Add(profile);
+                            }
+                            break;
                         }
                 }
             }
@@ -348,7 +349,7 @@ namespace DestroyerTest
                 return;
 
             object potentialModName = ModNameProperty.GetValue(element);
-            if (potentialModName == null || potentialModName is not string modName || modName != "DestroyerTest")
+            if (potentialModName == null || potentialModName is not string modName || modName != "Talid")
                 return;
 
             object potentiallyTheIcon = ModIconField.GetValue(element);
@@ -540,7 +541,7 @@ namespace DestroyerTest
                     break;
 
                 default:
-                    Logger.WarnFormat("DestroyerTest: Unknown Message type: {0}", msgType);
+                    Logger.WarnFormat("Talid: Unknown Message type: {0}", msgType);
                     break;
             }
         }
@@ -559,7 +560,7 @@ namespace DestroyerTest
             ModName = nameUI;
         }
 
-        public static Asset<Texture2D> Texture => ModContent.Request<Texture2D>("DestroyerTest/icon-sheet");
+        public static Asset<Texture2D> Texture => ModContent.Request<Texture2D>("Talid/icon-sheet");
 
         int InternalTimer = 0;
         int frameCount = 11;

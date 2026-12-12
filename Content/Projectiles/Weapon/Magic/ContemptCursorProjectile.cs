@@ -2,11 +2,6 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Magic;
-
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -16,7 +11,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class ContemptCursorProjectile : ModProjectile, IDrawPixelated
     {
@@ -59,7 +54,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
         void IDrawPixelated.DrawPixelated(SpriteBatch spriteBatch)
         {
             r += 0.2f;
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CorruptSigil").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Extras/CorruptSigil").Value;
 
             var Cap = spriteBatch.Capture();
             spriteBatch.End();
@@ -91,19 +86,23 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
         public bool Good = false;
 
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/HateLaser")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/HateLaser")
         {
             MaxInstances = 0,
             IsLooped = true,
             PauseBehavior = PauseBehavior.PauseWithGame
         };
         float P = 0f;
+        float sP = 0f;
 
+        float sO = 0f;
         float rad = 500f;
 
         int HoldTime = 0;
 
         bool used = false;
+
+        int cT = 0;
         public override void AI()
         {
             Player player = Main.player[Projectile.owner];
@@ -129,7 +128,12 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
             if (player.HeldItem.type == ModContent.ItemType<Contempt>() && player.controlUseItem && !used)
             {
+                cT++;
                 Good = true;
+                if (cT % 30 == 0)
+                {
+                    Good = player.CheckMana(80, true);
+                }
 
 
                 if (HoldTime < 120)
@@ -140,7 +144,8 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
                 Projectile.Opacity = MathHelper.Lerp(0f, 1f, HoldTime / 120f);
                 P = MathHelper.Lerp(-0.8f, 0f, HoldTime / 120f);
-
+                sP = P;
+                sO = Projectile.Opacity;
 
 
 
@@ -167,9 +172,9 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
             else
             {
                 used = true;
-                Projectile.Opacity = MathHelper.Lerp(1f, 0f, (Projectile.timeLeft / 120f).Inverse());
+                Projectile.Opacity = MathHelper.Lerp(sO, 0f, (Projectile.timeLeft / 120f).Inverse());
 
-                P = MathHelper.Lerp(0f, -0.8f, (Projectile.timeLeft / 120f).Inverse());
+                P = MathHelper.Lerp(sP, -0.8f, (Projectile.timeLeft / 120f).Inverse());
             }
 
 

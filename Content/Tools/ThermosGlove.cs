@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Tools
+namespace Talid.Content.Tools
 {
 
     public class ThermosGlove : ModItem

@@ -1,11 +1,11 @@
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using OpusLib;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class FungalScepterThrown : ThrownScepter
     {

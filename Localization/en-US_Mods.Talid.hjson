@@ -18,15 +18,15 @@ UI: {
 Infernum.NightmareRoseIntroText: NIGHTMARE ROSE
 PitySystem.UsesPity:
 	'''
-	[i:DestroyerTest/PityMarkBig] This item implements a pity system.
-	[i:DestroyerTest/PityMarkBig] Opening the bag multiple times increases the chances of getting rare items from it, and increases the quantity of normal resource drops from it.
-	[i:DestroyerTest/PityMarkBig] Successfully getting a rare drop will reset your pity.
+	[i:Talid/PityMarkBig] This item implements a pity system.
+	[i:Talid/PityMarkBig] Opening the bag multiple times increases the chances of getting rare items from it, and increases the quantity of normal resource drops from it.
+	[i:Talid/PityMarkBig] Successfully getting a rare drop will reset your pity.
 	'''
 ShieldPlayer.ShieldLine:
 	'''
-	[i:DestroyerTest/ShieldMarkBig] This item implements a special shield.
-	[i:DestroyerTest/ShieldMarkBig] These Shields kill harmful projectiles inside their radius and do not protect from NPC contact damage.
-	[i:DestroyerTest/ShieldMarkBig] Shields do not regenerate until they break, and pull from your health to regenerate.
+	[i:Talid/ShieldMarkBig] This item implements a special shield.
+	[i:Talid/ShieldMarkBig] These Shields kill harmful projectiles inside their radius and do not protect from NPC contact damage.
+	[i:Talid/ShieldMarkBig] Shields do not regenerate until they break, and pull from your health to regenerate.
 	'''
 ModName: Talid Mod
 
@@ -59,8 +59,8 @@ Conditions: {
 	CursedFlameNodeBossDowned: Defeated the Cursed Flame Node
 	BlessedNodeBossDowned: Defeated the Blessed Node
 	TenebrousConstructBossDowned: Defeated the Tenebrous Construct
-	NightTime: Mods.DestroyerTest.Conditions.NightTime
-	DayTime: Mods.DestroyerTest.Conditions.DayTime
+	NightTime: Mods.Talid.Conditions.NightTime
+	DayTime: Mods.Talid.Conditions.DayTime
 }
 
 Configs: {
@@ -221,7 +221,7 @@ Configs: {
 		}
 
 		BossLoot: {
-			Label: "[i:DestroyerTest/LostWonder][i:DestroyerTest/TheAlkahest] Boss Loot"
+			Label: "[i:Talid/LostWonder][i:Talid/TheAlkahest] Boss Loot"
 			Tooltip:
 				'''
 				Talid adds boss drops.

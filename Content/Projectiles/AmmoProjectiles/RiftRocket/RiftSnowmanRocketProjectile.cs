@@ -1,14 +1,14 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Dusts;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Dusts;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles.RiftRocket
+namespace Talid.Content.Projectiles.AmmoProjectiles.RiftRocket
 {
     [AutoloadGlowmask]
     public class RiftSnowmanRocketProjectile : ModProjectile, IHomingProjectile

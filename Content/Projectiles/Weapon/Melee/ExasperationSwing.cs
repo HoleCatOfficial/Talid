@@ -1,18 +1,21 @@
-﻿using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-
+﻿using BreadLibrary.Core.Graphics.Particles;
+using BreadLibrary.Core.Graphics.Pixelation;
+using BreadLibrary.Core.Graphics.Spritebatch;
+using BreadLibrary.Core.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Content.Buffs;
+using Talid.Content.Dusts;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class ExasperationSwing : BaseBroadswordProjectile
@@ -23,51 +26,74 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             base.SetDefaults();
             Projectile.width = 116;
             Projectile.height = 116;
-            SweepColor = Color.DarkMagenta;
+            SweepColor = Color.Black;
+            SweepHighlightColor = Color.Indigo;
+            SweepScale = 2.2f;
             SwingSpeed = 0.22f;
+            Projectile.extraUpdates = 2;
 
             Glowmask = ModContent.Request<Texture2D>($"{Texture}_Glow");
         }
 
-        public override SoundStyle Swing => DTAssetLib.SwordSounds.TenebrisSwing with { PitchVariance = 0.6f };
+        public override SoundStyle Swing => DTAssetLib.SwordSounds.StandardSwing with { PitchVariance = 0.2f, Pitch = -0.7f };
 
         public override void HitNPCEffects(NPC npc, NPC.HitInfo hit, int damageDone)
         {
             npc.AddBuff(ModContent.BuffType<Withering>(), 300);
-            SoundEngine.PlaySound(DTAssetLib.Impacts.HellWeaponImpact with { MaxInstances = 0, PitchVariance = 0.8f }, npc.Center);
-            SoundEngine.PlaySound(DTAssetLib.Impacts.LightMetalHit with { MaxInstances = 0, Pitch = -0.6f, PitchVariance = 1f, Volume = 0.6f }, npc.Center);
+            SoundEngine.PlaySound(DTAssetLib.Impacts.HellWeaponImpact with { MaxInstances = 0, PitchVariance = 0.8f, Volume = 0.5f }, npc.Center);
+            SoundEngine.PlaySound(DTAssetLib.Impacts.MetalImpact with { MaxInstances = 0, Pitch = -0.7f, PitchVariance = 0.4f, Volume = 1f }, npc.Center);
 
             Projectile.NewProjectile(Projectile.GetSource_OnHit(npc), npc.Center, Vector2.Zero, ModContent.ProjectileType<ShadowExplosion2>(), Projectile.damage / 3, 10, Owner.whoAmI);
         }
 
         private void DrawSweepFX2()
         {
+            SpriteBatch spriteBatch = Main.spriteBatch;
             Player player = Main.player[Projectile.owner];
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3").Value;
-            var TexH = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3Highlight").Value;
-            float TexBasedMod = (Projectile.Size.Length() * 0.015f);
+            var Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash").Value;
+            var TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash3Highlight").Value;
             float rOffset = 0f;
 
             SpriteEffects FX = SpriteEffects.None;
 
-            if (LastSwing == 1)
+            if (LastSwing == -1)
             {
-                FX = SpriteEffects.FlipHorizontally;
-                rOffset = MathHelper.PiOver2;
+                if (Projectile.spriteDirection > 0)
+                {
+
+                    FX = SpriteEffects.None;
+                    rOffset = MathHelper.ToRadians(0f);
+                }
+                else
+                {
+
+                    FX = SpriteEffects.FlipHorizontally;
+                    rOffset = MathHelper.ToRadians(135f);
+                }
             }
             else
             {
-                FX = SpriteEffects.None;
-                rOffset = 0f;
+                if (Projectile.spriteDirection > 0)
+                {
+
+                    FX = SpriteEffects.FlipHorizontally;
+                    rOffset = MathHelper.ToRadians(135f);
+                }
+                else
+                {
+
+                    FX = SpriteEffects.None;
+                    rOffset = MathHelper.ToRadians(0f);
+                }
             }
 
-            Main.spriteBatch.UseBlendState(BlendState.NonPremultiplied);
-
-            Main.EntitySpriteDraw(Tex, player.MountedCenter - Main.screenPosition, null, Color.Black * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (AdjustedScale * TexBasedMod), FX);
-
-            Main.EntitySpriteDraw(TexH, player.MountedCenter - Main.screenPosition, null, Color.Magenta * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (AdjustedScale * TexBasedMod), FX);
-
-            Opus.ReturnToDefaultDrawing(Main.spriteBatch);
+            var Cap = spriteBatch.Capture();
+            //Cap.TransformMatrix = PixelationSystem.PixelationMatrix;
+            spriteBatch.End();
+            spriteBatch.Begin(Cap);
+            Main.EntitySpriteDraw(Tex, Owner.MountedCenter - Main.screenPosition, null, SweepColor * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (SweepScale * Projectile.scale) * TungstenEnchantAdjustment, FX);
+            Main.EntitySpriteDraw(TexH, Owner.MountedCenter - Main.screenPosition, null, SweepHighlightColor * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (SweepScale * Projectile.scale) * TungstenEnchantAdjustment, FX);
+            spriteBatch.ResetToDefault();
         }
         public override void DrawUnderBlade()
         {
@@ -105,13 +131,72 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
             for (int i = 0; i < 2; i++)
             {
-                Dust.NewDustPerfect(ppt[Main.rand.Next(15)], ModContent.DustType<ColorableNeonDust>(), SwordLine.GetLineRotation.ToRotationVector2() * 2, 0, Color.DarkMagenta * 0.5f, 3f);
+                //Dust.NewDustPerfect(ppt[Main.rand.Next(15)], ModContent.DustType<ColorableNeonDust>(), SwordLine.GetLineRotation.ToRotationVector2() * 2, 0, Color.DarkMagenta * 0.5f, 3f);
                 //PRTLoader.NewParticle(DTUtils.Fire[Main.rand.Next(DTUtils.Fire.Length)], pt[Main.rand.Next(30)], SwordLine.GetLineRotation.ToRotationVector2() * 2, ColorLib.Wretched3, 0.5f, 20, ai2: 2);
             }
 
             ScaleMult = 1.22f;
 
-            SparkEdge(Main.player[Projectile.owner], 1f, Color.DarkMagenta);
+            Vector2[] Pos = new Vector2[4]
+           {
+                Projectile.Center + Projectile.rotation.ToRotationVector2() * (Projectile.Size.Length() * (Projectile.scale * 0.80f)),
+                Projectile.Center + Projectile.rotation.ToRotationVector2() * (Projectile.Size.Length() * (Projectile.scale * 0.60f)),
+                Projectile.Center + Projectile.rotation.ToRotationVector2() * (Projectile.Size.Length() * (Projectile.scale * 0.40f)),
+                Projectile.Center + Projectile.rotation.ToRotationVector2() * (Projectile.Size.Length() * (Projectile.scale * 0.20f)),
+           };
+
+
+
+            Vector2[] positions =
+            {
+                swordTip,
+                Pos[0],
+                Pos[1],
+                Pos[2],
+                Pos[3]
+            };
+
+            float[] alpha =
+            {
+                1f,
+                0.8f,
+                0.6f,
+                0.4f,
+                0.2f
+            };
+
+            int[] lifetime =
+            {
+                40,
+                35,
+                30,
+                25,
+                10
+            };
+
+            if (CurrentState != State.Wait)
+            {
+                for (int i = 0; i < positions.Length; i++)
+                {
+                    Fire fire = new Fire();
+                    Vector2 RandSpeed = (SwordLine.GetLineRotation + (MathHelper.PiOver2 * LastSwing)).ToRotationVector2().RotatedByRandom(0.2f) * Main.rand.NextFloat(2f, 6f);
+
+                    fire.PrepareFire(
+                        positions[Main.rand.Next(positions.Length)],
+                        RandSpeed,
+                        DTUtils.RandomDirection(2),
+                        Main.rand.NextFloat(-0.12f, 0.12f),
+                        Color.Black,
+                        1.1f,
+                        lifetime[i],
+                        FireDrawMode.AlphaBlend,
+                        PixelLayer.AboveProjectiles);
+
+                    ParticleEngine.BehindProjectiles.Add(fire);
+                }
+            }
+
+            //SparkEdge(Main.player[Projectile.owner], 1f, Color.DarkMagenta);
         }
     }
 }

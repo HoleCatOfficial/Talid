@@ -1,12 +1,8 @@
-
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Scepter;
-
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     // This class showcases adding additional items to vanilla chests.
     // This example simply adds additional items. More complex logic would likely be required for other scenarios.

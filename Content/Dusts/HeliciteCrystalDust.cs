@@ -1,8 +1,7 @@
-using DestroyerTest.Common;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Dusts
+namespace Talid.Content.Dusts
 {
     public class HeliciteCrystalDust : ModDust
     {

@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +6,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class MobilityHex : ModBuff
     {
@@ -69,7 +67,7 @@ namespace DestroyerTest.Content.Buffs
         {
             if (Locked)
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatHookFreeze"));
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatHookFreeze"));
                 target.AddBuff(ModContent.BuffType<MobilityHex>(), 200);
             }
         }

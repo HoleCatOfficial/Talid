@@ -2,11 +2,6 @@
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.NPC_Folder;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.AmmoProjectiles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
@@ -17,7 +12,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class ReanimationBow : ModItem
     {

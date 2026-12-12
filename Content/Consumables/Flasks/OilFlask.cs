@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria.ID;
 
-namespace DestroyerTest.Content.Consumables.Flasks
+namespace Talid.Content.Consumables.Flasks
 {
     public class OilFlask : BaseFlask
     {

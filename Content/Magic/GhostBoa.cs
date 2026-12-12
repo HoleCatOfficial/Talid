@@ -1,14 +1,8 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class GhostBoa : ModItem
     {
@@ -32,7 +26,7 @@ namespace DestroyerTest.Content.Magic
             Item.channel = true;
             Item.InterruptChannelOnHurt = false;
             Item.StopAnimationOnHurt = false;
-            
+
             Item.useTurn = true;
 
             Item.noMelee = true;

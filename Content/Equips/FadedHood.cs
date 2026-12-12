@@ -1,12 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.ArmorSet;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class FadedHood : ModItem

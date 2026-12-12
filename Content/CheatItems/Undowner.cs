@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.CheatItems
+namespace Talid.Content.CheatItems
 {
     public class Undowner : ModItem
     {

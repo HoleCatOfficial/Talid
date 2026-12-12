@@ -1,11 +1,8 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Fargos;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Fargos.Melee
+namespace Talid.Content.Fargos.Melee
 {
     public class BrutalAbsolvency : ModItem
     {

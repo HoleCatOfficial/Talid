@@ -3,9 +3,10 @@ Author2: Desolo Zantas
 Author3: Xi
 Author4: RD Shrissy
 Author5: Mudeth
+Author6: Keisuke Ito
 
 EvilBoss: {
-	Default: Tribulation (New Mix)
+	Default: Tribulation
 	Eternity: Two Celestial Bodies of Descruction (Placeholder)
 	Masochist: Allnoise (Void)
 	SecretSeed: Indestructible Dih
@@ -24,17 +25,20 @@ NodeBoss: {
 }
 
 TenebrousConstruct: Megalomaniac
-TenebrisCorruption: Shimmering Presence
+TenebrisCorruption: The Presence
 RoseSoulAmbience: Sun For Two Worlds -Idri Prime Days-
 WyvernSoulAmbience: Finest Fruit of the Firmament -The Great Wyvern Prime Days-
+WyvernEternity: Triumph
+WyvernMasochist: Pokemon Super Mystery Dungeon OST - Dark Matter 02
 HekateGardenOld: I, Am the First Flower
 HekateGarden: Drown My Sorrows In Flora!
 Shimmer: Pool of Wonders
 BetaBoss: Sixes and Sevens (Placeholder Theme)
+BetaBossNew: Tooth and Nail (Placeholder boss music)
 SolarEclipse: Within Shadows
 BloodMoonTier1: Bloody Twilight
-BloodMoonTier2: Bloody Twilight II
-BloodMoonTier3: Bloody Twilight III
+BloodMoonTier2: Bloody Twilight (II)
+BloodMoonTier3: Bloody Twilight (III)
 
 Rift: {
 	Surface: Deoxygenation

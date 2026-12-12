@@ -1,19 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
 using Terraria;
-using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss
+namespace Talid.Content.Projectiles.Boss
 {
     public class CoreDeathray : ModProjectile
     {
@@ -38,7 +30,7 @@ namespace DestroyerTest.Content.Projectiles.Boss
                 return false;
             }
 
-            
+
 
             spine = new Line(Projectile.Center, Projectile.Center + new Vector2(Length, 0).RotatedBy(Projectile.rotation));
             if (spine == null)
@@ -56,9 +48,9 @@ namespace DestroyerTest.Content.Projectiles.Boss
                 Vector2 center3 = spine.End;
 
                 DTUtils.instance.ScrollingTextureSpine(spine, midTex, color71, Main.spriteBatch, BlendState.AlphaBlend, 0, Projectile.scale);
-                   
- 
-                
+
+
+
                 Main.EntitySpriteDraw(endTex.Value, center3 - Main.screenPosition, null, color71, Projectile.rotation, endTex.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
             }
             return false;

@@ -1,12 +1,8 @@
-﻿using DestroyerTest.Content.Projectiles.AmmoProjectiles.RiftRocket;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Ammunitions
+namespace Talid.Content.Ammunitions
 {
     public class RiftRocket : ModItem
     {

@@ -1,5 +1,4 @@
 using System;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Potion
+namespace Talid.Content.Projectiles.player.Potion
 {
     public class HekateBurr : ModProjectile
     {

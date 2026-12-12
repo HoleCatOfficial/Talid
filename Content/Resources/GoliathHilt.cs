@@ -1,11 +1,8 @@
-
-using DestroyerTest.Content.Resources.Cloths;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources
+namespace Talid.Content.Resources
 {
     public class GoliathHilt : ModItem
     {

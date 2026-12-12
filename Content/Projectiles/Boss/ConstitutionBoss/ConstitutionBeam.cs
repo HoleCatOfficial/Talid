@@ -1,15 +1,12 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles.Stellar;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
+namespace Talid.Content.Projectiles.Boss.ConstitutionBoss
 {
     public class ConstitutionBeam : ModProjectile
     {

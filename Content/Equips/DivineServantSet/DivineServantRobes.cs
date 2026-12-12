@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Common.Systems;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.DivineServantSet
+namespace Talid.Content.Equips.DivineServantSet
 {
     [AutoloadEquip(EquipType.Body)]
     public class DivineServantRobes : ModItem

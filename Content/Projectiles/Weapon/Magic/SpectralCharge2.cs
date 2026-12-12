@@ -1,13 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Stellar;
+﻿using BreadLibrary.Core.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Particles;
@@ -17,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class SpectralCharge2 : ModProjectile
     {
@@ -109,7 +100,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.Item118, Projectile.Center);
-           // SoundEngine.PlaySound(DTAssetLib.Impacts.HeavyCrit with { Volume = 0.5f, Pitch = -1.5f }, Projectile.Center);
+            // SoundEngine.PlaySound(DTAssetLib.Impacts.HeavyCrit with { Volume = 0.5f, Pitch = -1.5f }, Projectile.Center);
             SoundEngine.PlaySound(new SoundStyle(DTAssetLib.AudioPath + "/DAHit") with { MaxInstances = 0, Pitch = -0.5f, PitchVariance = 0.5f, Volume = 0.2f }, Projectile.Center);
 
             BloomRingSharp ring = new();

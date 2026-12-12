@@ -1,9 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
+using Talid.Common;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.PetrifiedSet
+namespace Talid.Content.Equips.PetrifiedSet
 {
     [AutoloadEquip(EquipType.Body)]
     public class PetrifiedChestplate : ModItem

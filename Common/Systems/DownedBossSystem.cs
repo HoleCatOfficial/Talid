@@ -4,7 +4,7 @@ using Terraria;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class DownedBossSystem : ModSystem
     {
@@ -63,30 +63,30 @@ namespace DestroyerTest.Common.Systems
         public static bool downedBehemothBoss = false;
 
         public static Func<bool> downedConstitutionConditionbool = () => downedConstitutionBoss;
-        public static Condition downedConstitutionCondition = new Condition("Mods.DestroyerTest.Conditions.ConstitutionBossDowned", downedConstitutionConditionbool);
+        public static Condition downedConstitutionCondition = new Condition("Mods.Talid.Conditions.ConstitutionBossDowned", downedConstitutionConditionbool);
 
 
         public static Func<bool> downedAnyNodeConditionbool = () => (downedIchorNodeMiniBoss || downedCursedFlameNodeMiniBoss || downedBlessedNodeMiniBoss);
-        public static Condition downedAnyNodeCondition = new Condition("Mods.DestroyerTest.Conditions.AnyNodeBossDowned", downedAnyNodeConditionbool);
+        public static Condition downedAnyNodeCondition = new Condition("Mods.Talid.Conditions.AnyNodeBossDowned", downedAnyNodeConditionbool);
 
         public static Func<bool> downedIchorNodeConditionbool = () => downedIchorNodeMiniBoss;
-        public static Condition downedIchorNodeCondition = new Condition("Mods.DestroyerTest.Conditions.IchorNodeBossDowned", downedIchorNodeConditionbool);
+        public static Condition downedIchorNodeCondition = new Condition("Mods.Talid.Conditions.IchorNodeBossDowned", downedIchorNodeConditionbool);
 
         public static Func<bool> downedCursedFlameNodeConditionbool = () => downedCursedFlameNodeMiniBoss;
-        public static Condition downedCursedFlameNodeCondition = new Condition("Mods.DestroyerTest.Conditions.CursedFlameNodeBossDowned", downedCursedFlameNodeConditionbool);
+        public static Condition downedCursedFlameNodeCondition = new Condition("Mods.Talid.Conditions.CursedFlameNodeBossDowned", downedCursedFlameNodeConditionbool);
 
         public static Func<bool> downedBlessedNodeConditionbool = () => downedBlessedNodeMiniBoss;
-        public static Condition downedBlessedNodeCondition = new Condition("Mods.DestroyerTest.Conditions.BlessedNodeBossDowned", downedBlessedNodeConditionbool);
+        public static Condition downedBlessedNodeCondition = new Condition("Mods.Talid.Conditions.BlessedNodeBossDowned", downedBlessedNodeConditionbool);
 
 
         public static Func<bool> downedWyvernCorpseBossConditionbool = () => downedWyvernCorpseBoss;
-        public static Condition downedWyvernCorpseBossCondition = new Condition("Mods.DestroyerTest.Conditions.WyvernCorpseBossDowned", downedWyvernCorpseBossConditionbool);
+        public static Condition downedWyvernCorpseBossCondition = new Condition("Mods.Talid.Conditions.WyvernCorpseBossDowned", downedWyvernCorpseBossConditionbool);
 
         public static Func<bool> downedNightmareRoseBossConditionbool = () => downedNightmareRoseBoss;
-        public static Condition downedNightmareRoseBossCondition = new Condition("Mods.DestroyerTest.Conditions.NightmareRoseBossDowned", downedNightmareRoseBossConditionbool);
+        public static Condition downedNightmareRoseBossCondition = new Condition("Mods.Talid.Conditions.NightmareRoseBossDowned", downedNightmareRoseBossConditionbool);
 
         public static Func<bool> downedTenebrousConstructBossConditionbool = () => downedTenebrousConstructBoss;
-        public static Condition downedTenebrousConstructBossCondition = new Condition("Mods.DestroyerTest.Conditions.TenebrousConstructBossDowned", downedTenebrousConstructBossConditionbool);
+        public static Condition downedTenebrousConstructBossCondition = new Condition("Mods.Talid.Conditions.TenebrousConstructBossDowned", downedTenebrousConstructBossConditionbool);
 
         public static Func<bool> downedBehemothBossConditionbool = () => downedBehemothBoss;
         public static Condition downedBehemothBossCondition = new Condition("Mods.DestroyerTest.Conditions.BehemothBossDowned", downedBehemothBossConditionbool);

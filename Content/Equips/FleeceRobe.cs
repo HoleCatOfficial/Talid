@@ -1,12 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources.Cloths;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Body)]
     public class FleeceRobe : ModItem

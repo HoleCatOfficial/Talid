@@ -4,19 +4,6 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.Boss;
-using DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss;
-using DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Content.Tiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -30,7 +17,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     [AutoloadBossHead]
     public class TenebrousConstruct : ModNPC, IDrawPixelated
@@ -78,14 +65,14 @@ namespace DestroyerTest.Content.Entities
             });
         }
 
-        SoundStyle Stun = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Stun", 5)
+        SoundStyle Stun = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Stun", 5)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0,
 
         };
 
-        SoundStyle Laugh = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Laugh")
+        SoundStyle Laugh = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Laugh")
         {
             PitchVariance = 0.5f,
             MaxInstances = 0,
@@ -93,13 +80,13 @@ namespace DestroyerTest.Content.Entities
         };
 
 
-        SoundStyle Idle = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Idle", 8)
+        SoundStyle Idle = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Idle", 8)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0,
         };
 
-        SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/TenebrousConstruct/Kill", 3)
+        SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/TenebrousConstruct/Kill", 3)
         {
             PitchVariance = 0.2f,
             MaxInstances = 0
@@ -139,7 +126,7 @@ namespace DestroyerTest.Content.Entities
 
             for (int i = 0; i < NumFightDialogueLines - 1; i++)
             {
-                FightDialogue.Add(Language.GetTextValue($"Mods.DestroyerTest.NPCs.TenebrousConstruct.FightDialogue{i}"));
+                FightDialogue.Add(Language.GetTextValue($"Mods.Talid.NPCs.TenebrousConstruct.FightDialogue{i}"));
             }
 
         }
@@ -273,8 +260,8 @@ namespace DestroyerTest.Content.Entities
 
 
             spriteBatch.UseBlendState(BlendState.Additive);
-            Main.EntitySpriteDraw(DTAssetLib.BlessedNodeLaserTelegraph.Value, NPC.Center - Main.screenPosition, null, ColorLib.TenebrisGradient * LaserWarnOpacity, LaserRotOffset + (MathHelper.Pi / 6), DTAssetLib.BlessedNodeLaserTelegraph.Value.Size() / 2, 1f, SpriteEffects.None);
-            Main.EntitySpriteDraw(DTAssetLib.BlessedNodeLaserTelegraph.Value, NPC.Center - Main.screenPosition, null, Color.White * LaserWarnOpacity, LaserRotOffset + (MathHelper.Pi / 6), DTAssetLib.BlessedNodeLaserTelegraph.Value.Size() / 2, 0.65f, SpriteEffects.None);
+            Main.EntitySpriteDraw(DTAssetLib.BlessedNodeLaserTelegraph.Value, NPC.Center - Main.screenPosition, null, ColorLib.TenebrisGradient * LaserWarnOpacity, LaserRotOffset + 0, DTAssetLib.BlessedNodeLaserTelegraph.Value.Size() / 2, 1f, SpriteEffects.None);
+            Main.EntitySpriteDraw(DTAssetLib.BlessedNodeLaserTelegraph.Value, NPC.Center - Main.screenPosition, null, Color.White * LaserWarnOpacity, LaserRotOffset + 0, DTAssetLib.BlessedNodeLaserTelegraph.Value.Size() / 2, 0.65f, SpriteEffects.None);
             spriteBatch.UseBlendState(BlendState.AlphaBlend);
 
             if (ShouldDrawVingette)
@@ -301,12 +288,12 @@ namespace DestroyerTest.Content.Entities
 
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            Asset<Texture2D> WingLeft = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructWingLeft");
-            Asset<Texture2D> WingRight = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructWingRight");
+            Asset<Texture2D> WingLeft = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructWingLeft");
+            Asset<Texture2D> WingRight = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructWingRight");
             Vector2 originLeft = new Vector2(WingLeft.Width(), WingLeft.Height() / 2);
             Vector2 originRight = new Vector2(0, WingRight.Height() / 2);
 
-            Asset<Texture2D> Mask = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/TenebrousConstructMask");
+            Asset<Texture2D> Mask = ModContent.Request<Texture2D>("Talid/Content/Extras/TenebrousConstructMask");
             Texture2D Tex = TextureAssets.Npc[Type].Value;
 
             Rectangle sourceRect = new Rectangle(0, frameIndex * NPC.height, NPC.width, NPC.height);
@@ -416,6 +403,7 @@ namespace DestroyerTest.Content.Entities
             if (!DisplayedDialogue[CurrentDialogue])
             {
                 Main.NewText(FightDialogue[CurrentDialogue]);
+                SoundEngine.PlaySound(Idle);
                 DisplayedDialogue[CurrentDialogue] = true;
             }
         }
@@ -435,7 +423,7 @@ namespace DestroyerTest.Content.Entities
             if (DeathTimer == 60)
             {
                 SoundEngine.PlaySound(Laugh);
-                string key = NPC.life > NPC.life / 2 ? "Mods.DestroyerTest.NPCs.TenebrousConstruct.KilledPlayer" : "Mods.DestroyerTest.NPCs.TenebrousConstruct.KilledPlayer_SecondHalf";
+                string key = NPC.life > NPC.life / 2 ? "Mods.Talid.NPCs.TenebrousConstruct.KilledPlayer" : "Mods.Talid.NPCs.TenebrousConstruct.KilledPlayer_SecondHalf";
                 int Range = NPC.life > NPC.life / 2 ? 5 : 4;
                 int Selection = Main.rand.Next(Range);
                 AdvancedPopupRequest MSG = new() { Text = Language.GetTextValue(key + Selection.ToString()), Color = Color.Lime, DurationInFrames = 120, Velocity = new Vector2(0f, -3f) };
@@ -737,7 +725,7 @@ namespace DestroyerTest.Content.Entities
                                 SoundEngine.PlaySound(SoundID.Item80, NPC.Center);
 
                                 Vector2 P = KnifePositions[Main.rand.Next(KnifePositions.Length)];
-                                Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.Center.DirectionTo(P), ModContent.ProjectileType<BlackKnife>(), 30, 5, ai0: player.whoAmI, ai1: Main.rand.Next(KnifePositions.Length));
+                                Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, NPC.Center.DirectionTo(P), ModContent.ProjectileType<Projectiles.Boss.TenebrousConstruct.BlackKnife>(), 30, 5, ai0: player.whoAmI, ai1: Main.rand.Next(KnifePositions.Length));
 
                                 if (Main.rand.NextBool(16) && Main.masterMode)
                                 {
@@ -995,7 +983,7 @@ namespace DestroyerTest.Content.Entities
 
         public override bool ModifyDeathMessage(ref NetworkText customText, ref Color color)
         {
-            customText = NetworkText.FromLiteral(Language.GetTextValue("Mods.DestroyerTest.NPCs.TenebrousConstruct.Death"));
+            customText = NetworkText.FromLiteral(Language.GetTextValue("Mods.Talid.NPCs.TenebrousConstruct.Death"));
             color = ColorLib.TenebrisGradient;
             return false;
         }

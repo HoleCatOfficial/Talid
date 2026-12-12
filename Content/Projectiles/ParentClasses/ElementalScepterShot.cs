@@ -1,8 +1,5 @@
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -11,7 +8,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.ParentClasses
+namespace Talid.Content.Projectiles.ParentClasses
 {
     public abstract class ElementalScepterShot : ModProjectile
     {
@@ -49,7 +46,7 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
         /// <summary>
         /// The Sound that plays when bouncing off of a tile.
         /// </summary>
-        public SoundStyle BounceSound = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/Tink1") with { PitchVariance = 1f, MaxInstances = 0 };
+        public SoundStyle BounceSound = new SoundStyle("Talid/Assets/Audio/Impacts/Tink1") with { PitchVariance = 1f, MaxInstances = 0 };
 
         /// <summary>
         /// The debuff the projectile applies to enemies and players
@@ -132,9 +129,9 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
 
             Opus.ReturnToDefaultDrawing(spriteBatch);
 
-            Main.EntitySpriteDraw(DTAssetLib.MiscSparkle144.Value, Projectile.Center - Main.screenPosition, null, TrailColor with { A = 0 } * 0.5f, Projectile.rotation, DTAssetLib.MiscSparkle144.Value.Size() / 2, new Vector2(1f, 1.5F + (0.1f * Projectile.velocity.Length())), SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(DTAssetLib.SparkSmoothThin.Value, Projectile.Center - Main.screenPosition, null, TrailColor with { A = 0 } * 0.5f, Projectile.rotation + MathHelper.PiOver2, DTAssetLib.SparkSmoothThin.Value.Size() / 2, new Vector2(0.02f + (0.02f * Projectile.velocity.Length()), 0.2f), SpriteEffects.None, 0);
 
-            Main.EntitySpriteDraw(DTAssetLib.MiscSparkle144.Value, Projectile.Center - Main.screenPosition, null, Color.White with { A = 0 }, Projectile.rotation, DTAssetLib.MiscSparkle144.Value.Size() / 2, new Vector2(0.5f, 1 + (0.1f * Projectile.velocity.Length())), SpriteEffects.None, 0);
+            Main.EntitySpriteDraw(DTAssetLib.SparkSmoothThin.Value, Projectile.Center - Main.screenPosition, null, Color.White with { A = 0 }, Projectile.rotation + MathHelper.PiOver2, DTAssetLib.SparkSmoothThin.Value.Size() / 2, new Vector2(0.02f + (0.02f * Projectile.velocity.Length()), 0.1f), SpriteEffects.None, 0);
 
             return false;
         }
@@ -183,7 +180,7 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
             Vector2 DustPos = Opus.Sine(Pos1, Pos2, 0.5f);
 
             PixelParticle Pixel = new();
-            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f);
+            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f, 30);
             ParticleEngine.Particles.Add(Pixel);
         }
 
@@ -195,7 +192,7 @@ namespace DestroyerTest.Content.Projectiles.ParentClasses
             Vector2 DustPos = Opus.Sine(Pos1, Pos2, 0.5f);
 
             PixelParticle Pixel = new();
-            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f);
+            Pixel.Initialize(DustPos, Projectile.velocity * 0.05f, TrailColor, 2f, 30);
             ParticleEngine.Particles.Add(Pixel);
         }
 

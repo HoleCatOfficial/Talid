@@ -1,10 +1,9 @@
-using DestroyerTest.Content.RiftBiome;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Assets.Menu.V2
+namespace Talid.Assets.Menu.V2
 {
     public class Version2Title_RiftSurface : ModMenu
     {
@@ -18,7 +17,7 @@ namespace DestroyerTest.Assets.Menu.V2
 
         }
 
-        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/Backgrounds/RiftLogo");
+        public override Asset<Texture2D> Logo => ModContent.Request<Texture2D>("Talid/Assets/Textures/Backgrounds/RiftLogo");
 
         public override Asset<Texture2D> SunTexture => sunTexture;
 
@@ -41,7 +40,7 @@ namespace DestroyerTest.Assets.Menu.V2
 
         public override void OnSelected()
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/RiftSwordMinionTeleport")); // Plays a thunder sound when this ModMenu is selected
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/RiftSwordMinionTeleport")); // Plays a thunder sound when this ModMenu is selected
         }
     }
 }

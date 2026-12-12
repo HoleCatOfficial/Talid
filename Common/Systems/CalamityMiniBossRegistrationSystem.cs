@@ -1,7 +1,6 @@
-﻿using DestroyerTest.Content.Entities;
-using Terraria.ModLoader;
+﻿using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class CalamityMiniBossRegistrationSystem : ModSystem
     {

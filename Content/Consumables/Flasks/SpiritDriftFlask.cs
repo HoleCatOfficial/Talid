@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Content.Buffs.Imbues;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables.Flasks
+namespace Talid.Content.Consumables.Flasks
 {
     public class SpiritDriftFlask : BaseFlask
     {
@@ -14,7 +12,7 @@ namespace DestroyerTest.Content.Consumables.Flasks
 
         public override Vector2 Dimensions => new Vector2(22, 22);
 
-        public override int Rarity => ModContent.RarityType<SoulRarity>();
+        public override int Rarity => ModContent.RarityType<LifeEchoRarity>();
 
         public override void AddRecipes()
         {

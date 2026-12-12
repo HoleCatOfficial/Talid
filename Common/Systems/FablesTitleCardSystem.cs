@@ -2,7 +2,7 @@
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public abstract class BossTitle
     {
@@ -34,46 +34,46 @@ namespace DestroyerTest.Common.Systems
 
             public override string MusicArtist()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.Author3");
+                    return Language.GetTextValue("Mods.Talid.Music.Author3");
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.Author3");
+                    return Language.GetTextValue("Mods.Talid.Music.Author3");
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.Author1");
+                    return Language.GetTextValue("Mods.Talid.Music.Author1");
                 }
                 return "";
             }
 
             public override string MusicTitle()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
-                    Language.GetTextValue("Mods.DestroyerTest.Music.ConstitutionBoss.Eternity");
+                    Language.GetTextValue("Mods.Talid.Music.ConstitutionBoss.Eternity");
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    Language.GetTextValue("Mods.DestroyerTest.Music.ConstitutionBoss.Eternity");
+                    Language.GetTextValue("Mods.Talid.Music.ConstitutionBoss.Eternity");
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    Language.GetTextValue("Mods.DestroyerTest.Music.ConstitutionBoss.Default");
+                    Language.GetTextValue("Mods.Talid.Music.ConstitutionBoss.Default");
                 }
                 return "";
             }
 
             public override string Name()
             {
-                return Language.GetTextValue("Mods.DestroyerTest.NPCs.ConstitutionBoss.Fables.Name");
+                return Language.GetTextValue("Mods.Talid.NPCs.ConstitutionBoss.Fables.Name");
             }
 
             public override string Title()
             {
-                return Language.GetTextValue("Mods.DestroyerTest.NPCs.ConstitutionBoss.Fables.Title");
+                return Language.GetTextValue("Mods.Talid.NPCs.ConstitutionBoss.Fables.Title");
             }
 
             public override Color TextAbberationColor1()
@@ -99,15 +99,15 @@ namespace DestroyerTest.Common.Systems
 
             public override Color BackColor()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
                     return ColorLib.TenebrisGradient;
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return ColorLib.WretchedGradient();
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return ColorLib.WretchedGradient();
                 }
@@ -116,71 +116,71 @@ namespace DestroyerTest.Common.Systems
 
             public override string MusicArtist()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.Author5");
+                    return Language.GetTextValue("Mods.Talid.Music.Author5");
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.Author2");
+                    return Language.GetTextValue("Mods.Talid.Music.Author2");
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.Author1");
+                    return Language.GetTextValue("Mods.Talid.Music.Author1");
                 }
                 return "";
             }
 
             public override string MusicTitle()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.EvilBoss.Masochist");
+                    return Language.GetTextValue("Mods.Talid.Music.EvilBoss.Masochist");
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.EvilBoss.Eternity");
+                    return Language.GetTextValue("Mods.Talid.Music.EvilBoss.Eternity");
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.Music.EvilBoss.Default");
+                    return Language.GetTextValue("Mods.Talid.Music.EvilBoss.Default");
                 }
                 return "";
             }
 
             public override string Name()
             {
-                return Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.Fables.Name");
+                return Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.Fables.Name");
             }
 
             public override string Title()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.Fables.Title.Masochist");
+                    return Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.Fables.Title.Masochist");
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.Fables.Title.Eternity");
+                    return Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.Fables.Title.Eternity");
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
-                    return Language.GetTextValue("Mods.DestroyerTest.NPCs.NightmareRoseBoss.Fables.Title.Default");
+                    return Language.GetTextValue("Mods.Talid.NPCs.NightmareRoseBoss.Fables.Title.Default");
                 }
                 return "";
             }
 
             public override Color TextAbberationColor1()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
                     return ColorLib.TenebrisGradient;
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return ColorLib.TenebrisGradient;
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return Color.Red;
                 }
@@ -189,15 +189,15 @@ namespace DestroyerTest.Common.Systems
 
             public override Color TextAbberationColor2()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
                     return ColorLib.TenebrisGradient;
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return ColorLib.TenebrisGradient;
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return Color.Red;
                 }
@@ -206,15 +206,15 @@ namespace DestroyerTest.Common.Systems
 
             public override Color TextColor()
             {
-                if (DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.MasochistIsActive)
                 {
                     return ColorLib.TenebrisGradient;
                 }
-                if (DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return Color.White;
                 }
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.MasochistIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.MasochistIsActive)
                 {
                     return Color.White;
                 }
@@ -224,40 +224,40 @@ namespace DestroyerTest.Common.Systems
 
         public class WyvernCorpseTitle
         {
-            public static string Name = Language.GetTextValue("Mods.DestroyerTest.NPCs.WyvernCorpseHead.Fables.Name");
-            public static string Title = Language.GetTextValue("Mods.DestroyerTest.NPCs.WyvernCorpseHead.Fables.Title");
-            public static string MusicTitle = Language.GetTextValue("Mods.DestroyerTest.Music.EvilBoss.Default");
-            public static string MusicArtist = Language.GetTextValue("Mods.DestroyerTest.Music.Author1");
+            public static string Name = Language.GetTextValue("Mods.Talid.NPCs.WyvernCorpseHead.Fables.Name");
+            public static string Title = Language.GetTextValue("Mods.Talid.NPCs.WyvernCorpseHead.Fables.Title");
+            public static string MusicTitle = Language.GetTextValue("Mods.Talid.Music.EvilBoss.Default");
+            public static string MusicArtist = Language.GetTextValue("Mods.Talid.Music.Author1");
 
-            public static string EternityMusicTitle = Language.GetTextValue("Mods.DestroyerTest.Music.EvilBoss.Eternity");
-            public static string EternityMusicArtist = Language.GetTextValue("Mods.DestroyerTest.Music.Author2");
+            public static string EternityMusicTitle = Language.GetTextValue("Mods.Talid.Music.EvilBoss.Eternity");
+            public static string EternityMusicArtist = Language.GetTextValue("Mods.Talid.Music.Author2");
 
-            public static string MasoMusicTitle = Language.GetTextValue("Mods.DestroyerTest.Music.EvilBoss.Masochist");
-            public static string MasoMusicArtist = Language.GetTextValue("Mods.DestroyerTest.Music.Author5");
+            public static string MasoMusicTitle = Language.GetTextValue("Mods.Talid.Music.EvilBoss.Masochist");
+            public static string MasoMusicArtist = Language.GetTextValue("Mods.Talid.Music.Author5");
         }
 
         public class CursedFlameNodeTitle
         {
-            public static string Name = Language.GetTextValue("Mods.DestroyerTest.NPCs.CursedFlameNodeMB.Fables.Name");
-            public static string Title = Language.GetTextValue("Mods.DestroyerTest.NPCs.CursedFlameNodeMB.Fables.Title");
-            public static string MusicTitle = Language.GetTextValue("Mods.DestroyerTest.Music.NodeBoss.Fight");
-            public static string MusicArtist = Language.GetTextValue("Mods.DestroyerTest.Music.Author1");
+            public static string Name = Language.GetTextValue("Mods.Talid.NPCs.CursedFlameNodeMB.Fables.Name");
+            public static string Title = Language.GetTextValue("Mods.Talid.NPCs.CursedFlameNodeMB.Fables.Title");
+            public static string MusicTitle = Language.GetTextValue("Mods.Talid.Music.NodeBoss.Fight");
+            public static string MusicArtist = Language.GetTextValue("Mods.Talid.Music.Author1");
         }
 
         public class IchorNodeTitle
         {
-            public static string Name = Language.GetTextValue("Mods.DestroyerTest.NPCs.IchorNodeMB.Fables.Name");
-            public static string Title = Language.GetTextValue("Mods.DestroyerTest.NPCs.ichorNodeMB.Fables.Title");
-            public static string MusicTitle = Language.GetTextValue("Mods.DestroyerTest.Music.NodeBoss.Fight");
-            public static string MusicArtist = Language.GetTextValue("Mods.DestroyerTest.Music.Author1");
+            public static string Name = Language.GetTextValue("Mods.Talid.NPCs.IchorNodeMB.Fables.Name");
+            public static string Title = Language.GetTextValue("Mods.Talid.NPCs.ichorNodeMB.Fables.Title");
+            public static string MusicTitle = Language.GetTextValue("Mods.Talid.Music.NodeBoss.Fight");
+            public static string MusicArtist = Language.GetTextValue("Mods.Talid.Music.Author1");
         }
 
         public class BlessedNodeTitle
         {
-            public static string Name = Language.GetTextValue("Mods.DestroyerTest.NPCs.BlessedNodeMB.Fables.Name");
-            public static string Title = Language.GetTextValue("Mods.DestroyerTest.NPCs.BlessedNodeMB.Fables.Title");
-            public static string MusicTitle = Language.GetTextValue("Mods.DestroyerTest.Music.NodeBoss.FightHallow");
-            public static string MusicArtist = Language.GetTextValue("Mods.DestroyerTest.Music.Author1");
+            public static string Name = Language.GetTextValue("Mods.Talid.NPCs.BlessedNodeMB.Fables.Name");
+            public static string Title = Language.GetTextValue("Mods.Talid.NPCs.BlessedNodeMB.Fables.Title");
+            public static string MusicTitle = Language.GetTextValue("Mods.Talid.Music.NodeBoss.FightHallow");
+            public static string MusicArtist = Language.GetTextValue("Mods.Talid.Music.Author1");
         }
 
         public static void RegisterFablesBossIntro(string BossName, string BossTitle, int Duration, bool flipHorizontal, Color BorderColor, Color BossTitleColor, Color chromaticabberation1, Color chromaticabberation2, string MusicTitle, string MusicArtist)

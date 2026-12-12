@@ -2,20 +2,20 @@
 using System;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Particles;
 using ReLogic.Graphics;
+using Talid.Common;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class ShimmeringFlames : ModBuff
     {
@@ -63,7 +63,7 @@ namespace DestroyerTest.Content.Buffs
                 {
                     if (Sound)
                     {
-                        SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ShimmeringFlamesTierRaise") { Pitch = 1f - (shimmer.Stack / shimmer.MaxStack), MaxInstances = 1 }, npc.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ShimmeringFlamesTierRaise") { Pitch = 1f - (shimmer.Stack / shimmer.MaxStack), MaxInstances = 1 }, npc.Center);
                     }
 
                     for (int i = 0; i < 8; i++)
@@ -92,7 +92,7 @@ namespace DestroyerTest.Content.Buffs
                     {
                         if (Sound)
                         {
-                            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TenebrisImpact") { MaxInstances = 1 }, npc.Center);
+                            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TenebrisImpact") { MaxInstances = 1 }, npc.Center);
                         }
                     }
 

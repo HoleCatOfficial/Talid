@@ -3,7 +3,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Interfaces
+namespace Talid.Common.Interfaces
 {
     public interface IHomingProjectile
     {

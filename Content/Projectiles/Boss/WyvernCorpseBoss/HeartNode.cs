@@ -1,11 +1,6 @@
 using System;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -15,7 +10,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
+namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
 {
     public class HeartNode : ModProjectile
     {
@@ -33,8 +28,8 @@ namespace DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss
         private int spawnGraceTimer = 60;
         private bool dying = false;
 
-        private SoundStyle kill = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/IceMagicImpact", 3) with { PitchVariance = 0.4f };
-        private SoundStyle DurabilityDown = new SoundStyle("DestroyerTest/Assets/Audio/ConstitutionBoss/ConstitutionStar/Kill", 14) with { PitchVariance = 0.4f };
+        private SoundStyle kill = new SoundStyle("Talid/Assets/Audio/Impacts/IceMagicImpact", 3) with { PitchVariance = 0.4f };
+        private SoundStyle DurabilityDown = new SoundStyle("Talid/Assets/Audio/ConstitutionBoss/ConstitutionStar/Kill", 14) with { PitchVariance = 0.4f };
 
 
         public override void SetStaticDefaults()

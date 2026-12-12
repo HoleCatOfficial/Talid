@@ -1,14 +1,10 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.ArmorSet;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.AuraThiefSet
+namespace Talid.Content.Equips.AuraThiefSet
 {
 
     [AutoloadEquip(EquipType.Head)]
@@ -86,7 +82,7 @@ namespace DestroyerTest.Content.Equips.AuraThiefSet
                 {
                     if (Main.rand.NextBool(12))
                     {
-                        SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/DAHit"), Player.Center);
+                        SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/DAHit"), Player.Center);
                         Projectile.NewProjectile(Entity.GetSource_ItemUse(item), position, velocity, ModContent.ProjectileType<AuraThiefFireball>(), 8, 4);
                     }
                 }

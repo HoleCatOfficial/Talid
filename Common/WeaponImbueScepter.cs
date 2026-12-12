@@ -1,19 +1,17 @@
 
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Stellar;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
+using OpusLib;
+using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class WeaponImbueScepter : GlobalProjectile
     {
@@ -73,7 +71,9 @@ namespace DestroyerTest.Common
                         }
                     case WeaponImbuePlayer.Imbues.DaylightOverload:
                         {
-                            DustInEnchantVisuals(thrown, ModContent.DustType<RiftDust>(), 40, Color.White, 1f);
+                            PixelParticle Particle = new();
+                            Particle.Initialize(Main.rand.NextVector2FromRectangle(thrown.EnchantmentVisuals()), projectile.Center.DirectionTo(Utils.Center(thrown.EnchantmentVisuals())) * 1f, OpusColorUtils.MultiLerp(Opus.Sine(0f, 1f), ColorLib.HeliciteColorMap), 2f);
+                            ParticleEngine.ShaderParticles.Add(Particle);
                             break;
                         }
                     case WeaponImbuePlayer.Imbues.Defilement:
@@ -157,7 +157,7 @@ namespace DestroyerTest.Common
         {
             Player player = Main.player[projectile.owner];
 
-            if (player.TryGetModPlayer<WeaponImbuePlayer>(out var imbuePlayer))
+            if (player.TryGetModPlayer<WeaponImbuePlayer>(out var imbuePlayer) )
             {
                 if (imbuePlayer.currentImbue != WeaponImbuePlayer.Imbues.ShimmeringFlames)
                 {
@@ -172,7 +172,10 @@ namespace DestroyerTest.Common
 
         public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            ApplyImbue(target, projectile);
+            if (projectile.DamageType.CountsAsClass<ScepterClass>())
+            {
+                ApplyImbue(target, projectile);
+            }
         }
     }
 }

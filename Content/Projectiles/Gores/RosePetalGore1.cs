@@ -2,11 +2,11 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Gores
+namespace Talid.Content.Projectiles.Gores
 {
     public class RosePetalGore1 : ModGore
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/Gores/RosePetalGore1";
+        public override string Texture => "Talid/Content/Projectiles/Gores/RosePetalGore1";
 
         public override void SetStaticDefaults()
         {

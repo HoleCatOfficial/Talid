@@ -1,11 +1,9 @@
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Scepter;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class TreasureBagModification : GlobalItem
     {
@@ -18,6 +16,11 @@ namespace DestroyerTest.Common
             if (item.type == ItemID.LockBox)
             {
                 itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<EnchantedScepter>(), 5, 1, 1));
+            }
+
+            if (item.type == ItemID.MoonLordBossBag)
+            {
+                itemLoot.Add(ItemDropRule.ByCondition(new Conditions.IsExpert(), ModContent.ItemType<LunacyParasite>(), 1, 1, 1));
             }
         }
     }
@@ -33,6 +36,11 @@ namespace DestroyerTest.Common
             if (npc.type == NPCID.CursedSkull)
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<CurseScroll>(), 50));
+            }
+
+            if (npc.type == NPCID.MoonLordCore)
+            {
+                npcLoot.Add(ItemDropRule.ByCondition(new NotExpertDropRuleCondition(), ModContent.ItemType<LunacyParasite>(), 1));
             }
         }
     }

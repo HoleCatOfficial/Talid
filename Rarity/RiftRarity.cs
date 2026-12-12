@@ -1,10 +1,9 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity
+namespace Talid.Rarity
 {
     public class RiftRarity : ModRarity
     {

@@ -1,13 +1,11 @@
 ﻿using System;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.HellSet
+namespace Talid.Content.Equips.HellSet
 {
     [AutoloadEquip(EquipType.Legs)]
     public class HellBoots : ModItem

@@ -1,11 +1,9 @@
-using DestroyerTest.Content.Entities;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class NightmarePowderProjectile : ModProjectile
     {

@@ -3,7 +3,7 @@ using OpusLib.Content.OpusBook;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Lorebooks
+namespace Talid.Content.Lorebooks
 {
     public class HexBook : OpusBookItem
     {

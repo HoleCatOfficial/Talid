@@ -1,12 +1,10 @@
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     // This Example shows how to implement a simple homing projectile with animation
     public class RevenantFireball : ModProjectile

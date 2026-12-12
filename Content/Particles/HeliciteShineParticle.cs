@@ -1,6 +1,5 @@
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -8,7 +7,7 @@ using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.Graphics.Renderers;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class HeliciteShineParticle : BaseParticle<HeliciteShineParticle>
     {

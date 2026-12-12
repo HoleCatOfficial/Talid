@@ -1,20 +1,18 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class HomingShadowflame : ModProjectile, IHomingProjectile
     {
@@ -24,11 +22,12 @@ namespace DestroyerTest.Content.Projectiles
 
         bool IHomingProjectile.TracksPlayers => false;
 
-        float IHomingProjectile.HomingTurnSpeed => 4f;
+        float TSpeed = 1f;
+        float IHomingProjectile.HomingTurnSpeed => TSpeed;
 
         bool IHomingProjectile.UsesHomingAcceleration => true;
 
-        float IHomingProjectile.HomingAccelAmount => 1.02f;
+        float IHomingProjectile.HomingAccelAmount => 1.05f;
 
         float IHomingProjectile.HomingMaxAccel => 20f;
 
@@ -118,6 +117,9 @@ namespace DestroyerTest.Content.Projectiles
             DelayTimer++;
             Projectile.rotation = 0.03f * Projectile.velocity.X;
 
+            TSpeed += 0.1f;
+
+            /*
             if (!DTOptimizationsConfig.instance.DisableExcessParticles)
             {
                 Fire fire = new Fire();
@@ -139,6 +141,7 @@ namespace DestroyerTest.Content.Projectiles
                 fire3.PrepareFire(Projectile.Center, Vector2.Zero, DTUtils.RandomDirection(2), Main.rand.NextFloat(-0.3f, 0.3f), OpusColorUtils.Pastel(Color.HotPink, 0.5f), 0.35f, 100, FireDrawMode.Additive, PixelLayer.AboveProjectiles);
                 ParticleEngine.BehindProjectiles.Add(fire3);
             }
+            */
 
             Lighting.AddLight(Projectile.Center, Color.DarkMagenta.ToVector3() * 0.2f);
 
@@ -148,8 +151,28 @@ namespace DestroyerTest.Content.Projectiles
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(SoundID.Item14, Projectile.Center);
-            Opus.RadialSpreadDust(DustID.FireworksRGB, 12, Projectile.Center, 0, Color.DarkMagenta, 1f, 1.5f, offset: Main.rand.NextFloat(MathHelper.TwoPi));
+            SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
+            SoundEngine.PlaySound(DTAssetLib.ChargeBreak with { Pitch = -0.5f, PitchVariance = 0.1f }, Projectile.Center);
+
+            FireRing fire1 = new();
+            fire1.Prepare(Projectile.Center, Vector2.Zero, Color.DarkMagenta, 0.01f, 0.0001f, 0.1f, BlendState.Additive);
+            ParticleEngine.Particles.Add(fire1);
+
+            FireRing fire2 = new();
+            fire2.Prepare(Projectile.Center, Vector2.Zero, Color.DarkMagenta, 0.01f, 0.0001f, 0.06f, BlendState.Additive);
+            ParticleEngine.Particles.Add(fire2);
+
+            FireRing fire3 = new();
+            fire3.Prepare(Projectile.Center, Vector2.Zero, Color.Indigo, 0.01f, 0.0001f, 0.03f, BlendState.Additive);
+            ParticleEngine.Particles.Add(fire3);
+
+            for (int i = 0; i < 9; i++)
+            {
+                HeatseekerSilohSpark spark = new();
+                spark.PrepareSpark(Projectile.Center, Main.rand.NextVector2CircularEdge(6f, 6f), 0f, Color.Pink, 0.5f, false, 30, SparkDrawMode.Additive, 3f);
+                ParticleEngine.Particles.Add(spark);
+            }
+
         }
     }
 }

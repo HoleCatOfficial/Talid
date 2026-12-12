@@ -1,6 +1,4 @@
 using System.IO;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -9,7 +7,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class RiftPhasesaberThrown : ModProjectile
     {
@@ -90,7 +88,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
             // Draw the large colored glow
-            Texture2D glowTexture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/Cyclone1").Value;
+            Texture2D glowTexture = ModContent.Request<Texture2D>("Talid/Content/Particles/Cyclone1").Value;
             if (returning)
             {
                 Main.EntitySpriteDraw(glowTexture, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, glowTexture.Size() / 2, 0.1f * Projectile.scale, SpriteEffects.None, 0);
@@ -104,7 +102,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.GameViewMatrix.TransformationMatrix);
 
             // Draw the large colored glow
-            Texture2D glowTexture2 = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/BloomRing").Value;
+            Texture2D glowTexture2 = ModContent.Request<Texture2D>("Talid/Content/Particles/BloomRing").Value;
 
             Main.EntitySpriteDraw(glowTexture2, Projectile.Center - Main.screenPosition, null, lightColor, Projectile.rotation, glowTexture2.Size() / 2, 0.4f * Projectile.scale, SpriteEffects.None, 0);
 

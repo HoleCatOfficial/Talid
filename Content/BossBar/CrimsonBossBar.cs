@@ -1,6 +1,5 @@
 
 using System.Linq;
-using DestroyerTest.Content.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -9,7 +8,7 @@ using Terraria.GameContent;
 using Terraria.GameContent.UI.BigProgressBar;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BossBar
+namespace Talid.Content.BossBar
 {
     public class CrimsonBossBar : ModBossBar
     {

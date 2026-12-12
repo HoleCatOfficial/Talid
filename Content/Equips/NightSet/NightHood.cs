@@ -1,58 +1,54 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
 using OpusLib;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.NightSet
+namespace Talid.Content.Equips.NightSet
 {
-    // The AutoloadEquip attribute automatically attaches an equip texture to this item.
-    // Providing the EquipType.Head value here will result in TML expecting a X_Head.png file to be placed next to the item's main texture.
     [AutoloadEquip(EquipType.Head)]
     public class NightHood : ModItem
     {
         public int ParticleSpawnTimer = 0;
         public override void SetStaticDefaults()
         {
-            // If your head equipment should draw hair while drawn, use one of the following:
+
 
         }
 
         public override void SetDefaults()
         {
-            Item.width = 22; // Width of the item
-            Item.height = 22; // Height of the item
-            Item.value = Item.sellPrice(gold: 1); // How many coins the item is worth
-            Item.rare = ModContent.RarityType<WineRarity>(); // The rarity of the item
-            Item.defense = 12; // The amount of defense the item will give when equipped
+            Item.width = 22;
+            Item.height = 22;
+            Item.value = Item.sellPrice(gold: 1);
+            Item.rare = ModContent.RarityType<WineRarity>();
+            Item.defense = 12;
         }
 
         public override void UpdateEquip(Player player)
         {
+            player.ScepterClass().ThrowSpeedModifier += 0.2f;
         }
 
-        // IsArmorSet determines what armor pieces are needed for the setbonus to take effect
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<NightBodyArmor>() && legs.type == ModContent.ItemType<NightLegArmor>();
         }
 
-        // UpdateArmorSet allows you to give set bonuses to the armor.
         public override void UpdateArmorSet(Player player)
         {
+            player.DefaultSetBonusText(Item);
             if (player.TryGetModPlayer<NightPlayer>(out NightPlayer Night))
             {
                 Night.Active = true;
             }
             player.ScepterClass().Range += 60;
-            player.ScepterClass().ThrowSpeedModifier = 2f;
+            player.ScepterClass().ThrowSpeedModifier += 2f;
 
-            if (Math.Abs(player.velocity.X) > 5.5)
+            if (Math.Abs(player.velocity.X) > 6.5)
             {
                 for (int d = 0; d < 3; d++)
                 {
@@ -67,7 +63,7 @@ namespace DestroyerTest.Content.Equips.NightSet
 
         public override void ArmorSetShadows(Player player)
         {
-            player.armorEffectDrawOutlinesForbidden = true; // or whatever action you're trying to trigger
+            player.armorEffectDrawOutlinesForbidden = true;
         }
 
         public override void AddRecipes()
@@ -92,7 +88,7 @@ namespace DestroyerTest.Content.Equips.NightSet
         public bool Active = false;
         public bool Cooldown = false;
         public int CooldownTime = 360;
-        public SoundStyle Regen = new SoundStyle("DestroyerTest/Assets/Audio/DAHit");
+        public SoundStyle Regen = new SoundStyle("Talid/Assets/Audio/DAHit");
         public override void ResetEffects()
         {
             Active = false;
@@ -130,7 +126,7 @@ namespace DestroyerTest.Content.Equips.NightSet
         public bool IsAThrownScepter = false;
         public bool IsScepterClassButNotThrown = false;
         public bool CanTele = false;
-        public SoundStyle Tele = new SoundStyle("DestroyerTest/Assets/Audio/Impacts/HellWeaponImpact");
+        public SoundStyle Tele = new SoundStyle("Talid/Assets/Audio/Impacts/HellWeaponImpact");
 
         public override void SetDefaults(Projectile entity)
         {
@@ -165,7 +161,7 @@ namespace DestroyerTest.Content.Equips.NightSet
                             Dust.NewDustPerfect(RingPos, DustID.DemonTorch, projectile.velocity, 100, default, 2f);
                         }
 
-                        if (DestroyerTestMod.ArmorSetBonusHotKey.JustPressed)
+                        if (TalidMod.ArmorSetBonusHotKey.JustPressed)
                         {
                             player.Center = projectile.Center;
                             SoundEngine.PlaySound(Tele, player.Center);

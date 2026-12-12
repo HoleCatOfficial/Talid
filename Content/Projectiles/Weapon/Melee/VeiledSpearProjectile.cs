@@ -1,16 +1,16 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Content.Buffs;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class VeiledSpearProjectile : BaseSpearProjectile
@@ -31,7 +31,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             Projectile.localNPCHitCooldown = 40;
             JabSound = SoundID.Item1;
 
-            Glowmask = ModContent.Request<Texture2D>("DestroyerTest/Content/Projectiles/Weapon/Melee/VeiledSpearProjectile_Glow");
+            Glowmask = ModContent.Request<Texture2D>("Talid/Content/Projectiles/Weapon/Melee/VeiledSpearProjectile_Glow");
         }
 
         public override void ExtraEffects()

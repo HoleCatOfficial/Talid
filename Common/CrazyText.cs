@@ -5,7 +5,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class CrazyText : ModSystem
     {

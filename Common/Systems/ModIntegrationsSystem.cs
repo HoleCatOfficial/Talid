@@ -1,4 +1,4 @@
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
 
 }

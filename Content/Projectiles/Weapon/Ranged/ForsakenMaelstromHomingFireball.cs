@@ -1,17 +1,16 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
+namespace Talid.Content.Projectiles.Weapon.Ranged
 {
     public class ForsakenMaelstromHomingFireball : ModProjectile, IHomingProjectile
     {
@@ -102,7 +101,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/DAHit") with { PitchVariance = 0.5f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/DAHit") with { PitchVariance = 0.5f, MaxInstances = 0 }, Projectile.Center);
 
             SimpleExplosionParticle Explosion1 = new();
             Explosion1.Prepare(Projectile.Center, Vector2.Zero, Color.MediumPurple, 0.1f, 0.02f, 1.6f, BlendState.Additive);

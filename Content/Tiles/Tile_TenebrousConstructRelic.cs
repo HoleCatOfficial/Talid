@@ -10,7 +10,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Tile_TenebrousConstructRelic : ModTile
     {
@@ -21,9 +21,9 @@ namespace DestroyerTest.Content.Tiles
 
         public Asset<Texture2D> RelicTexture;
 
-        public virtual string RelicTextureName => "DestroyerTest/Content/Tiles/Tile_NightmareRoseRelic";
+        public virtual string RelicTextureName => "Talid/Content/Tiles/Tile_NightmareRoseRelic";
 
-        public override string Texture => "DestroyerTest/Content/Tiles/RelicPedestal";
+        public override string Texture => "Talid/Content/Tiles/RelicPedestal";
 
         public override void Load()
         {

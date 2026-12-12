@@ -1,11 +1,8 @@
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class Manifest : ModItem
     {

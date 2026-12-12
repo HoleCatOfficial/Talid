@@ -1,14 +1,12 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.VampireBoss
+namespace Talid.Content.Projectiles.Boss.VampireBoss
 {
     public class BloodProjectile : ModProjectile
     {

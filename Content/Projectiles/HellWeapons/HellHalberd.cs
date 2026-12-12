@@ -4,7 +4,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.HellWeapons
+namespace Talid.Content.Projectiles.HellWeapons
 {
     public class HellHalberd : ModProjectile
     {
@@ -78,7 +78,7 @@ namespace DestroyerTest.Content.Projectiles.HellWeapons
 
             if (Timer == 1f)
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HellWeaponDash", 3) with { PitchVariance = 0.4f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HellWeaponDash", 3) with { PitchVariance = 0.4f });
                 Vector2 direction = (target.Center - Projectile.Center).SafeNormalize(Vector2.Zero);
                 Projectile.velocity = direction * 22f;
                 Projectile.netUpdate = true;
@@ -108,7 +108,7 @@ namespace DestroyerTest.Content.Projectiles.HellWeapons
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Impacts/HellWeaponImpact") with { PitchVariance = 1f });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Impacts/HellWeaponImpact") with { PitchVariance = 1f });
             //Projectile.NewProjectile(Projectile.GetSource_OnHit(target), Projectile.Center, Vector2.Zero, ProjectileID.InfernoFriendlyBlast, (int)(Projectile.damage * 0.75f), 2, Projectile.owner);
             target.AddBuff(BuffID.OnFire3, 600);
         }

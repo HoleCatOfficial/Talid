@@ -1,13 +1,9 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.ScepterAccessories
+namespace Talid.Content.Equips.ScepterAccessories
 {
     public class LivingPendant : ModItem
     {

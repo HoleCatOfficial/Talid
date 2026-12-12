@@ -1,4 +1,3 @@
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -31,7 +30,7 @@ public class ColorGradientOverlaySystem : ModSystem
         if (ColorVisibility > 0f)
         {
 
-            Texture2D pixel = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/StellarScreenEffect").Value;
+            Texture2D pixel = ModContent.Request<Texture2D>("Talid/Content/Extras/StellarScreenEffect").Value;
 
             spriteBatch.End();
             spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.Additive, SamplerState.AnisotropicClamp, DepthStencilState.None, RasterizerState.CullNone, null, Main.UIScaleMatrix);

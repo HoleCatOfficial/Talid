@@ -1,7 +1,6 @@
-using DestroyerTest.Common.Systems;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Achievement
+namespace Talid.Content.Achievement
 {
     public class RiftEmpower : ModAchievement
     {

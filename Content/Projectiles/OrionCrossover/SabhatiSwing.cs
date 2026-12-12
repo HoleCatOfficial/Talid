@@ -1,17 +1,15 @@
 ﻿
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles.Stellar;
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.OrionCrossover
+namespace Talid.Content.Projectiles.OrionCrossover
 {
     public class SabhatiSwing : BaseBroadswordProjectile
     {
@@ -24,7 +22,7 @@ namespace DestroyerTest.Content.Projectiles.OrionCrossover
             UsesDefaultSweepFX = true;
             SweepScale = 2.2f;
             WaitTimeMultiplier = 4f;
-            SwingSpeed = 0.28f;
+            SwingSpeed = 0.23f;
             Projectile.extraUpdates = 3;
             Glowmask = ModContent.Request<Texture2D>($"{Texture}");
         }

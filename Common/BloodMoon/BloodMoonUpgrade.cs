@@ -1,15 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Entities;
+﻿using System.Collections.Generic;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.BloodMoon
+namespace Talid.Common.BloodMoon
 {
     public class BloodMoonUpgrade : ModSystem
     {

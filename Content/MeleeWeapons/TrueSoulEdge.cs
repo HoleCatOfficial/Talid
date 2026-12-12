@@ -1,14 +1,8 @@
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
-using Microsoft.Xna.Framework.Graphics;
 using Terraria;
-using Terraria.Audio;
-using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
     public class TrueSoulEdge : ModItem
     {

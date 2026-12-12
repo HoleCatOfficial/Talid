@@ -1,15 +1,9 @@
-using DestroyerTest.Content.Equips.PotionFlowers;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
 
     public class OminousToken : ModItem

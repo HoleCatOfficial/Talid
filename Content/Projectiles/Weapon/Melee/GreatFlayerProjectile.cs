@@ -1,25 +1,24 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class GreatFlayerProjectile : BaseBroadswordProjectile
     {
-        public override string Texture => "DestroyerTest/Content/MeleeWeapons/GreatFlayer";
-        public override SoundStyle Swing => new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/Constitution/ConSwing", 6) with { MaxInstances = 0, PitchVariance = 0.3f, Pitch = -0.2f };
-        public SoundStyle Tooth = new SoundStyle("DestroyerTest/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0 };
+        public override string Texture => "Talid/Content/MeleeWeapons/GreatFlayer";
+        public override SoundStyle Swing => new SoundStyle("Talid/Assets/Audio/SwordSounds/Constitution/ConSwing", 6) with { MaxInstances = 0, PitchVariance = 0.3f, Pitch = -0.2f };
+        public SoundStyle Tooth = new SoundStyle("Talid/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0 };
         public override void SetDefaults()
         {
             base.SetDefaults();
@@ -54,7 +53,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
 
                 Opus.RingSpreadProjectile(ModContent.ProjectileType<ToothFriendly>(), 8, npc.Center, 200, Projectile.damage / 3, 2, -20, offset: Main.rand.NextFloat(MathHelper.TwoPi));
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0, PitchVariance = 0.4f }, npc.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Corpse/ToothShoot") with { MaxInstances = 0, PitchVariance = 0.4f }, npc.Center);
                 SoundEngine.PlaySound(DTAssetLib.Impacts.HellWeaponImpact with { MaxInstances = 0, PitchVariance = 0.4f, Pitch = -0.7f }, npc.Center);
             }
 
@@ -91,29 +90,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         private void DrawSweepFX2()
         {
-            /*
-            Player player = Main.player[Projectile.owner];
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash").Value;
-            float TexBasedMod = (Projectile.Size.Length() * 0.015f);
-            float rOffset = 0f;
 
-            SpriteEffects FX = SpriteEffects.None;
-
-            if (LastSwing == 1)
-            {
-                FX = SpriteEffects.FlipHorizontally;
-                rOffset = MathHelper.PiOver2;
-            }
-            else
-            {
-                FX = SpriteEffects.None;
-                rOffset = 0f;
-            }
-
-            Opus.StartSpriteBatchWithBlending(Main.spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
-            Main.EntitySpriteDraw(Tex, player.MountedCenter - Main.screenPosition, null, Color.PaleGoldenrod * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (AdjustedScale * TexBasedMod), FX);
-            Opus.ReturnToDefaultDrawing(Main.spriteBatch);
-            */
         }
         public override void DrawUnderBlade()
         {
@@ -121,46 +98,13 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         }
         public override void DrawOverBlade()
         {
-            Vector2 origin;
-            float rotationOffset;
-            SpriteEffects effects;
+         
 
             Texture2D texture = ModContent.Request<Texture2D>(DTAssetLib.ExtrasPath + "/GreatFlayerBloodyTeeth").Value;
 
-            if (LastSwing == -1)
-            {
-                if (Projectile.spriteDirection > 0)
-                {
-                    origin = new Vector2(0, texture.Height);
-                    effects = SpriteEffects.None;
-                    rotationOffset = MathHelper.ToRadians(45f);
-                }
-                else
-                {
-                    origin = new Vector2(0, texture.Height);
-                    effects = SpriteEffects.None;
-                    rotationOffset = MathHelper.ToRadians(45f);
-                }
-            }
-            else
-            {
-                if (Projectile.spriteDirection > 0)
-                {
-                    origin = new Vector2(texture.Width, texture.Height);
-                    effects = SpriteEffects.FlipHorizontally;
-                    rotationOffset = MathHelper.ToRadians(135f);
-                }
-                else
-                {
-                    origin = new Vector2(texture.Width, texture.Height);
-                    effects = SpriteEffects.FlipHorizontally;
-                    rotationOffset = MathHelper.ToRadians(135f);
-                }
-            }
-
             if (SpecialHit)
             {
-                Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, Color.White * Projectile.Opacity, (Projectile.rotation + rotationOffset) + RotationManualOffset, origin, Projectile.scale, effects, 0);
+                Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, Color.White * Projectile.Opacity, (Projectile.rotation + DrawInfo.Offset) + RotationManualOffset, DrawInfo.Origin, Projectile.scale, DrawInfo.SpriteEffects, 0);
             }
         }
 

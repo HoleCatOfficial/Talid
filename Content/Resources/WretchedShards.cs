@@ -1,9 +1,7 @@
-using DestroyerTest.Common;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Resources
+namespace Talid.Content.Resources
 {
     public class WretchedShards : ModItem
     {

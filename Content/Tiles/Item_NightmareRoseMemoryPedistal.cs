@@ -1,10 +1,8 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Remnants;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles
+namespace Talid.Content.Tiles
 {
     public class Item_NightmareRoseMemoryPedistal : ModItem
     {

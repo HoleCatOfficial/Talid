@@ -1,12 +1,12 @@
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
-using DestroyerTest.Content.Projectiles.Fargos;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter.ElementalShots;
-using DestroyerTest.Content.Scepter;
-using DestroyerTest.Rarity.Scepter;
 using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Content.Entities;
+using Talid.Content.Projectiles.Fargos;
+using Talid.Content.Projectiles.Weapon.Scepter.ElementalShots;
+using Talid.Content.Scepter;
+using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -15,7 +15,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
-namespace DestroyerTest.Content.Fargos.Scepter
+namespace Talid.Content.Fargos.Scepter
 {
     [ExtendsFromMod(DTCrossMod.FargosSoulsName)]
     [JITWhenModsEnabled(DTCrossMod.FargosSoulsName)]

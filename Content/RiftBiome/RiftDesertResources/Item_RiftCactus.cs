@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
+namespace Talid.Content.RiftBiome.RiftDesertResources
 {
     public class Item_RiftCactus : ModItem
     {
@@ -23,11 +22,7 @@ namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void AddRecipes()
         {
-            CreateRecipe(2)
-                .AddIngredient<Living_Shadow>(2)
-                .AddIngredient(ItemID.Cactus, 2)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
 
     }

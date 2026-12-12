@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Projectiles.AmmoProjectiles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Ammunitions
+namespace Talid.Content.Ammunitions
 {
     public class EndlessRiftRounds : ModItem
     {

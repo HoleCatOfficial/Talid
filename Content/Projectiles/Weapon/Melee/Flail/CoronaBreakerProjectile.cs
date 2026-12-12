@@ -1,13 +1,7 @@
-using System;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.MeleeWeapons.Flails;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -15,10 +9,9 @@ using OpusLib.Content.Helpers;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
-using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
+namespace Talid.Content.Projectiles.Weapon.Melee.Flail
 {
     /*
     __/\\\________/\\\______/\\\_        
@@ -43,7 +36,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
     public class CoronaBreakerProjectile : ModProjectile
     {
         public override string Texture => DTUtils.NoTexture;
-        public string AssetRoot = "DestroyerTest/Content/Projectiles/Weapon/Melee/Flail";
+        public string AssetRoot = "Talid/Content/Projectiles/Weapon/Melee/Flail";
 
         //If you haven't already observed on the example mod, it's a good idea to load textures you need once instead of every draw.
         //I rarely see this done, unfortunately, so I don't do it much myself.
@@ -99,7 +92,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
             DrawChain();
 
             Opus.StartSpriteBatchWithBlending(Main.spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
-            
+
             for (int i = 1; i < BodyPoints.Length; i++)
             {
                 Main.EntitySpriteDraw(DTAssetLib.PointGlowPreMultiplied.Value, BodyPoints[i] - Main.screenPosition, null, ColorLib.Rift, 0f, DTAssetLib.PointGlowPreMultiplied.Value.Size() / 2, Projectile.scale * 2f, SpriteEffects.None);
@@ -134,21 +127,21 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
             Projectile.rotation = Projectile.velocity.ToRotation() + MathHelper.PiOver2;
 
             OldBodyPoints = BodyPoints;
-            
+
 
             Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, Body.GetLineRotation - MathHelper.PiOver2);
 
             float Modifier = 0.02f * Owner.GetTotalAttackSpeed(DamageClass.Melee);
             float Speed = 0.04f + Modifier;
 
-            
-         
+
+
             //Simple check for how far along we are in the usage of the item, but integral to the function.
-            float Prog = Projectile.ai[2] / (float)Owner.itemTimeMax;
+            float Prog = Projectile.ai[2] / Owner.itemTimeMax;
 
             //X bounces, as is seen in the Solar Flare. It goes from 0 to 1 to 0.
             //The Bakery conveniently has a utility for this, but once tmod 1.4.5 comes out, there is a utilitity of the same nature in the base game's code that will render it redundant.
-            float x = MathHelper.Lerp(10f, MaxExtendDistance * Owner.GetTotalAttackSpeed< DTTrueMeleeClass>(), Utilities.Convert01To010(Prog));
+            float x = MathHelper.Lerp(10f, MaxExtendDistance * Owner.GetTotalAttackSpeed<DTTrueMeleeClass>(), Utilities.Convert01To010(Prog));
 
             //If only the amplitude was used, the flail would be parallel with the player's spine at the beginning and end of the swing.
             //This is because the amplitude is at its maximum positive and negative values at the beginning and end of the swing, respectively.
@@ -172,7 +165,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
                 float length = MathHelper.Lerp(1f, 2f, Utilities.Convert01To010(Prog));
                 for (int i = 1; i < BodyPoints.Length; i++)
                 {
-                    
+
 
                     HeatseekerSilohSpark spark = new();
                     spark.PrepareSpark(BodyPoints[i], BodyPoints[i].DirectionTo(OldBodyPoints[i]), BodyPoints[i].AngleTo(OldBodyPoints[i]) + MathHelper.PiOver2, ColorLib.Rift, 0.5f, false, 20, SparkDrawMode.Additive, length);

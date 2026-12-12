@@ -1,8 +1,7 @@
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Legs)]
     public class ShadePaladinLegArmor : ModItem

@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
+namespace Talid.Content.RiftBiome.RiftDesertResources
 {
     public class Item_RiftSilt : ModItem
     {
@@ -25,11 +24,7 @@ namespace DestroyerTest.Content.RiftBiome.RiftDesertResources
 
         public override void AddRecipes()
         {
-            CreateRecipe(10)
-                .AddIngredient<Living_Shadow>()
-                .AddIngredient(ItemID.SiltBlock)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
     }
 }

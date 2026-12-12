@@ -7,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class Tile_TallBookcase1 : ModTile
     {
@@ -31,7 +31,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.DestroyerTest.Garden.BookshelfMap"));
+            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.Talid.Garden.BookshelfMap"));
 
             DustType = DustID.Ebonwood;
         }
@@ -70,7 +70,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.DestroyerTest.Garden.BookshelfMap"));
+            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.Talid.Garden.BookshelfMap"));
 
             DustType = DustID.Ebonwood;
         }
@@ -110,7 +110,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.DestroyerTest.Garden.BookshelfMap"));
+            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.Talid.Garden.BookshelfMap"));
 
             DustType = DustID.Ebonwood;
         }

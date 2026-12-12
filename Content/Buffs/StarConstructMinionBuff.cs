@@ -1,5 +1,3 @@
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Content;
@@ -7,7 +5,7 @@ using Terraria;
 using Terraria.DataStructures;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     // This class serves as an example of a debuff that causes constant loss of life
     // See ExampleLifeRegenDebuffPlayer.UpdateBadLifeRegen at the end of the file for more information
@@ -15,7 +13,7 @@ namespace DestroyerTest.Content.Buffs
     {
         public static readonly int FrameCount = 8; // Amount of frames we have on our animation spritesheet.
         public static readonly int AnimationSpeed = 4; // In ticks.
-        public static readonly string AnimationSheetPath = "DestroyerTest/Content/Buffs/StarConstructMinionBuffAnim";
+        public static readonly string AnimationSheetPath = "Talid/Content/Buffs/StarConstructMinionBuffAnim";
         private Asset<Texture2D> animatedTexture;
         public override void SetStaticDefaults()
         {

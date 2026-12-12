@@ -1,13 +1,9 @@
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public class RiftClaymore : ModItem, IRechargeFunctionality
     {
@@ -29,7 +25,7 @@ namespace DestroyerTest.Content.RiftArsenal
             Item.useTime = 40;
             Item.useAnimation = 40;
             Item.useStyle = ItemUseStyleID.Shoot;
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/ManaBurst") with { PitchVariance = 0.2f };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/ManaBurst") with { PitchVariance = 0.2f };
 
             Item.knockBack = 7;
             Item.autoReuse = true;

@@ -3,23 +3,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.BossBar;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.Fargos.EternityDrops;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss;
-using DestroyerTest.Content.Projectiles.Boss.NodeBoss.CursedFlame;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tools;
 
 
 using Microsoft.Xna.Framework;
@@ -36,13 +19,13 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
 
     [AutoloadBossHead]
     public class CursedFlameNodeMB : ModNPC
     {
-        public override string BossHeadTexture => "DestroyerTest/Content/Entities/CursedFlameNode_Head_Boss";
+        public override string BossHeadTexture => "Talid/Content/Entities/CursedFlameNode_Head_Boss";
         public override void SetStaticDefaults()
         {
             NPCID.Sets.CanHitPastShimmer[Type] = true;
@@ -67,8 +50,8 @@ namespace DestroyerTest.Content.Entities
             NPC.damage = 25;
             NPC.defense = 24;
             NPC.lifeMax = 45000;
-            NPC.HitSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeHit");
-            NPC.DeathSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeExplode");
+            NPC.HitSound = new SoundStyle("Talid/Assets/Audio/NodeHit");
+            NPC.DeathSound = new SoundStyle("Talid/Assets/Audio/NodeExplode");
             NPC.noGravity = true;
             NPC.lavaImmune = true;
             NPC.noTileCollide = true;
@@ -249,10 +232,10 @@ namespace DestroyerTest.Content.Entities
         public bool Flag2 = false;
         public bool Flag3 = false;
         public Vector2 screenCenter;
-        public SoundStyle StarShoot = new SoundStyle("DestroyerTest/Assets/Audio/NodeAttackTS") with { MaxInstances = 0, PitchVariance = 1, Volume = 2 };
-        public SoundStyle Wallwarn = new SoundStyle("DestroyerTest/Assets/Audio/NightmareRose/CursedFlamesWarn") with { MaxInstances = 0, PitchVariance = 1 };
-        public SoundStyle WallShoot1 = new SoundStyle("DestroyerTest/Assets/Audio/FlameWall") with { MaxInstances = 0, PitchVariance = 1, Volume = 2 };
-        public SoundStyle NapalmShoot = new SoundStyle("DestroyerTest/Assets/Audio/NodeAttackNapalm") with { MaxInstances = 0, PitchVariance = 1 };
+        public SoundStyle StarShoot = new SoundStyle("Talid/Assets/Audio/NodeAttackTS") with { MaxInstances = 0, PitchVariance = 1, Volume = 2 };
+        public SoundStyle Wallwarn = new SoundStyle("Talid/Assets/Audio/NightmareRose/CursedFlamesWarn") with { MaxInstances = 0, PitchVariance = 1 };
+        public SoundStyle WallShoot1 = new SoundStyle("Talid/Assets/Audio/FlameWall") with { MaxInstances = 0, PitchVariance = 1, Volume = 2 };
+        public SoundStyle NapalmShoot = new SoundStyle("Talid/Assets/Audio/NodeAttackNapalm") with { MaxInstances = 0, PitchVariance = 1 };
         public int DespawnTimer = 60;
 
         public int EternAttackCooldown = 240;
@@ -366,7 +349,7 @@ namespace DestroyerTest.Content.Entities
                         StarTimer++;
                         NPC.velocity *= 0;
 
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
 
 
@@ -460,7 +443,7 @@ namespace DestroyerTest.Content.Entities
 
                             if (StarShootCount > 8)
                             {
-                                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                                if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                                 {
                                     CurrentAttack = AttackState.Mines;
                                     StarShootCount = 0;
@@ -496,7 +479,7 @@ namespace DestroyerTest.Content.Entities
 
                         if (MineInterval <= 0)
                         {
-                            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                             {
                                 for (int q = 0; q < 5; q++)
                                 {
@@ -525,7 +508,7 @@ namespace DestroyerTest.Content.Entities
 
                         if (MineCount >= 3 && MineCooldown <= 0)
                         {
-                            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                             {
                                 CurrentAttack = AttackState.FlameSwarm;
                                 MineCount = 0;
@@ -550,7 +533,7 @@ namespace DestroyerTest.Content.Entities
                     }
                 case AttackState.FlameSwarm:
                     {
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
                             KeepToPlayer(player.Center + new Vector2(0, -200));
                         }
@@ -562,7 +545,7 @@ namespace DestroyerTest.Content.Entities
 
                         FlameSwarmTimer++;
 
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
                             if (FlameSwarmTimer % 20 == 0) // Spawn every 60 ticks (1 second)
                             {
@@ -593,7 +576,7 @@ namespace DestroyerTest.Content.Entities
                                 player.Center = NPC.Center + new Vector2(1080, 0).RotatedBy(player.DirectionFrom(NPC.Center).ToRotation());
                             }
 
-                            if (FlameSwarmTimer % 20 == 0 && DestroyerTestMod.MasochistIsActive)
+                            if (FlameSwarmTimer % 20 == 0 && TalidMod.MasochistIsActive)
                             {
                                 SoundEngine.PlaySound(Wallwarn);
                                 Opus.RadialSpreadProjectile(ModContent.ProjectileType<CursedNodeCrystal>(), 5, NPC.Center, 50, 5f, 18f, offset: NPC.Center.DirectionTo(player.Center).ToRotation());
@@ -640,7 +623,7 @@ namespace DestroyerTest.Content.Entities
 
                         if (NapalmRainTimer > 0)
                         {
-                            if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                            if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                             {
                                 if (NapalmRainTimer % 7 == 0)
                                 {
@@ -816,7 +799,7 @@ namespace DestroyerTest.Content.Entities
 
                 SoundEngine.PlaySound(DTAssetLib.Impacts.DarkMagicImpact);
 
-                if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                 {
                     Opus.RadialSpreadProjectile(ModContent.ProjectileType<CursedFireBomb>(), 3, NPC.Center, 60, 4, 2.2f, offset: Main.rand.NextFloat(MathHelper.TwoPi));
                 }

@@ -1,4 +1,4 @@
-namespace DestroyerTest.Common.Blessings
+namespace Talid.Common.Blessings
 {
     /// <summary>
     /// OBSOLETE

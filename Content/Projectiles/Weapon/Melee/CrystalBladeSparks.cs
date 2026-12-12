@@ -1,12 +1,12 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Common.Interfaces;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class CrystalBladeSparkPink : ModProjectile, IHomingProjectile
     {

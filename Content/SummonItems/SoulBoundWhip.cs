@@ -1,10 +1,8 @@
-﻿
-using DestroyerTest.Content.Projectiles.Weapon.Summon.SoulBoundWhip;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class SoulBoundWhip : ModItem
     {

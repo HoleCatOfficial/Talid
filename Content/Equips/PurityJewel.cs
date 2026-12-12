@@ -1,10 +1,9 @@
-﻿using DestroyerTest.Content.Buffs;
-using Terraria;
+﻿using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class PurityJewel : ModItem
     {

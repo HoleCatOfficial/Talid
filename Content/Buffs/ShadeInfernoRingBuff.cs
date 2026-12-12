@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Content.Projectiles.player.Potion;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class ShadeInfernoRingBuff : ModBuff
     {

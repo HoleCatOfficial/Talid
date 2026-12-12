@@ -1,12 +1,11 @@
 
 using System.Linq;
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.AuraThiefSet
+namespace Talid.Content.Equips.AuraThiefSet
 {
     [AutoloadEquip(EquipType.Wings)]
 

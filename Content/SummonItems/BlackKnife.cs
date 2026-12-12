@@ -1,14 +1,11 @@
-﻿using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class BlackKnife : ModItem
     {
@@ -32,7 +29,7 @@ namespace DestroyerTest.Content.SummonItems
             Item.useStyle = ItemUseStyleID.Swing;
             Item.value = 18000;
             Item.rare = ModContent.RarityType<ShimmeringRarity>();
-            Item.UseSound = new SoundStyle("DestroyerTest/Assets/Audio/BlackKnifeTP");
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/BlackKnifeTP");
 
             Item.autoReuse = true;
             Item.noMelee = true;

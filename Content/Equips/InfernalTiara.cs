@@ -1,13 +1,13 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Rarity;
+using Talid.Common;
+using Talid.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     public class InfernalTiara : ModItem
@@ -20,7 +20,7 @@ namespace DestroyerTest.Content.Equips
             NetworkText.FromLiteral($"{Main.LocalPlayer.name} didnt have it in them to sustain their shield.")
         };
 
-        public Shield InfernalShield = new Shield("InfernalShield", 136, 120, ColorLib.HellFire, SoundID.Research, SoundID.Item51, new SoundStyle("DestroyerTest/Assets/Audio/TO_Break") with { PitchVariance = 0.3f }, DMSG, 2, 2);
+        public Shield InfernalShield = new Shield("InfernalShield", 136, 120, ColorLib.HellFire, SoundID.Research, SoundID.Item51, new SoundStyle("Talid/Assets/Audio/TO_Break") with { PitchVariance = 0.3f }, DMSG, 2, 2);
         public override void Load()
         {
 
@@ -45,6 +45,12 @@ namespace DestroyerTest.Content.Equips
             Item.rare = ModContent.RarityType<ScepterArmorPHMRarity>();
             Item.defense = 8;
         }
+
+        public override void UpdateEquip(Player player)
+        {
+            player.GetDamage<ScepterClass>() += 0.16f;
+        }
+
         public override bool IsArmorSet(Item head, Item body, Item legs)
         {
             return body.type == ModContent.ItemType<InfernalDress>();
@@ -66,7 +72,7 @@ namespace DestroyerTest.Content.Equips
             legs.SetDefaults(0);
             if (IsArmorSet(Item, body, legs))
             {
-                var pityText = Language.GetText("Mods.DestroyerTest.ShieldPlayer.ShieldLine");
+                var pityText = Language.GetText("Mods.Talid.ShieldPlayer.ShieldLine");
                 tooltips.Add(new TooltipLine(Mod, "ShieldInfo", pityText.Value));
             }
         }

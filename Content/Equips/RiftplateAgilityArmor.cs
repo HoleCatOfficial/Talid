@@ -1,12 +1,8 @@
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
 
     [AutoloadEquip(EquipType.Body)]
@@ -18,7 +14,7 @@ namespace DestroyerTest.Content.Equips
             Item.height = 18;
             Item.value = Item.sellPrice(gold: 1);
             Item.rare = ModContent.RarityType<RiftRarity>(); // The rarity of the item
-            Item.defense = 43;
+            Item.defense = 20;
         }
 
         public override void UpdateEquip(Player player)

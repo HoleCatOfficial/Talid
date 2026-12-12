@@ -1,9 +1,7 @@
-using DestroyerTest.Common;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
 
     [AutoloadEquip(EquipType.Legs)]
@@ -24,7 +22,7 @@ namespace DestroyerTest.Content.Equips
 
         public override void UpdateEquip(Player player)
         {
-
+            player.endurance += 0.1f;
         }
     }
 }

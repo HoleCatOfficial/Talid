@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Equips.Cards
+namespace Talid.Content.Equips.Cards
 {
     public class Providence : ModItem
     {

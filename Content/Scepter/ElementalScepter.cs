@@ -1,20 +1,41 @@
+using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter.ElementalShots;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity.Scepter;
+using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
+using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI.Chat;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
+    public class ElementalScepterProfile
+    {
+        public Mod Mod;
+        public int ProjectileType;
+        public int ItemType;
+        public Color Color;
+        public LocalizedText Descriptor;
+
+        public ElementalScepterProfile(Mod mod, int projectileType, int itemType, Color color, LocalizedText descriptor)
+        {
+            Mod = mod;
+            ProjectileType = projectileType;
+            ItemType = itemType;
+            Color = color;
+            Descriptor = descriptor;
+        }
+
+        public TooltipLine ToTooltipLine(string Name)
+        {
+            return new TooltipLine(Mod, Name, Descriptor.ToString()) { OverrideColor = Color };
+        }
+    }
+
     public class ElementalScepter : ScepterItem
     {
         public override int Width => 48;
@@ -23,6 +44,8 @@ namespace DestroyerTest.Content.Scepter
         public override void SetStaticDefaults()
         {
             base.SetStaticDefaults();
+
+            
         }
 
         public override void SetDefaults()
@@ -58,33 +81,39 @@ namespace DestroyerTest.Content.Scepter
             Item.useAnimation = 60;
         }
 
-        public static List<int> ElementalScepterOptions = new List<int>
+        public static List<ElementalScepterProfile> Profiles = new()
         {
-            ModContent.ProjectileType<CursedShot>(),
-            ModContent.ProjectileType<IchorShot>(),
-            ModContent.ProjectileType<FireShot>(),
-            ModContent.ProjectileType<GalantineShot>(),
-            ModContent.ProjectileType<IceShot>(),
-            ModContent.ProjectileType<ElectricShot>(),
-            ModContent.ProjectileType<RiftShot>(),
-            ModContent.ProjectileType<RiftShot2>(),
-            ModContent.ProjectileType<ShadowFireShot>(),
-            ModContent.ProjectileType<NightShot>(),
-            ModContent.ProjectileType<LightShot2>(),
-            ModContent.ProjectileType<VenomShot>()
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<FireShot>(), ModContent.ItemType<EmberCane>(), ColorLib.HellFire, Language.GetText("Mods.Talid.Items.EmberCane.Profile")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<IceShot>(), ModContent.ItemType<FrostScepter>(), Color.SkyBlue, Language.GetText("Mods.Talid.Items.FrostScepter.Profile")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<ElectricShot>(), ModContent.ItemType<ThunderScepter>(), Color.DeepSkyBlue, Language.GetText("Mods.Talid.Items.ThunderScepter.Profile")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<VenomShot>(), ModContent.ItemType<NatureScepter>(), Color.OliveDrab, Language.GetText("Mods.Talid.Items.NatureScepter.Profile")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<ShadowFireShot>(), ModContent.ItemType<ShadowScepter>(), Color.DarkMagenta, Language.GetText("Mods.Talid.Items.ShadowScepter.Profile")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<GalantineShot>(), ModContent.ItemType<StellarFoxScepter>(), ColorLib.StellarFireGradientLooping(), Language.GetText("Mods.Talid.Items.StellarFoxScepter.Profile")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<LightShot2>(), ModContent.ItemType<BalanceScepter>(), ColorLib.SoulOfLightColor, Language.GetText("Mods.Talid.Items.BalanceScepter.ProfileLight")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<NightShot>(), ModContent.ItemType<BalanceScepter>(), ColorLib.SoulOfNightColor, Language.GetText("Mods.Talid.Items.BalanceScepter.ProfileNight")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<CursedShot>(), ModContent.ItemType<InfectedScepter>(), ColorLib.InfectedGradient, Language.GetText("Mods.Talid.Items.InfectedScepter.ProfileCursed")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<IchorShot>(), ModContent.ItemType<InfectedScepter>(), ColorLib.InfectedGradient, Language.GetText("Mods.Talid.Items.InfectedScepter.ProfileIchor")),
+            new ElementalScepterProfile(ModContent.GetInstance<TalidMod>(), ModContent.ProjectileType<RiftShot2>(), ModContent.ItemType<HeliciteScepter>(), ColorLib.HeliciteBlue, Language.GetText("Mods.Talid.Items.HeliciteScepter.Profile")),
         };
+
+
+        
 
         public override void ModifyShootStats(Player player, ref Vector2 position, ref Vector2 velocity, ref int type, ref int damage, ref float knockback)
         {
             if (player.altFunctionUse != 2)
             {
-                type = ElementalScepterOptions[Main.rand.Next(ElementalScepterOptions.Count)];
+                type = Profiles[Main.rand.Next(Profiles.Count)].ProjectileType;
                 SoundEngine.PlaySound(Item.UseSound, position);
             }
         }
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
+            for (int i = 0; i < Profiles.Count; i++)
+            {
+                tooltips.Add(Profiles[i].ToTooltipLine(""));
+            }
             tooltips.Add(new TooltipLine(Mod, "ElementalScepterSpecialText", "MASTER OF THE ELEMENTS"));
         }
 
@@ -102,34 +131,14 @@ namespace DestroyerTest.Content.Scepter
 
                 if (line.Mod == Mod.Name && line.Name == "ElementalScepterSpecialText")
                 {
-                    Color[] cl = new Color[]
-                    {
-                        new Color(5, 62, 80),
-                        new Color(24, 67, 97),
-                        new Color(26, 73, 107),
-                        new Color(15, 84, 125),
-                        new Color(25, 102, 148),
-                        new Color(28, 138, 204),
-                        new Color(0, 162, 232),
-                        new Color(0, 168, 218),
-                        new Color(0, 190, 164),
-                        new Color(34, 177, 76),
-                        new Color(22, 158, 69),
-                        new Color(24, 153, 135),
-                        new Color(20, 120, 118),
-                        new Color(14, 93, 82),
-                        new Color(12, 83, 67),
-                        new Color(6, 79, 57),
-                        new Color(6, 79, 76),
-                        new Color(6, 69, 79)
-                    };
+                    //Documentation saved my ass
+                    Color[] cl = (from profile in Profiles select profile.Color).ToArray();
 
                     Vector2 pos = new Vector2(x, drawY);
-                    DTUtils.SweepColorOverString(line.Text, cl, pos, 16f);
+                    DTUtils.SweepColorOverString(line.Text, cl, pos, 7f);
                 }
                 else
                 {
-                    // Let vanilla draw everything else
                     ChatManager.DrawColorCodedStringWithShadow(
                         Main.spriteBatch,
                         FontAssets.MouseText.Value,
@@ -144,50 +153,32 @@ namespace DestroyerTest.Content.Scepter
                 drawY += size.Y;
             }
 
-            return false; // we handled ALL drawing
-        }
-
-
-
-        public static void RegisterScepterLine(Mod mod, string text, List<TooltipLine> tooltips)
-        {
-            // Find insertion point: just before the summary line
-            int insertIndex = tooltips.FindIndex(t =>
-                t.Mod != "Terraria" &&
-                t.Text.Contains("All shots will inflict their respective debuff.")
-            );
-
-            if (insertIndex == -1)
-                insertIndex = tooltips.Count;
-
-            tooltips.Insert(insertIndex,
-                new TooltipLine(mod, "ElementalScepterRegisteredText", text)
-            );
+            return false;
         }
 
 
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-                .AddIngredient<EmberCane>()
-                .AddIngredient<FrostScepter>()
-                .AddIngredient<NatureScepter>()
-                .AddIngredient<ThunderScepter>()
-                .AddIngredient<ShadowScepter>()
-                .AddIngredient<StellarFoxScepter>()
-                .AddIngredient<BalanceScepter>()
-                .AddIngredient<InfectedScepter>()
-                .AddIngredient<HeliciteScepter>()
-                .AddIngredient<Vesper>(16)
-                .AddIngredient(ItemID.GoldBar, 18)
-                .AddIngredient<LifeEcho>(100)
-                .AddIngredient(ItemID.SoulofFright, 12)
-                .AddIngredient(ItemID.SoulofSight, 12)
-                .AddIngredient(ItemID.SoulofMight, 12)
-                .AddIngredient(ItemID.SoulofLight, 12)
-                .AddIngredient(ItemID.SoulofNight, 12)
-                .AddTile(TileID.MythrilAnvil)
+            Recipe recipe = CreateRecipe();
+
+            for (int i = 0; i < Profiles.Count; i++)
+            {
+                if (!recipe.HasIngredient(Profiles[i].ItemType))
+                {
+                    recipe.AddIngredient(Profiles[i].ItemType);
+                }
+            }
+                
+            recipe.AddIngredient<Vesper>(16)
+            .AddIngredient(ItemID.GoldBar, 18)
+            .AddIngredient<LifeEcho>(100)
+            .AddIngredient(ItemID.SoulofFright, 12)
+            .AddIngredient(ItemID.SoulofSight, 12)
+            .AddIngredient(ItemID.SoulofMight, 12)
+            .AddIngredient(ItemID.SoulofLight, 12)
+            .AddIngredient(ItemID.SoulofNight, 12)
+            .AddTile(TileID.MythrilAnvil)
             .Register();
         }
     }

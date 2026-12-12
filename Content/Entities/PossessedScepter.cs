@@ -1,8 +1,4 @@
 using System;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
-using DestroyerTest.Content.Scepter;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -15,7 +11,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
 
     public class PossessedScepter : ModNPC
@@ -172,7 +168,7 @@ namespace DestroyerTest.Content.Entities
 
         private void Shoot()
         {
-            if (!DestroyerTestMod.EternityIsActive)
+            if (!TalidMod.EternityIsActive)
             {
                 Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, Dir.GetLineRotation.ToRotationVector2() * 10, ModContent.ProjectileType<PosessedScepterSoulShot>(), NPC.damage / 2, 2);
             }

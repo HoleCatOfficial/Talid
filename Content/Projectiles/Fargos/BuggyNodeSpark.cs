@@ -1,16 +1,16 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
+using Talid.Content.Dusts;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Fargos
+namespace Talid.Content.Projectiles.Fargos
 {
     public class BuggyNodeSpark : ModProjectile, IHomingProjectile
     {
@@ -18,7 +18,7 @@ namespace DestroyerTest.Content.Projectiles.Fargos
 
         int DelayTimer = 0;
 
-        bool IHomingProjectile.TracksNPCs => DestroyerTestMod.MasochistIsActive;
+        bool IHomingProjectile.TracksNPCs => TalidMod.MasochistIsActive;
 
         bool IHomingProjectile.TracksPlayers => false;
 

@@ -3,8 +3,6 @@ using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -14,7 +12,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.CursedFlame
+namespace Talid.Content.Projectiles.Boss.NodeBoss.CursedFlame
 {
     public class CursedFlameVortex : ModProjectile, IDrawPixelated
     {

@@ -1,11 +1,9 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using OpusLib.Content.Helpers;
 using Terraria.Graphics.Renderers;
 
-namespace DestroyerTest.Content.Particles.Orchestrated
+namespace Talid.Content.Particles.Orchestrated
 {
 
     public class ColossusParticle : BaseParticle<ColossusParticle>

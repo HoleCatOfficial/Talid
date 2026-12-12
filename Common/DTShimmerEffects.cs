@@ -1,7 +1,7 @@
 ﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class DTShimmerEffects : ModSceneEffect
     {
@@ -10,7 +10,7 @@ namespace DestroyerTest.Common
             return player.ZoneShimmer;
         }
 
-        public override int Music => MusicLoader.GetMusicSlot("DestroyerTest/Assets/Music/DTShimmerMusic");
+        public override int Music => MusicLoader.GetMusicSlot("Talid/Assets/Music/DTShimmerMusic");
 
         public override SceneEffectPriority Priority => SceneEffectPriority.BossLow;
 

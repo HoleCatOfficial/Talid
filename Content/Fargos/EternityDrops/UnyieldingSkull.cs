@@ -1,12 +1,12 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Rarity;
+﻿using Talid.Common;
+using Talid.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Content.Fargos.EternityDrops
+namespace Talid.Content.Fargos.EternityDrops
 {
     public class UnyieldingSkull : OneTimeConsumable
     {

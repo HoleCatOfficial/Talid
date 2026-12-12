@@ -1,20 +1,14 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles;
+﻿using BreadLibrary.Core.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Vanilla
+namespace Talid.Content.Projectiles.Vanilla
 {
     public class SwordBeam : ModProjectile, IHomingProjectile
     {
@@ -59,7 +53,7 @@ namespace DestroyerTest.Content.Projectiles.Vanilla
                 Main.EntitySpriteDraw(DTAssetLib.SparkSmoothThin.Value, Projectile.OldCenter()[i] - Main.screenPosition, null, (color with { A = 0 } * 0.3f * Mult) * Projectile.Opacity, i == 0 ? Projectile.velocity.ToRotation() : Projectile.oldRot[i], DTAssetLib.SparkSmoothThin.Value.Size() / 2, 0.1f, SpriteEffects.None);
             }
 
-            Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, Color.White with { A = 0 } * 0.5f) with { scale = new Vector2(Projectile.scale * 1.5f)});
+            Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, Color.White with { A = 0 } * 0.5f) with { scale = new Vector2(Projectile.scale * 1.5f) });
             Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, Color.White with { A = 0 }));
             return false;
         }

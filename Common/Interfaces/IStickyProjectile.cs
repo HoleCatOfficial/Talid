@@ -1,11 +1,10 @@
-﻿using System.Collections;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Linq;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Interfaces
+namespace Talid.Common.Interfaces
 {
     public interface IStickyProjectile
     {
@@ -80,7 +79,7 @@ namespace DestroyerTest.Common.Interfaces
         List<Projectile> stuckProjectiles = new();
         public override void OnHitNPC(Projectile projectile, NPC target, NPC.HitInfo hit, int damageDone)
         {
-            
+
             if (projectile.ModProjectile is IStickyProjectile sticky)
             {
                 for (int i = 0; i < Main.maxProjectiles; i++)

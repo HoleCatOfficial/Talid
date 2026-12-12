@@ -1,8 +1,8 @@
-using DestroyerTest.Content.Projectiles.ParentClasses;
 using Microsoft.Xna.Framework;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria.ID;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class CoralScepterThrown : ThrownScepter
     {

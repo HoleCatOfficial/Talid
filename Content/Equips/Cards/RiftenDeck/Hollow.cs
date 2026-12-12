@@ -1,16 +1,16 @@
 
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
-using DestroyerTest.Rarity;
+using Talid.Common;
+using Talid.Content.Resources;
+using Talid.Content.RiftBiome.RiftSurfaceResources;
+using Talid.Rarity;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.Cards.RiftenDeck
+namespace Talid.Content.Equips.Cards.RiftenDeck
 {
     public class Hollow : ModItem
     {
@@ -48,7 +48,7 @@ namespace DestroyerTest.Content.Equips.Cards.RiftenDeck
 
         public override void ModifyTooltips(List<TooltipLine> tooltips)
         {
-            var shieldText = Language.GetText("Mods.DestroyerTest.ShieldPlayer.ShieldLine");
+            var shieldText = Language.GetText("Mods.Talid.ShieldPlayer.ShieldLine");
             tooltips.Add(new TooltipLine(Mod, "ShieldInfo", shieldText.Value));
         }
 

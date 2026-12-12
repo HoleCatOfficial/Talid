@@ -1,12 +1,9 @@
-﻿using DestroyerTest.Content.BossSummons;
-using DestroyerTest.Content.Projectiles.Weapon.Magic;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Magic
+namespace Talid.Content.Magic
 {
     public class TwinklingBarrage : ModItem
     {

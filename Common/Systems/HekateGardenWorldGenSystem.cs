@@ -1,21 +1,12 @@
 ﻿using System.Collections.Generic;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.Cards;
-using DestroyerTest.Content.Equips.PotionFlowers;
-using DestroyerTest.Content.Lorebooks;
-using DestroyerTest.Content.Magic;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.ThrowerItems;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.RoseGarden;
-using DestroyerTest.Content.Tiles.RoseGarden.Flowers;
-using DestroyerTest.Content.Tiles.RoseGarden.Walls;
-using DestroyerTest.Content.Tiles.Walls;
-using DestroyerTest.Content.Tools;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using OpusLib;
+using Talid.Content.Lorebooks;
+using Talid.Content.Resources;
+using Talid.Content.Tiles;
+using Talid.Content.Tiles.RoseGarden;
+using Talid.Content.Tiles.RoseGarden.Walls;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.Generation;
@@ -25,7 +16,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class HekateGardenWorldGenSystem : ModSystem
     {
@@ -33,7 +24,7 @@ namespace DestroyerTest.Common.Systems
 
         public override void SetStaticDefaults()
         {
-            GardenPassMessage = Language.GetText("Mods.DestroyerTest.WorldGen.OminousGarden");
+            GardenPassMessage = Language.GetText("Mods.Talid.WorldGen.OminousGarden");
         }
 
         public static bool JustPressed(Keys key)
@@ -96,26 +87,7 @@ namespace DestroyerTest.Common.Systems
             Point ChestPoint = new Point(x + (Main.rand.NextBool() ? 0 : -1), y + 2);
             int Loot1;
 
-            if (!Framing.GetTileSafely(ChestPoint).HasTile)
-            {
-                Loot1 = WorldGen.PlaceChest(ChestPoint.X, ChestPoint.Y, (ushort)ModContent.TileType<Tile_CerebralChest>());
-
-                var chest1 = Main.chest[Loot1];
-
-                int[] SpecialItemTable = [ModContent.ItemType<ThermosGlove>(), ModContent.ItemType<ZyplonRing>(), ModContent.ItemType<Providence>(), ModContent.ItemType<TheCircle>(), ModContent.ItemType<Heavenbleed>()];
-
-
-
-
-                for (int inventoryIndex = 0; inventoryIndex < Chest.maxItems; inventoryIndex++)
-                {
-                    if (chest1.item[inventoryIndex].type == ItemID.None)
-                    {
-
-
-                    }
-                }
-            }
+           
 
 
 
@@ -1367,7 +1339,7 @@ namespace DestroyerTest.Common.Systems
 
         protected override void ApplyPass(GenerationProgress progress, GameConfiguration configuration)
         {
-            progress.Message = Language.GetTextValue("Mods.DestroyerTest.WorldGen.OminousGarden.PassMessage");
+            progress.Message = Language.GetTextValue("Mods.Talid.WorldGen.OminousGarden.PassMessage");
 
             bool structurePlaced = false;
 

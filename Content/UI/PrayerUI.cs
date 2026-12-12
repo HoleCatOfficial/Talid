@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Blessings;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using Talid.Common;
+using Talid.Common.Blessings;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent.UI.Elements;
@@ -14,7 +14,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace DestroyerTest.Content.UI
+namespace Talid.Content.UI
 {
     public class PrayerUI : UIState
     {
@@ -98,7 +98,7 @@ namespace DestroyerTest.Content.UI
 
             //Button
 
-            blessButton = new UIImageButton(ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/BlessingButton"));
+            blessButton = new UIImageButton(ModContent.Request<Texture2D>("Talid/Content/Extras/BlessingButton"));
             blessButton.Width.Set(76 * Main.UIScale, 0);
             blessButton.Height.Set(28 * Main.UIScale, 0);
             blessButton.HAlign = 0.68f;
@@ -108,7 +108,7 @@ namespace DestroyerTest.Content.UI
 
             //Close functionality
 
-            CloseButton = new UIImageButton(ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CloseButton"));
+            CloseButton = new UIImageButton(ModContent.Request<Texture2D>("Talid/Content/Extras/CloseButton"));
             CloseButton.Width.Set(24f * Main.UIScale, 0f);
             CloseButton.Height.Set(24f * Main.UIScale, 0f);
             CloseButton.HAlign = 0.05f;
@@ -124,7 +124,7 @@ namespace DestroyerTest.Content.UI
 
         protected override void DrawSelf(SpriteBatch spriteBatch)
         {
-            Texture2D Panel = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/AltarUI").Value;
+            Texture2D Panel = ModContent.Request<Texture2D>("Talid/Content/Extras/AltarUI").Value;
 
             spriteBatch.Draw(Panel, panel.GetDimensions().Center(), null, Color.White, 0f, Panel.Size() / 2, 1f, SpriteEffects.None, 0f);
         }
@@ -140,8 +140,8 @@ namespace DestroyerTest.Content.UI
             ItemID.Shiverthorn
         };
 
-        public SoundStyle Accept = new SoundStyle("DestroyerTest/Assets/Audio/Blessing/AcceptedBlessing");
-        public SoundStyle Reject = new SoundStyle("DestroyerTest/Assets/Audio/Blessing/RejectedBlessing");
+        public SoundStyle Accept = new SoundStyle("Talid/Assets/Audio/Blessing/AcceptedBlessing");
+        public SoundStyle Reject = new SoundStyle("Talid/Assets/Audio/Blessing/RejectedBlessing");
         public int Cooldown = 0;
 
         public void CheckOffer(UIMouseEvent evt, UIElement listeningElement)
@@ -195,7 +195,7 @@ namespace DestroyerTest.Content.UI
                     BlessingParticle FX = new BlessingParticle();
                     FX.Prepare(Main.LocalPlayer.Center, Vector2.Zero, Color.Violet, 0.2f, 0.01f, 2.5f, BlendState.Additive);
                     ParticleEngine.ShaderParticles.Add(FX);
-                    CombatText.NewText(Main.LocalPlayer.Hitbox, Color.Violet, Language.GetTextValue("Mods.DestroyerTest.Blessings.RejectedMessage"), true, false);
+                    CombatText.NewText(Main.LocalPlayer.Hitbox, Color.Violet, Language.GetTextValue("Mods.Talid.Blessings.RejectedMessage"), true, false);
                     Cooldown = 600;
                 }
 

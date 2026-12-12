@@ -1,8 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -12,7 +7,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     // These three class showcase usage of the WormHead, WormBody and WormTail classes from Worm.cs
     internal class DarkPredatorHead : WormHead
@@ -21,13 +16,13 @@ namespace DestroyerTest.Content.Entities
 
         public override int TailType => ModContent.NPCType<DarkPredatorTail>();
 
-        SoundStyle Roar = new SoundStyle("DestroyerTest/Assets/Audio/DPRoar") // The sound played when the worm roars, can be overridden by the tail or body if desired
+        SoundStyle Roar = new SoundStyle("Talid/Assets/Audio/DPRoar") // The sound played when the worm roars, can be overridden by the tail or body if desired
         {
             Volume = 0.3f,
             PitchVariance = 1f,
             MaxInstances = 0
         };
-        SoundStyle Kill = new SoundStyle("DestroyerTest/Assets/Audio/DPKill") // The sound played when the worm roars, can be overridden by the tail or body if desired
+        SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/DPKill") // The sound played when the worm roars, can be overridden by the tail or body if desired
         {
             Volume = 0.3f,
             PitchVariance = 1f,
@@ -39,7 +34,7 @@ namespace DestroyerTest.Content.Entities
             immunities();
             var drawModifier = new NPCID.Sets.NPCBestiaryDrawModifiers()
             { // Influences how the NPC looks in the Bestiary
-                CustomTexturePath = "DestroyerTest/Content/Entities/DarkPredatorHeadBestiary", // If the NPC is multiple parts like a worm, a custom texture for the Bestiary is encouraged.
+                CustomTexturePath = "Talid/Content/Entities/DarkPredatorHeadBestiary", // If the NPC is multiple parts like a worm, a custom texture for the Bestiary is encouraged.
                 Position = new Vector2(40f, 24f),
                 PortraitPositionXOverride = 0f,
                 PortraitPositionYOverride = 12f

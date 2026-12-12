@@ -1,6 +1,4 @@
 ﻿using System.Reflection;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using MonoMod.RuntimeDetour;
@@ -13,7 +11,7 @@ using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Pets
+namespace Talid.Content.Projectiles.Pets
 {
     public class ShadeHeartPet : ModProjectile
     {
@@ -139,7 +137,7 @@ namespace DestroyerTest.Content.Projectiles.Pets
             }
         }
 
-        SoundStyle Heartbeat = new SoundStyle("DestroyerTest/Assets/Audio/ShadeHeartHeartbeat") { MaxInstances = 2, Pitch = 0.5f, PitchVariance = 0.3f };
+        SoundStyle Heartbeat = new SoundStyle("Talid/Assets/Audio/ShadeHeartHeartbeat") { MaxInstances = 2, Pitch = 0.5f, PitchVariance = 0.3f };
         float LightAmount = 0f;
         public override void AI()
         {

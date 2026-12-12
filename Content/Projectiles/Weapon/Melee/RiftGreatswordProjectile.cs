@@ -8,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     internal class RiftGreatswordProjectile : ModProjectile
     {
@@ -17,7 +17,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         private const float WINDUP = 0.25f; // How far back the player's hand goes when winding their attack (in relation to swingRange)
         private const float UNWIND = 0.4f; // When should the sword start disappearing
 
-        SoundStyle Swing = new SoundStyle("DestroyerTest/Assets/Audio/RiftGreatSword");
+        SoundStyle Swing = new SoundStyle("Talid/Assets/Audio/RiftGreatSword");
         private enum AttackType // Which attack is being performed
         {
             // Swings are normal sword swings that can be slightly aimed
@@ -291,7 +291,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         // Updated method for executing the spin slash
         private void ExecuteSpinSlash()
         {
-            SoundStyle Spin = new SoundStyle("DestroyerTest/Assets/Audio/Destitute");
+            SoundStyle Spin = new SoundStyle("Talid/Assets/Audio/Destitute");
             SoundEngine.PlaySound(Spin, Owner.position);
 
             // Add a slight overstep effect to the rotation

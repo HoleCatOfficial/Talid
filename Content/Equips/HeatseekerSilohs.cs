@@ -1,10 +1,6 @@
 ﻿using System;
 using System.Reflection;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Projectiles.player.Accessory;
-using DestroyerTest.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Input;
 using MonoMod.RuntimeDetour;
@@ -15,7 +11,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     // This example attempts to showcase most of the common boot accessory effects.
     // Of particular note is a showcase of the correct approaches to various movement speed modifications.
@@ -281,7 +277,7 @@ namespace DestroyerTest.Content.Equips
             {
                 if (Sound)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HeatseekerSilohWoosh"));
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HeatseekerSilohWoosh"));
                     Sound = false;
                 }
                 if (grounded && player.velocity.Y > 1f && SlamCooldown <= 0)

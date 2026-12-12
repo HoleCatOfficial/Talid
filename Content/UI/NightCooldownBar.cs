@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Equips.NightSet;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +6,7 @@ using Terraria.GameContent.UI.Elements;
 using Terraria.ModLoader;
 using Terraria.UI;
 
-namespace DestroyerTest.Content.UI
+namespace Talid.Content.UI
 {
     public class NightCooldownBar : UIState
     {
@@ -30,7 +28,7 @@ namespace DestroyerTest.Content.UI
             area.Top.Set(200, 0f); // Vertical offset (adjust as needed)
 
             // Load frame texture
-            frameImage = new UIImage(ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightSetCooldownBar"));
+            frameImage = new UIImage(ModContent.Request<Texture2D>("Talid/Assets/Textures/NightSetCooldownBar"));
             frameImage.Width.Set(72, 0f);
             frameImage.Height.Set(22, 0f);
             frameImage.Color = Color.White * 0f;
@@ -62,7 +60,7 @@ namespace DestroyerTest.Content.UI
                 Color clr = Color.White * opacity;
 
                 if (barTexture == null)
-                    barTexture = ModContent.Request<Texture2D>("DestroyerTest/Assets/Textures/NightSetCooldownBar").Value;
+                    barTexture = ModContent.Request<Texture2D>("Talid/Assets/Textures/NightSetCooldownBar").Value;
 
                 DTUIConfig cfg = ModContent.GetInstance<DTUIConfig>();
 
@@ -110,7 +108,7 @@ namespace DestroyerTest.Content.UI
             if (mouseTextIndex != -1)
             {
                 layers.Insert(mouseTextIndex, new LegacyGameInterfaceLayer(
-                    "DestroyerTest: NightCooldown",
+                    "Talid: NightCooldown",
                     delegate
                     {
                         nightUI.Draw(Main.spriteBatch, new GameTime());

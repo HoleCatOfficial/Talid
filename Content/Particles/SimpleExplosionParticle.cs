@@ -4,13 +4,12 @@ using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using OpusLib;
 using OpusLib.Content.Helpers;
 using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class SimpleExplosionParticle : BaseParticle<SimpleExplosionParticle>
     {
@@ -85,13 +84,13 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
         {
-            var Tex = (blendState == BlendState.AlphaBlend ||  blendState == BlendState.NonPremultiplied) ? ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/SimpleExplosionParticle_NonPreMultiplied").Value : ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/SimpleExplosionParticle").Value;
+            var Tex = (blendState == BlendState.AlphaBlend || blendState == BlendState.NonPremultiplied) ? ModContent.Request<Texture2D>("Talid/Content/Particles/SimpleExplosionParticle_NonPreMultiplied").Value : ModContent.Request<Texture2D>("Talid/Content/Particles/SimpleExplosionParticle").Value;
 
             Color c()
             {
 
                 return color * Opacity;
-                
+
             }
 
 
@@ -226,7 +225,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spritebatch)
         {
-            var Tex = (blendState == BlendState.AlphaBlend || blendState == BlendState.NonPremultiplied) ? ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/SimpleExplosionParticle_NonPreMultiplied").Value : ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/SimpleExplosionParticle").Value;
+            var Tex = (blendState == BlendState.AlphaBlend || blendState == BlendState.NonPremultiplied) ? ModContent.Request<Texture2D>("Talid/Content/Particles/SimpleExplosionParticle_NonPreMultiplied").Value : ModContent.Request<Texture2D>("Talid/Content/Particles/SimpleExplosionParticle").Value;
 
             Color c()
             {

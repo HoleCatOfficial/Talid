@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using Terraria;
+﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
 
     public class Rimeheart : ModItem

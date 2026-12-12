@@ -1,11 +1,10 @@
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon
+namespace Talid.Content.Projectiles.Weapon.Summon
 {
     public enum CrystalSlimeState : int
     {

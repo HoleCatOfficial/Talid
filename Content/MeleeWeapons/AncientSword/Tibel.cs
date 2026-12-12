@@ -1,11 +1,10 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using GlowmaskHelper.Content;
+﻿using GlowmaskHelper.Content;
+using Talid.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons.AncientSword
+namespace Talid.Content.MeleeWeapons.AncientSword
 {
     [AutoloadGlowmask]
     public class Tibel : ModItem

@@ -1,7 +1,4 @@
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -10,7 +7,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
+namespace Talid.Content.Projectiles.AmmoProjectiles
 {
     public class TenebrisArrowProjectile : ModProjectile
     {
@@ -132,7 +129,7 @@ namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
 
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TenebrisSlinger/TenebrisSlingerArrowImpact", 4) with { PitchVariance = 0.4f });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TenebrisSlinger/TenebrisSlingerArrowImpact", 4) with { PitchVariance = 0.4f });
 
         }
 
@@ -140,7 +137,7 @@ namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/TenebrisSlinger/TenebrisSlingerArrowImpact", 4) with { PitchVariance = 0.4f });
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TenebrisSlinger/TenebrisSlingerArrowImpact", 4) with { PitchVariance = 0.4f });
 
             for (int i = 0; i < 5; i++)
             {

@@ -1,6 +1,4 @@
 using System;
-using DestroyerTest.Content.Projectiles.AmmoProjectiles;
-using DestroyerTest.Content.RangedItems;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -8,7 +6,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
+namespace Talid.Content.Projectiles.Weapon.Ranged
 {
     public class SiegeHoldout : ModProjectile
     {
@@ -73,7 +71,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
 
                 if (Projectile.ai[0] == 60)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/SiegeReload"), player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/SiegeReload"), player.Center);
                 }
 
                 if (Projectile.ai[0] > 240)
@@ -81,7 +79,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Ranged
                     if (!ConsumeRocket(player, 1))
                         return;
 
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/SiegeShoot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/SiegeShoot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
                     Projectile.NewProjectile(player.GetSource_ItemUse(player.HeldItem), ShotPos, toCursor, ModContent.ProjectileType<TenebrisRocketProjectile_NoTileDestroy>(), Projectile.damage, 10, Projectile.owner);
                     ShotFX(ShotPos);
 

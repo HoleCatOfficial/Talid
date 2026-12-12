@@ -1,12 +1,9 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class StellarShard : ModProjectile
     {

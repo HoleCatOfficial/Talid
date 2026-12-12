@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class DungeonSpiritParticle : BaseParticle<DungeonSpiritParticle>
     {
@@ -68,7 +68,7 @@ namespace DestroyerTest.Content.Particles
         {
 
 
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/DungeonSpiritParticle").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/DungeonSpiritParticle").Value;
 
             int frameHeight = FrameHeight;
             Rectangle frame = new Rectangle(0, CurrentFrame * frameHeight, texture.Width, frameHeight);

@@ -1,8 +1,7 @@
-using DestroyerTest.Content.Consumables;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class ScholarHelperPlayer : ModPlayer
     {

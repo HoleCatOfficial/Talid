@@ -1,18 +1,17 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
 using ReLogic.Content;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class SparkFrostCleaverSwing : BaseBroadswordProjectileFullSwing
     {
@@ -143,12 +142,12 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
             if (Hot)
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/FlameImpact1"), npc.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/FlameImpact1"), npc.Center);
                 npc.AddBuff(BuffID.OnFire3, 300);
             }
             else
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/IceImpact1"), npc.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/IceImpact1"), npc.Center);
                 npc.AddBuff(BuffID.Frozen, 300);
             }
 

@@ -9,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     // ExampleCustomSwingSword is an example of a sword with a custom swing using a held projectile
     // This is great if you want to make melee weapons with complex swing behavior
@@ -17,7 +17,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
     // Aside from the custom animation, the custom collision code in Colliding is very important to this weapon
     public class RiftClaymoreProjectile : ModProjectile
     {
-        SoundStyle Swing = new SoundStyle($"DestroyerTest/Assets/Audio/AlloySwing") with
+        SoundStyle Swing = new SoundStyle($"Talid/Assets/Audio/AlloySwing") with
         {
             Volume = 1.0f,
             Pitch = 0.0f,

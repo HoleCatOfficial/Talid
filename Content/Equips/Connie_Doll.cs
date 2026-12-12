@@ -1,6 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Projectiles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -8,7 +5,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class Connie_Doll : ModItem
     {
@@ -38,7 +35,7 @@ namespace DestroyerTest.Content.Equips
             Player player = Main.LocalPlayer;
             if (Item.shimmerWet || Item.CanShimmer())
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ConnieDollScream"), Item.position); // explosion sound
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ConnieDollScream"), Item.position); // explosion sound
                 Projectile.NewProjectile(
                     Item.GetSource_FromThis(),
                     Item.Center,

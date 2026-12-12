@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -9,7 +7,7 @@ using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class ContainedRiftBiomeProjectile : ModProjectile
     {
@@ -32,7 +30,7 @@ namespace DestroyerTest.Content.Projectiles
         public bool InRange = false;
 
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/ElectricLoop1")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/ElectricLoop1")
         {
             MaxInstances = 0,
             IsLooped = true,

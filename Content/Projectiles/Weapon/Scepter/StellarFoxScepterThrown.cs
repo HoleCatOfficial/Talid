@@ -1,8 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Common;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria.ID;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class StellarFoxScepterThrown : ThrownScepter
     {

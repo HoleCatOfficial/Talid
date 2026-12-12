@@ -1,6 +1,4 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Gores;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
@@ -10,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
+namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
 {
     public class BloomTurret : ModProjectile
     {
@@ -99,7 +97,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NightmareRoseBoss
 
     public class BloomTurret2 : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/Boss/NightmareRoseBoss/BloomTurret";
+        public override string Texture => "Talid/Content/Projectiles/Boss/NightmareRoseBoss/BloomTurret";
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.DrawScreenCheckFluff[Type] = 16 * 500;

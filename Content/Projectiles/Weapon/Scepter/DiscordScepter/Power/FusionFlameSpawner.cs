@@ -1,9 +1,8 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter.DiscordScepter.Power
+namespace Talid.Content.Projectiles.Weapon.Scepter.DiscordScepter.Power
 {
 
     public class FusionFlameSpawner : ModProjectile

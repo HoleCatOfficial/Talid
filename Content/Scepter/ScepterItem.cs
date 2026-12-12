@@ -1,13 +1,11 @@
 using System;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Scepter;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Scepter
+namespace Talid.Content.Scepter
 {
     /// <summary>
     /// All scepter items derive from this class. Certain properties such as projectiles and values can be modified, but other things like the use time will usually be universal. If a value is not overriden, it will use the one for the Enchanted Scepter.

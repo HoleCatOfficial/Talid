@@ -1,7 +1,6 @@
-using DestroyerTest.Content.Resources;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Achievement
+namespace Talid.Content.Achievement
 {
     public class LivingShadowObtain : ModAchievement
     {

@@ -1,11 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Rarity.Scepter;
 using Terraria;
 using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips.AetherianSet
+namespace Talid.Content.Equips.AetherianSet
 {
     [AutoloadEquip(EquipType.Body)]
     public class AetherianRegalia : ModItem

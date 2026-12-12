@@ -1,5 +1,4 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
@@ -9,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.player.Accessory
+namespace Talid.Content.Projectiles.player.Accessory
 {
     public class DeteriorateBurst : ModProjectile
     {
@@ -60,7 +59,7 @@ namespace DestroyerTest.Content.Projectiles.player.Accessory
             return Projectile.ManualCanHitFriendly(target);
         }
 
-        public SoundStyle Burst = new SoundStyle("DestroyerTest/Assets/Audio/DeteriorateBurst") { PitchVariance = 0.2f, Pitch = -0.4f };
+        public SoundStyle Burst = new SoundStyle("Talid/Assets/Audio/DeteriorateBurst") { PitchVariance = 0.2f, Pitch = -0.4f };
 
 
         private void AnimateProjectile()

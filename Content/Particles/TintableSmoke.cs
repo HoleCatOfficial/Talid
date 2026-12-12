@@ -9,7 +9,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class TintableSmoke : BaseParticle<TintableSmoke>
     {
@@ -26,7 +26,7 @@ namespace DestroyerTest.Content.Particles
         int variant = 0;
 
         public bool Flat = false;
-        Asset<Texture2D> Tex => Flat ? ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/TintableSmokeFlat") : ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/TintableSmoke");
+        Asset<Texture2D> Tex => Flat ? ModContent.Request<Texture2D>("Talid/Content/Particles/TintableSmokeFlat") : ModContent.Request<Texture2D>("Talid/Content/Particles/TintableSmoke");
         BlendState internalBlending = BlendState.AlphaBlend;
 
         public void Create(Vector2 Position, Vector2 Velocity, Color Color, float Opcaity, float Scale, int LifeTime, PixelLayer Layer, bool Flat = false)

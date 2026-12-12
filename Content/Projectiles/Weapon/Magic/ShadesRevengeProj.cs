@@ -1,7 +1,5 @@
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -12,7 +10,7 @@ using Terraria.ID;
 using Terraria.ModLoader;
 
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class ShadesRevengeProj : ModProjectile
     {
@@ -118,14 +116,14 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
         public int Leeway = 15;
 
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/TenebrisLoop")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/TenebrisLoop")
         {
             MaxInstances = 0,
             IsLooped = true,
             PauseBehavior = PauseBehavior.PauseWithGame
         };
 
-        public SoundStyle Killed = new SoundStyle("DestroyerTest/Assets/Audio/TenebrisTesticleKill")
+        public SoundStyle Killed = new SoundStyle("Talid/Assets/Audio/TenebrisTesticleKill")
         {
             MaxInstances = 0,
             PitchVariance = 0.5f

@@ -1,16 +1,16 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Buffs;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Buffs;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class CursedHammerBolt : ModProjectile, IHomingProjectile
     {
@@ -61,7 +61,6 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
             SpriteBatch spriteBatch = Main.spriteBatch;
             Texture2D projectileTexture = TextureAssets.Projectile[Projectile.type].Value;
-            DTUtils Utility = new DTUtils();
 
             for (int i = 0; i < Projectile.oldPos.Length; i++)
             {

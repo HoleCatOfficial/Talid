@@ -1,11 +1,9 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class ShadesRevengeExplosion : ModProjectile
     {

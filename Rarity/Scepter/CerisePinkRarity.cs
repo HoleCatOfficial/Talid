@@ -1,7 +1,7 @@
 using Microsoft.Xna.Framework;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Rarity.Scepter
+namespace Talid.Rarity.Scepter
 {
     /// <summary>
     /// The fourth rarity, spanning from Plantera to the Lunar Event.

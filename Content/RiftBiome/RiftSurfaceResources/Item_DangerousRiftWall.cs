@@ -1,9 +1,8 @@
-using DestroyerTest.Content.Resources;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftBiome.RiftSurfaceResources
+namespace Talid.Content.RiftBiome.RiftSurfaceResources
 {
     public class Item_DangerousRiftWall : ModItem
     {
@@ -23,10 +22,7 @@ namespace DestroyerTest.Content.RiftBiome.RiftSurfaceResources
         // Please see Content/ExampleRecipes.cs for a detailed explanation of recipe creation.
         public override void AddRecipes()
         {
-            CreateRecipe(4)
-                .AddIngredient<Living_Shadow>(1)
-                .AddTile(TileID.Blendomatic)
-                .Register();
+
         }
     }
 }

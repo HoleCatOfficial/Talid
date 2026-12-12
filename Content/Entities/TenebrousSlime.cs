@@ -1,6 +1,4 @@
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
@@ -10,7 +8,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
 
     public class TenebrousSlime : ModNPC
@@ -69,7 +67,7 @@ namespace DestroyerTest.Content.Entities
         {
             NPC.width = 74;
             NPC.height = 52;
-            NPC.aiStyle = DestroyerTestMod.EternityIsActive ? -1 : NPCAIStyleID.Slime;
+            NPC.aiStyle = TalidMod.EternityIsActive ? -1 : NPCAIStyleID.Slime;
             NPC.damage = 15;
             NPC.defense = 12;
             NPC.lifeMax = 300;
@@ -113,7 +111,7 @@ namespace DestroyerTest.Content.Entities
             Main.EntitySpriteDraw(Tex, NPC.Center - Main.screenPosition, NPC.frame, drawColor * NPC.Opacity, NPC.rotation, new Vector2(NPC.frame.Width / 2, NPC.frame.Height / 2), new Vector2(NPC.scale * XScale, NPC.scale * YScale), SpriteEffects.None);
 
             Line Warn = new(NPC.Center, NPC.Center + new Vector2(0, 1300));
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
                 if (NPC.ai[0] > 120 && NPC.ai[0] < 135)
                 {
@@ -128,7 +126,7 @@ namespace DestroyerTest.Content.Entities
         int CurrentFrame = 0;
         public override void FindFrame(int frameHeight)
         {
-            if (!DestroyerTestMod.EternityIsActive)
+            if (!TalidMod.EternityIsActive)
             {
                 base.FindFrame(frameHeight);
                 return;
@@ -164,7 +162,7 @@ namespace DestroyerTest.Content.Entities
             NPC.TargetClosest();
             Player target = Main.player[NPC.target];
 
-            if (DestroyerTestMod.EternityIsActive)
+            if (TalidMod.EternityIsActive)
             {
 
                 Color c = Color.White;

@@ -1,4 +1,3 @@
-using DestroyerTest.Content.Tiles.RoseGarden.Walls;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -6,7 +5,7 @@ using Terraria.Graphics.Capture;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class RoseGardenUnderground : ModBiome
     {
@@ -26,13 +25,13 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
         public override void OnEnter(Player player)
         {
             //Main.NewText("IMPORTANT: The Song Used here is a placeholder. 'I, Am the First Flower' from Desolo Zantas's 'Omniphobia'. I claim no ownership of this track. It will be replaced in due time.");
-            SoundStyle Entry = new SoundStyle("DestroyerTest/Assets/Audio/EnterRoseGarden") with { PitchVariance = 0.5f, MaxInstances = 0 };
+            SoundStyle Entry = new SoundStyle("Talid/Assets/Audio/EnterRoseGarden") with { PitchVariance = 0.5f, MaxInstances = 0 };
             SoundEngine.PlaySound(Entry);
         }
 
         public override void OnLeave(Player player)
         {
-            SoundStyle Exit = new SoundStyle("DestroyerTest/Assets/Audio/ExitRoseGarden") with { PitchVariance = 0.5f, MaxInstances = 0 };
+            SoundStyle Exit = new SoundStyle("Talid/Assets/Audio/ExitRoseGarden") with { PitchVariance = 0.5f, MaxInstances = 0 };
             SoundEngine.PlaySound(Exit);
         }
 

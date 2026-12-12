@@ -1,15 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
+﻿using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -17,7 +13,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class DreadCarverPhantom : ModProjectile, IHomingProjectile
     {
@@ -76,7 +72,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
                     Vector2 origin = new Vector2(tex.Width / 2f, frameHeight / 2f);
 
-                    float opacity = ((float)i / (float)FlashInfo.Count);
+                    float opacity = (i / (float)FlashInfo.Count);
 
                     Main.EntitySpriteDraw(tex, pos - Main.screenPosition, frameRect, Color.White with { A = 0 } * opacity, rot, origin, Projectile.scale, SpriteEffects.None);
                 }
@@ -130,7 +126,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
             if (Timer < 30)
             {
-                Projectile.Opacity = MathHelper.Lerp(0f, 1f, (float)Timer / 30f);
+                Projectile.Opacity = MathHelper.Lerp(0f, 1f, Timer / 30f);
             }
 
             if (Timer < 45 || Projectile.timeLeft < 90)
@@ -148,7 +144,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         {
             SoundEngine.PlaySound(new SoundStyle(DTAssetLib.AudioPath + "/TPHit") with { Pitch = 0f, PitchVariance = 0.5f, MaxInstances = 0, Volume = 0.5f }, Projectile.Center);
             //SoundEngine.PlaySound(new SoundStyle(DTAssetLib.AudioPath + "/DPKill") with { Pitch = -0.5f, PitchVariance = 0.2f, MaxInstances = 0, Volume = 0.2f }, Projectile.Center);
-       
+
             for (int i = 0; i < 12; i++)
             {
                 HeatseekerSilohSpark spark = new();

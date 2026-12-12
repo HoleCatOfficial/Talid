@@ -1,7 +1,5 @@
 using System;
 using System.Collections.Generic;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +8,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class RiftBolt : ModProjectile
     {
@@ -175,7 +173,7 @@ namespace DestroyerTest.Content.Projectiles
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/MagnetOrbBreak") with { PitchVariance = 0.5f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/MagnetOrbBreak") with { PitchVariance = 0.5f, MaxInstances = 0 }, Projectile.Center);
             for (int i = 0; i < 5; i++)
             {
                 Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.FireworksRGB, Main.rand.NextVector2Circular(120, 120));

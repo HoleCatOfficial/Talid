@@ -1,13 +1,11 @@
-﻿using DestroyerTest.Common;
-
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
+namespace Talid.Content.Projectiles.AmmoProjectiles
 {
     public class BlitzCrystalBullet : ModProjectile
     {

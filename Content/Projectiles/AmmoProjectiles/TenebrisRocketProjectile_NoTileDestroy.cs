@@ -1,8 +1,5 @@
 using System;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using ReLogic.Utilities;
@@ -13,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
+namespace Talid.Content.Projectiles.AmmoProjectiles
 {
     public class TenebrisRocketProjectile_NoTileDestroy : ModProjectile
     {
@@ -199,7 +196,7 @@ namespace DestroyerTest.Content.Projectiles.AmmoProjectiles
             // and Projectile.HurtPlayer methods can be used directly if needed for a projectile not using ProjectileID.Sets.Explosive
 
             // Play an exploding sound.
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Impacts/IceImpact", 3), Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Impacts/IceImpact", 3), Projectile.Center);
 
             // Resize the projectile again so the explosion dust and gore spawn from the middle.
             // Rocket I: 22, Rocket III: 80, Mini Nuke Rocket: 50

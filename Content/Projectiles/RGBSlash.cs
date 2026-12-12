@@ -1,14 +1,14 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Content.Buffs;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles
+namespace Talid.Content.Projectiles
 {
     public class RGBSlash : LinearSlash
     {
-        public override string Texture => "DestroyerTest/Content/Extras/144Slash";
+        public override string Texture => "Talid/Content/Extras/144Slash";
         public override void SetDefaults()
         {
             base.SetDefaults();

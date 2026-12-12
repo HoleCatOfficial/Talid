@@ -1,11 +1,8 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
-
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor
+namespace Talid.Content.Projectiles.Boss.NodeBoss.Ichor
 {
     public class BloodCloud : ModProjectile
     {

@@ -4,7 +4,7 @@ using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.GameContent.ItemDropRules;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public abstract class PityDropRule : IItemDropRule
     {

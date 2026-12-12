@@ -1,5 +1,4 @@
 ﻿using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -7,7 +6,7 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed
+namespace Talid.Content.Projectiles.Boss.NodeBoss.Blessed
 {
     public class BlessedNodeDeathProjectile : ModProjectile
     {
@@ -35,7 +34,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasers"), Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasers"), Projectile.Center);
             LaserBurstCol = Opus.RadialSpreadProjectile(ModContent.ProjectileType<BlessedLaser>(), 6, Projectile.Center, 80, 1, 0.005f, offset: LaserRotOffset);
         }
 
@@ -44,7 +43,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.NodeBoss.Blessed
         {
             if (!Sound1)
             {
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/BlessedNodeLasersCharge"), Projectile.Center);
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/BlessedNodeLasersCharge"), Projectile.Center);
                 Sound1 = true;
             }
             LaserRotOffset += 0.03f;

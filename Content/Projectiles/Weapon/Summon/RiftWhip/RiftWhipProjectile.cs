@@ -2,10 +2,6 @@
 using System;
 using System.Collections.Generic;
 using BreadLibrary.Common.Whip;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Buffs.Whip;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -16,7 +12,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Summon.RiftWhip
+namespace Talid.Content.Projectiles.Weapon.Summon.RiftWhip
 {
     public class RiftWhipProjectile : BaseWhipProjectile
     {
@@ -109,7 +105,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Summon.RiftWhip
             return x;
         }
 
-        public string Path = "DestroyerTest/Content/Projectiles/Weapon/Summon/RiftWhip";
+        public string Path = "Talid/Content/Projectiles/Weapon/Summon/RiftWhip";
         protected override void DrawOverPrimitive(List<Vector2> points)
         {
             // _Head_y = (int)(5 * Math.Abs(MathF.Sin(Main.GlobalTimeWrappedHourly)));

@@ -1,23 +1,16 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
-using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Particles.Stellar;
+﻿using BreadLibrary.Core.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
-using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Magic
+namespace Talid.Content.Projectiles.Weapon.Magic
 {
     public class SpectralCharge1 : ModProjectile, IHomingProjectile
     {
@@ -63,7 +56,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
 
             SpriteBatch spriteBatch = Main.spriteBatch;
 
-           
+
 
             return false;
         }
@@ -77,9 +70,9 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Magic
         {
             Projectile.ai[0]++;
 
-            
-           
-            
+
+
+
 
             //Dust.NewDustPerfect(Projectile.Center, DustID.HallowSpray, Vector2.Zero);
             if (Projectile.ai[0] % 3 == 0)

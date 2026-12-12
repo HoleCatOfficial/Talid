@@ -1,13 +1,13 @@
 ﻿using System.IO;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Interfaces;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
+using Talid.Common;
+using Talid.Common.Interfaces;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.DataStructures;
@@ -15,7 +15,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
+namespace Talid.Content.Projectiles.Weapon.Thrower
 {
     public class ElementalFenzimThrown : ModProjectile, IHomingProjectile
     {
@@ -37,7 +37,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Thrower
 
         private bool returning = false;
         private int flightTime = 0;
-        private int soundCooldown = 0; // Initialize a cooldown timer
+        private int soundCooldown = 0;
         private SoundStyle Woosh = DTAssetLib.SwordSounds.QuickSwing with { Pitch = -0.7f, PitchVariance = 0.7f, MaxInstances = 0, Volume = 0.4f };
         private SoundStyle TileHit = DTAssetLib.Charge.Anvil;
 

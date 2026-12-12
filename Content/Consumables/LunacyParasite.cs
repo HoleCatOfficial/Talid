@@ -1,12 +1,11 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Talid.Common;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 using Terraria.ModLoader.IO;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class LunacyParasite : OneTimeConsumable
     {
@@ -81,7 +80,7 @@ namespace DestroyerTest.Content.Consumables
 
         public override bool IsEnabled()
         {
-            
+
             if (!Main.gameMenu)
             {
                 return Main.LocalPlayer.GetModPlayer<LunacySlotPlayer>().HasSlot;

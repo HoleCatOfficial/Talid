@@ -1,10 +1,9 @@
-﻿using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using Terraria;
+﻿using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.ThrowerItems
+namespace Talid.Content.ThrowerItems
 {
     public class P_Noctis : ModItem
     {
@@ -17,7 +16,7 @@ namespace DestroyerTest.Content.ThrowerItems
             Item.useStyle = ItemUseStyleID.Swing;
             Item.useAnimation = 30;
             Item.useTime = 30;
-            Item.UseSound = new SoundStyle($"DestroyerTest/Assets/Audio/P_Noctis_Throw") { Volume = 0.6f, Pitch = 0.0f, PitchVariance = 0.2f };
+            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/P_Noctis_Throw") { Volume = 0.6f, Pitch = 0.0f, PitchVariance = 0.2f };
             Item.autoReuse = true;
             Item.reuseDelay = 120;
             Item.consumable = false;

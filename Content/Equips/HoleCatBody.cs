@@ -1,9 +1,7 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Rarity;
-using Terraria;
+﻿using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Body)]
     public class HoleCatBody : ModItem
@@ -20,6 +18,12 @@ namespace DestroyerTest.Content.Equips
             Item.value = Item.sellPrice(gold: 1);
             Item.rare = ModContent.RarityType<DevRarity>();
             Item.defense = 55;
+        }
+
+        public override void UpdateEquip(Player player)
+        {
+            player.moveSpeed += 0.21f;
+            player.maxMinions += 2;
         }
     }
 }

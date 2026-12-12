@@ -1,5 +1,3 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Entities;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +8,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.EntitiesProjectiles
+namespace Talid.Content.Projectiles.EntitiesProjectiles
 {
     public class ScholarShield : ModProjectile
     {
@@ -29,10 +27,10 @@ namespace DestroyerTest.Content.Projectiles.EntitiesProjectiles
             Projectile.tileCollide = false;
             Projectile.ignoreWater = true;
         }
-        public SoundStyle Deflect = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldHit", 3) with { PitchVariance = 0.3f };
-        public SoundStyle Spawn = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldActivate", 3) with { PitchVariance = 0.3f };
+        public SoundStyle Deflect = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldHit", 3) with { PitchVariance = 0.3f };
+        public SoundStyle Spawn = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldActivate", 3) with { PitchVariance = 0.3f };
 
-        private Asset<Texture2D> ShieldTex = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/BloomRingSharp_FullScale");
+        private Asset<Texture2D> ShieldTex = ModContent.Request<Texture2D>("Talid/Content/Particles/BloomRingSharp_FullScale");
         public override void PostDraw(Color lightColor)
         {
             SpriteBatch sb = Main.spriteBatch;

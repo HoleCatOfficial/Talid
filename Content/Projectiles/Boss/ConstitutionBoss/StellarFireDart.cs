@@ -1,7 +1,4 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles.Stellar;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib.Content.Helpers;
@@ -11,7 +8,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
+namespace Talid.Content.Projectiles.Boss.ConstitutionBoss
 {
     public class StellarFireDart : ModProjectile
     {
@@ -35,7 +32,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.ConstitutionBoss
             Projectile.tileCollide = false;
         }
 
-        public SoundStyle kill = new SoundStyle($"DestroyerTest/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) with
+        public SoundStyle kill = new SoundStyle($"Talid/Assets/Audio/StellarBow/StellarBowArrowImpact", 4) with
         {
             PitchVariance = 0.2f,
             MaxInstances = 0

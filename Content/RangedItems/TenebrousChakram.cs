@@ -1,16 +1,12 @@
 using System;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Microsoft.Xna.Framework;
 using Terraria;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 
 
-namespace DestroyerTest.Content.RangedItems
+namespace Talid.Content.RangedItems
 {
     public class TenebrousChakram : ModItem
     {

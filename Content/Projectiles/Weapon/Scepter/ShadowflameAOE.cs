@@ -1,5 +1,4 @@
 using System;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -10,7 +9,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class ShadowflameAOE : ModProjectile
     {
@@ -43,7 +42,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
         }
 
         SlotId LoopSlot;
-        public SoundStyle Loop = new SoundStyle("DestroyerTest/Assets/Audio/AuraLoop/ShadowflameAuraLoop")
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/ShadowflameAuraLoop")
         {
             MaxInstances = 0,
             IsLooped = true,

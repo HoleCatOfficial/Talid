@@ -1,19 +1,14 @@
 ﻿
 using CalamityEntropy.Content.Items;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.Weapon.Melee;
-using DestroyerTest.Content.Projectiles.Weapon.Melee.Flail;
-using DestroyerTest.Content.Remnants;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.SummonItems;
-using Microsoft.Xna.Framework;
+using Talid.Common;
+using Talid.Content.Projectiles.Weapon.Melee;
+using Talid.Content.Resources;
 using Terraria;
 using Terraria.Audio;
-using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.MeleeWeapons
+namespace Talid.Content.MeleeWeapons
 {
 
     [JITWhenModsEnabled(DTCrossMod.CallOfVoidName)]
@@ -22,9 +17,9 @@ namespace DestroyerTest.Content.MeleeWeapons
     {
         public override void SetStaticDefaults()
         {
-           
+
         }
-   
+
         public override void SetDefaults()
         {
             Item.width = 142;
@@ -44,7 +39,7 @@ namespace DestroyerTest.Content.MeleeWeapons
             Item.noUseGraphic = true;
             Item.shoot = ModContent.ProjectileType<DreadCarverProjectile>();
             Item.UseSound = new SoundStyle(DTAssetLib.AudioPath + "/Afterslash") with { Pitch = 0.6f, PitchVariance = 0.4f, MaxInstances = 0 };
-            
+
         }
 
         public override bool MeleePrefix()

@@ -1,18 +1,17 @@
 
 using System;
-using DestroyerTest.Common;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class HoleCatHookJab : ModProjectile
     {
         // Define the range of the Spear Projectile. These are overridable properties, in case you'll want to make a class inheriting from this one.
-        public SoundStyle Jab = new SoundStyle("DestroyerTest/Assets/Audio/SwordSounds/QuickSwing", 4) with { MaxInstances = 0 };
+        public SoundStyle Jab = new SoundStyle("Talid/Assets/Audio/SwordSounds/QuickSwing", 4) with { MaxInstances = 0 };
         protected virtual float HoldoutRangeMin => 24f;
         protected virtual float HoldoutRangeMax => 600f;
 
@@ -119,7 +118,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
                 hook.jabHitCount++;
                 if (hook.jabHitCount % 10 == 0)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatHookFreeze"));
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatHookFreeze"));
                     target.AddBuff(ModContent.BuffType<MobilityHex>(), 120);
                 }
             }

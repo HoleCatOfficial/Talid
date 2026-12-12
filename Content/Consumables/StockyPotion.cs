@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Resources;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class StockyPotion : ModItem
     {
@@ -47,7 +45,7 @@ namespace DestroyerTest.Content.Consumables
                 .AddTile(TileID.Bottles)
                 .Register();
 
-        
+
         }
     }
 }

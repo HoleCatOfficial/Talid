@@ -1,5 +1,4 @@
-﻿using DestroyerTest.Content.MeleeWeapons;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.Enums;
@@ -8,7 +7,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden
+namespace Talid.Content.Tiles.RoseGarden
 {
     public class NeglectedRegardsDisplay : ModTile
     {
@@ -30,7 +29,7 @@ namespace DestroyerTest.Content.Tiles.RoseGarden
             TileObjectData.addTile(Type);
 
 
-            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.DestroyerTest.Garden.FlowerPaperSwordMap"));
+            AddMapEntry(new Color(83, 80, 100), Language.GetText("Mods.Talid.Garden.FlowerPaperSwordMap"));
 
             DustType = DustID.WoodFurniture;
         }

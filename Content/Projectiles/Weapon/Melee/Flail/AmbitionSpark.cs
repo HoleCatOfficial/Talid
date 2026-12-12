@@ -1,8 +1,5 @@
 using System.Collections.Generic;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -12,7 +9,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
+namespace Talid.Content.Projectiles.Weapon.Melee.Flail
 {
     public class AmbitionSpark : ModProjectile
     {
@@ -138,7 +135,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee.Flail
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/StarShot") { MaxInstances = 0, PitchVariance = 0.2f }, Projectile.Center);
 
             Opus.RadialSpreadDustRandom(ModContent.DustType<ColorableNeonDust>(), 10, Projectile.Center, 0, Color.White, 2f, 2f);
         }

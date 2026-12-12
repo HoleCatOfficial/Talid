@@ -1,13 +1,10 @@
-﻿using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class WispStaff : ModItem
     {
@@ -50,6 +47,15 @@ namespace DestroyerTest.Content.SummonItems
         {
             player.AddBuff(Item.buffType, 120);
             return true;
+        }
+
+        public override void AddRecipes()
+        {
+            CreateRecipe()
+                .AddIngredient<LifeEcho>(10)
+                .AddIngredient(ItemID.Wood, 3)
+                .AddTile(TileID.WorkBenches)
+                .Register();
         }
     }
 }

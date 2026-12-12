@@ -1,9 +1,9 @@
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Projectiles.ParentClasses;
+using Talid.Content.Dusts;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Scepter
+namespace Talid.Content.Projectiles.Weapon.Scepter
 {
     public class PrismaticScepterThrown : ThrownScepter
     {

@@ -1,26 +1,20 @@
 ﻿using System;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.ScreenShake;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.MeleeWeapons.Flails;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Weapon.Thrower;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
-using OpusLib.Content.Helpers;
 using ReLogic.Content;
+using Talid.Common;
+using Talid.Content.Particles;
 using Terraria;
 using Terraria.Audio;
 using Terraria.GameContent;
-using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     /*
     __/\\\________/\\\______/\\\_        
@@ -69,7 +63,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
             Main.EntitySpriteDraw(DTAssetLib.ShineFlare.Value, ShinePT - Main.screenPosition, null, Color.CornflowerBlue with { A = 0 } * 0.7f * BackOpacity, 0f, DTAssetLib.ShineFlare.Value.Size() / 2, Opus.Sine(0.5f, 0.2f, 0.8f) * Projectile.scale * BackScale, SpriteEffects.None);
 
-            Main.EntitySpriteDraw(Outline.Value, Projectile.Center - Main.screenPosition, null, Color.CornflowerBlue with { A = 0 } * 0.3f * BackOpacity, Projectile.rotation + offset, Outline.Value.Size() / 2, Projectile.scale * 1.1f  * BackScale, fx);
+            Main.EntitySpriteDraw(Outline.Value, Projectile.Center - Main.screenPosition, null, Color.CornflowerBlue with { A = 0 } * 0.3f * BackOpacity, Projectile.rotation + offset, Outline.Value.Size() / 2, Projectile.scale * 1.1f * BackScale, fx);
             Main.EntitySpriteDraw(Outline.Value, Projectile.Center - Main.screenPosition, null, Color.CornflowerBlue with { A = 0 } * BackOpacity, Projectile.rotation + offset, Outline.Value.Size() / 2, Projectile.scale * BackScale, fx);
 
             Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, Color.White) with { effect = fx, rotation = Projectile.rotation + offset });
@@ -107,7 +101,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             float MaxDist = 65f * Owner.GetAdjustedItemScale(Owner.HeldItem);
 
             //See Corona Breaker's projectile for the original implementation of this.
-            float Prog = Projectile.ai[2] / (float)Owner.itemTimeMax;
+            float Prog = Projectile.ai[2] / Owner.itemTimeMax;
 
             float x = MathHelper.Lerp(8f * Owner.GetAdjustedItemScale(Owner.HeldItem), MaxDist, Utilities.Convert01To010(Prog));
 
@@ -127,7 +121,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
             Rectangle dustRect = Utils.CenteredRectangle(Owner.MountedCenter + offset.RotatedBy(angle) * 2f, new Vector2(16f * Projectile.scale));
 
-            Vector2 dustVelocity = new Vector2(-0.5f, -2f).RotatedBy(MathHelper.Lerp(0f, MathHelper.TwoPi, Prog));
+            Vector2 dustVelocity = new Vector2(-0.5f, -2f).RotatedBy(MathHelper.Lerp(0f, MathHelper.TwoPi * Owner.direction, Prog));
 
             Spark spark = new();
             spark.PrepareSpark(Main.rand.NextVector2FromRectangle(dustRect), dustVelocity, dustVelocity.ToRotation() + MathHelper.PiOver2, Color.CornflowerBlue, 0.4f, false, 30, SparkDrawMode.Additive, 2f);
@@ -171,7 +165,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             {
                 return true;
             }
-          
+
             return false;
         }
 

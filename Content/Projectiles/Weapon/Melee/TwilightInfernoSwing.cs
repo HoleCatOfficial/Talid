@@ -1,17 +1,17 @@
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Projectiles.ParentClasses;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using Talid.Common;
+using Talid.Content.Dusts;
+using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
     public class TwilightInfernoSwing : BaseBroadswordProjectile
@@ -22,18 +22,21 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
             base.SetDefaults();
             Projectile.width = 120;
             Projectile.height = 120;
-            SweepColor = Color.DarkMagenta;
+            UsesDefaultSweepFX = true;
+            UsesFireSweepFX = true;
+            SweepHighlightColor = Color.Magenta; 
+            SweepColor = Color.Indigo;
             SwingSpeed = 0.2f;
 
             Glowmask = ModContent.Request<Texture2D>($"{Texture}_Glow");
         }
 
-        public override SoundStyle Swing => DTAssetLib.SwordSounds.HellSword;
+        public override SoundStyle Swing => DTAssetLib.SwordSounds.StandardSwing with { PitchVariance = 0.2f, Pitch = -0.3f };
 
         public override void HitNPCEffects(NPC npc, NPC.HitInfo hit, int damageDone)
         {
             npc.AddBuff(BuffID.ShadowFlame, 300);
-            SoundEngine.PlaySound(DTAssetLib.SwordSounds.LightGoreCut with { MaxInstances = 0, PitchVariance = 0.4f }, npc.Center);
+            SoundEngine.PlaySound(DTAssetLib.IdriGreatswordSlice(ChildSafety.Disabled) with { MaxInstances = 0, PitchVariance = 0.4f }, npc.Center);
             if (hit.Crit)
             {
                 Projectile.NewProjectile(Projectile.GetSource_OnHit(npc), npc.Center, Vector2.Zero, ModContent.ProjectileType<ShadowExplosion>(), Projectile.damage, 10, Owner.whoAmI);
@@ -42,29 +45,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         private void DrawSweepFX2()
         {
-            Player player = Main.player[Projectile.owner];
-            var Tex = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3").Value;
-            var TexH = ModContent.Request<Texture2D>("DestroyerTest/Content/Extras/CircularSlash3Highlight").Value;
-            float TexBasedMod = (Projectile.Size.Length() * 0.015f);
-            float rOffset = 0f;
-
-            SpriteEffects FX = SpriteEffects.None;
-
-            if (LastSwing == 1)
-            {
-                FX = SpriteEffects.FlipHorizontally;
-                rOffset = MathHelper.PiOver2;
-            }
-            else
-            {
-                FX = SpriteEffects.None;
-                rOffset = 0f;
-            }
-
-            Opus.StartSpriteBatchWithBlending(Main.spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
-            Main.EntitySpriteDraw(Tex, player.MountedCenter - Main.screenPosition, null, Color.DarkMagenta * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (AdjustedScale * TexBasedMod), FX);
-            Main.EntitySpriteDraw(TexH, player.MountedCenter - Main.screenPosition, null, Color.White * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (AdjustedScale * TexBasedMod), FX);
-            Opus.ReturnToDefaultDrawing(Main.spriteBatch);
+           
         }
         public override void DrawUnderBlade()
         {

@@ -1,7 +1,7 @@
 ﻿using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs.Whip
+namespace Talid.Content.Buffs.Whip
 {
     public class RiftWhipTagBuff : ModBuff
     {

@@ -1,6 +1,6 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class Invert
     {

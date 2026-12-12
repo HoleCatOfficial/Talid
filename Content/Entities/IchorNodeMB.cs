@@ -3,21 +3,6 @@ using System;
 using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.DropRules;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.BossBar;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Equips;
-using DestroyerTest.Content.Equips.ScepterAccessories;
-using DestroyerTest.Content.MeleeWeapons;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles.Boss.NodeBoss.Ichor;
-using DestroyerTest.Content.Projectiles.Boss.WyvernCorpseBoss;
-using DestroyerTest.Content.RangedItems;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tools;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -32,13 +17,13 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
 
     [AutoloadBossHead]
     public class IchorNodeMB : ModNPC
     {
-        public override string BossHeadTexture => "DestroyerTest/Content/Entities/IchorNode_Head_Boss";
+        public override string BossHeadTexture => "Talid/Content/Entities/IchorNode_Head_Boss";
         public override void SetStaticDefaults()
         {
             NPCID.Sets.CanHitPastShimmer[Type] = true;
@@ -63,8 +48,8 @@ namespace DestroyerTest.Content.Entities
             NPC.damage = 25;
             NPC.defense = 25;
             NPC.lifeMax = 45000;
-            NPC.HitSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeHit");
-            NPC.DeathSound = new SoundStyle("DestroyerTest/Assets/Audio/NodeExplode");
+            NPC.HitSound = new SoundStyle("Talid/Assets/Audio/NodeHit");
+            NPC.DeathSound = new SoundStyle("Talid/Assets/Audio/NodeExplode");
             NPC.noGravity = true;
             NPC.lavaImmune = true;
             NPC.noTileCollide = true;
@@ -259,9 +244,9 @@ namespace DestroyerTest.Content.Entities
 
         public bool Flag2 = false;
         public bool Flag3 = false;
-        public SoundStyle SlamWarn = new SoundStyle("DestroyerTest/Assets/Audio/ChimeIn") with { MaxInstances = 0, PitchVariance = 1 };
-        public SoundStyle Spiralwarn = new SoundStyle("DestroyerTest/Assets/Audio/RailGunCharge") with { MaxInstances = 0 };
-        public SoundStyle GroundImpact = new SoundStyle("DestroyerTest/Assets/Audio/TenebrisTesticleKill") with { MaxInstances = 0, PitchVariance = 0.5f };
+        public SoundStyle SlamWarn = new SoundStyle("Talid/Assets/Audio/ChimeIn") with { MaxInstances = 0, PitchVariance = 1 };
+        public SoundStyle Spiralwarn = new SoundStyle("Talid/Assets/Audio/RailGunCharge") with { MaxInstances = 0 };
+        public SoundStyle GroundImpact = new SoundStyle("Talid/Assets/Audio/TenebrisTesticleKill") with { MaxInstances = 0, PitchVariance = 0.5f };
         public int DespawnTimer = 60;
 
         public override void AI()
@@ -416,7 +401,7 @@ namespace DestroyerTest.Content.Entities
                     {
 
 
-                        if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && InternalTimer < SpikeTime)
+                        if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && InternalTimer < SpikeTime)
                         {
                             NPC.velocity *= 0;
                             SpikeOffsetEternity += 0.08f;
@@ -479,7 +464,7 @@ namespace DestroyerTest.Content.Entities
                     {
                         KeepToPlayer(player.Center + new Vector2(0, -200));
 
-                        if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                        if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                         {
                             if (InternalTimer % 120 == 0)
                             {
@@ -642,7 +627,7 @@ namespace DestroyerTest.Content.Entities
 
                 SoundEngine.PlaySound(DTAssetLib.Impacts.DarkMagicImpact);
 
-                if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+                if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
                 {
                     Opus.RadialSpreadProjectile(ModContent.ProjectileType<FleshBomb>(), 10, NPC.Center, 12, 2, 9, offset: 0);
                 }
@@ -668,7 +653,7 @@ namespace DestroyerTest.Content.Entities
 
             if (InternalTimer % 120 == 0 && InternalTimer < MineTime)
             {
-                if (!DestroyerTestMod.EternityIsActive && !DestroyerTestMod.DeathIsActive)
+                if (!TalidMod.EternityIsActive && !TalidMod.DeathIsActive)
                 {
                     for (int q = 0; q < 6; q++)
                     {
@@ -742,7 +727,7 @@ namespace DestroyerTest.Content.Entities
                 Glow2.Initialize(NPC.Bottom, new Vector2(-3f, 0f), ColorLib.Ichor, 1f);
                 ParticleEngine.BehindProjectiles.Add(Glow2);
 
-                if ((DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive) && InternalTimer % 4 == 0)
+                if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && InternalTimer % 4 == 0)
                 {
                     Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(15f, 0f), ModContent.ProjectileType<IchorNodeCrystal2>(), 16, 2);
                     Projectile.NewProjectile(NPC.GetSource_FromAI(), NPC.Center, new Vector2(-15f, 0f), ModContent.ProjectileType<IchorNodeCrystal2>(), 16, 2);
@@ -854,7 +839,7 @@ namespace DestroyerTest.Content.Entities
                 Projectile.NewProjectile(Entity.GetSource_FromThis(), NPC.Center, velo, ProjectileID.GoldenShowerHostile, 15, 4);
             }
 
-            if (DestroyerTestMod.EternityIsActive || DestroyerTestMod.DeathIsActive)
+            if (TalidMod.EternityIsActive || TalidMod.DeathIsActive)
             {
                 //Opus.RadialSpreadProjectile(ModContent.ProjectileType<CrimsonSpike>(), 10, NPC.Center, 12, 2, 30, offset: 0);
             }

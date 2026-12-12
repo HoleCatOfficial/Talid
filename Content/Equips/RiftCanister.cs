@@ -1,7 +1,5 @@
 
 using System.Linq;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Projectiles.player.Accessory;
 using Microsoft.Xna.Framework;
 using OpusLib;
 using Terraria;
@@ -9,7 +7,7 @@ using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class RiftCanister : ModItem
     {

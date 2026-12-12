@@ -1,11 +1,10 @@
-﻿using DestroyerTest.Content.Projectiles;
-using OpusLib;
+﻿using OpusLib;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class MoltenEmblem : ModItem
     {

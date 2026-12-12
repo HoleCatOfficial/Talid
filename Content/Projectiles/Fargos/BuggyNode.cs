@@ -1,13 +1,11 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Fargos.EternityDrops;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Fargos
+namespace Talid.Content.Projectiles.Fargos
 {
     public class BuggyNode : ModProjectile
     {

@@ -1,9 +1,7 @@
-
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     // The AutoloadEquip attribute automatically attaches an equip texture to this item.
     // Providing the EquipType.Head value here will result in TML expecting a X_Head.png file to be placed next to the item's main texture.
@@ -13,12 +11,7 @@ namespace DestroyerTest.Content.Equips
 
         public override void SetDefaults()
         {
-            Item.width = 36; // Width of the item
-            Item.height = 32; // Height of the item
-            Item.value = Item.sellPrice(gold: 70); // How many coins the item is worth
-            Item.rare = ModContent.RarityType<ContenderRarity>(); // The rarity of the item
-            Item.defense = 60; // The amount of defense the item will give when equipped
-            Item.vanity = true;
+      
         }
 
         // IsArmorSet determines what armor pieces are needed for the setbonus to take effect

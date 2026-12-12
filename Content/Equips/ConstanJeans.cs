@@ -1,11 +1,8 @@
-
-using DestroyerTest.Common;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Legs)]
     public class ConstanJeans : ModItem

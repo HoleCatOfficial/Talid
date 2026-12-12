@@ -1,9 +1,7 @@
-using DestroyerTest.Content.Projectiles.Weapon.Summon.RiftWhip;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.RiftArsenal
+namespace Talid.Content.RiftArsenal
 {
     public class RiftWhip : ModItem
     {

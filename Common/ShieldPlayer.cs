@@ -5,8 +5,6 @@ using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using BreadLibrary.Core.Graphics.Spritebatch;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -17,7 +15,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common
+namespace Talid.Common
 {
     public class Shield : ILoadable
     {
@@ -25,9 +23,9 @@ namespace DestroyerTest.Common
         public int MaxDurability = -1;
         public float Radius = -1;
         public Color themeColor = Color.Red;
-        public SoundStyle Regen = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldActivate", 3) with { PitchVariance = 0.3f, MaxInstances = 0 };
-        public SoundStyle Hit = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldHit", 3) with { PitchVariance = 0.3f, MaxInstances = 0 };
-        public SoundStyle Break = new SoundStyle("DestroyerTest/Assets/Audio/Scholar/ShieldBreak") with { PitchVariance = 0.3f, MaxInstances = 0 };
+        public SoundStyle Regen = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldActivate", 3) with { PitchVariance = 0.3f, MaxInstances = 0 };
+        public SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldHit", 3) with { PitchVariance = 0.3f, MaxInstances = 0 };
+        public SoundStyle Break = new SoundStyle("Talid/Assets/Audio/Scholar/ShieldBreak") with { PitchVariance = 0.3f, MaxInstances = 0 };
         public List<NetworkText> DeathMSGs = new List<NetworkText>();
         public int RechargeHealthTax = 5;
         public float Priority = 0;

@@ -1,11 +1,9 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Rarity;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Back)]
     public class HoleCatTail : ModItem
@@ -64,11 +62,11 @@ namespace DestroyerTest.Content.Equips
         public const int DashRight = 2;
         public const int DashLeft = 3;
 
-        public const int DashCooldown = 120; // Time (frames) between starting dashes. If this is shorter than DashDuration you can start a new dash before an old one has finished
-        public const int DashDuration = 35; // Duration of the dash afterimage effect in frames
+        public int DashCooldown = 120; // Time (frames) between starting dashes. If this is shorter than DashDuration you can start a new dash before an old one has finished
+        public int DashDuration = 15; // Duration of the dash afterimage effect in frames
 
         // The initial velocity.  10 velocity is about 37.5 tiles/second or 50 mph
-        public const float DashVelocity = 30f;
+        public float DashVelocity = 50f;
 
         // The direction the player has double tapped.  Defaults to -1 for no dash double tap
         public int DashDir = -1;
@@ -141,7 +139,7 @@ namespace DestroyerTest.Content.Equips
                 DashTimer = DashDuration;
                 Player.velocity = newVelocity;
 
-                SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatDash") { MaxInstances = 0, PitchVariance = 0.4f });
+                SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatDash") { MaxInstances = 0, PitchVariance = 0.4f });
             }
 
             if (DashDelay > 0)
@@ -159,8 +157,14 @@ namespace DestroyerTest.Content.Equips
                 Player.immune = true;
                 Player.eocDash = DashTimer;
                 Player.armorEffectDrawShadowEOCShield = true;
+
+                if (DashTimer == 1)
+                {
+                    Player.velocity *= 0.1f;
+                }
                 DashTimer--;
             }
+          
         }
 
         private bool CanUseDash()

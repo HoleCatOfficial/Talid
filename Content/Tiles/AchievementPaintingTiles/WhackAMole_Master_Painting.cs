@@ -2,7 +2,7 @@ using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.AchievementPaintingTiles
+namespace Talid.Content.Tiles.AchievementPaintingTiles
 {
     public class WhackAMole_Master_Painting : ModItem
     {

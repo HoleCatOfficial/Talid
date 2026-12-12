@@ -1,12 +1,11 @@
-﻿using DestroyerTest.Common;
-using Microsoft.Xna.Framework;
+﻿using Microsoft.Xna.Framework;
 using OpusLib;
 using ReLogic.Utilities;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
+namespace Talid.Content.Projectiles.Boss.TenebrousConstruct
 {
     public class LaserAudioController : ModProjectile
     {
@@ -19,7 +18,7 @@ namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
         public override void SetDefaults()
         {
             Projectile.width = Projectile.height = 1;
-            Projectile.timeLeft = 1200;
+            Projectile.timeLeft = 1260;
         }
 
         SlotId LoopSlot;
@@ -47,11 +46,16 @@ namespace DestroyerTest.Content.Projectiles.Boss.TenebrousConstruct
             else
             {
                 activeSound.Position = Main.screenPosition + new Vector2(Main.screenWidth / 2, Main.screenHeight / 2);
-                activeSound.Pitch = MathHelper.Lerp(0f, -0.1f, Prog);
+               
 
                 if (Projectile.timeLeft < 60)
                 {
-                    activeSound.Volume -= 0.04f;
+                    activeSound.Pitch -= 0.03f;
+                    activeSound.Volume -= 0.01f;
+                }
+                else
+                {
+                    activeSound.Pitch = MathHelper.Lerp(0f, -0.1f, Prog);
                 }
             }
         }

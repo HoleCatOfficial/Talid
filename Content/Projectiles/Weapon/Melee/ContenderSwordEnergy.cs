@@ -1,11 +1,10 @@
-using DestroyerTest.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class ContenderSwordEnergy : ModProjectile
     {
@@ -75,7 +74,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         public override bool OnTileCollide(Vector2 oldVelocity)
         {
-            SoundStyle Break = new SoundStyle("DestroyerTest/Assets/Audio/TO_Break") with
+            SoundStyle Break = new SoundStyle("Talid/Assets/Audio/TO_Break") with
             {
                 PitchVariance = 0.5f
             };

@@ -1,17 +1,16 @@
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Content.RiftArsenal;
-using DestroyerTest.Content.SummonItems;
-using DestroyerTest.Content.Tiles.RiftConfigurator;
-using DestroyerTest.Content.Tiles.Riftplate;
-using DestroyerTest.Rarity;
 using GlowmaskHelper.Content;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
+using Talid.Common;
+using Talid.Content.Particles;
+using Talid.Content.Projectiles;
+using Talid.Content.Resources;
+using Talid.Content.RiftArsenal;
+using Talid.Content.Tiles.RiftConfigurator;
+using Talid.Content.Tiles.Riftplate;
+using Talid.Rarity;
 using Terraria;
 
 using Terraria.Audio;
@@ -19,7 +18,7 @@ using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     [AutoloadEquip(EquipType.Head)]
     [AutoloadGlowmask]
@@ -104,7 +103,7 @@ namespace DestroyerTest.Content.Equips
         public int ComboExpireTimer = 0;
         public int ComboCounter = 0;
         float AdvTierPitch = 0f;
-        public SoundStyle AdvTier = new SoundStyle("DestroyerTest/Assets/Audio/WetPop1") with { MaxInstances = 0 };
+        public SoundStyle AdvTier = new SoundStyle("Talid/Assets/Audio/WetPop1") with { MaxInstances = 0 };
         public float ColorLerpProgress = 0f;
 
         public override void ResetEffects()
@@ -119,7 +118,7 @@ namespace DestroyerTest.Content.Equips
                 ComboExpireTimer++;
                 if (ComboExpireTimer == ComboExpire)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/ClickMetal"), Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/ClickMetal"), Player.Center);
                     ComboCounter = 0;
                     AdvTierPitch = 0f;
                     Charge1 = Charge2 = Charge3 = false;
@@ -211,7 +210,7 @@ namespace DestroyerTest.Content.Equips
                 if (!SoundFlag3)
                 {
                     SoundEngine.PlaySound(AdvTier with { Pitch = AdvTierPitch }, Player.Center);
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/Savage") with { PitchVariance = 0.2f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/Savage") with { PitchVariance = 0.2f }, Player.Center);
 
                     TextScale = 1.25f;
                     TextColor = Color.White;
@@ -230,7 +229,7 @@ namespace DestroyerTest.Content.Equips
                 }
                 if (ComboCounter >= 120)
                 {
-                    SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.2f }, Player.Center);
+                    SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/HoleCatHookFreeze") with { PitchVariance = 0.2f }, Player.Center);
                     Charge1 = Charge2 = Charge3 = false;
                     SoundFlag1 = SoundFlag2 = SoundFlag3 = false;
                     ComboCounter = 0;
@@ -300,7 +299,7 @@ namespace DestroyerTest.Content.Equips
     {
         public override bool InstancePerEntity => true;
         public float CPitch = 0f;
-        public SoundStyle C = new SoundStyle("DestroyerTest/Assets/Audio/Charge/FlatTick") with { MaxInstances = 0 };
+        public SoundStyle C = new SoundStyle("Talid/Assets/Audio/Charge/FlatTick") with { MaxInstances = 0 };
         public void ChargeSounds1()
         {
             SoundEngine.PlaySound(C with { Pitch = CPitch });

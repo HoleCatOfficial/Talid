@@ -1,7 +1,5 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
-using DestroyerTest.Common;
-
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -12,7 +10,7 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class ExasperationDart : ModProjectile
     {
@@ -69,32 +67,27 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
         }
 
 
-
+        float amp = 0f;
         public override void AI()
         {
-            Projectile.velocity = Projectile.velocity.RotatedBy(Opus.Sine(-0.2f, 0.2f, 0.5f));
+            if (Projectile.ai[0]++ > 15)
+            {
+                if (amp < 0.2f)
+                {
+                    amp += 0.01f;
+                }
+            }
+            Projectile.velocity = Projectile.velocity.RotatedBy(Opus.Sine(-amp, amp, 0.5f));
             Projectile.rotation = (Projectile.velocity.ToRotation()) + MathHelper.PiOver4;
 
-            Fire fire = new Fire();
-            fire.PrepareFire(Projectile.Center, Vector2.Zero, DTUtils.RandomDirection(2), Main.rand.NextFloat(-0.3f, 0.3f), Color.Indigo, 1f, 100, FireDrawMode.Additive, PixelLayer.AboveProjectiles);
-            ParticleEngine.BehindProjectiles.Add(fire);
-
-            Fire fireX = new Fire();
-            fireX.PrepareFire(Projectile.Center, Vector2.Zero, DTUtils.RandomDirection(2), Main.rand.NextFloat(-0.3f, 0.3f), OpusColorUtils.Pastel(Color.Purple, 0.4f), 0.6f, 100, FireDrawMode.Additive, PixelLayer.AboveProjectiles);
-            ParticleEngine.BehindProjectiles.Add(fireX);
-
-            if (Main.rand.NextBool(4))
-            {
-                Fire fire2 = new Fire();
-                fire2.PrepareFire(Projectile.Center, Vector2.Zero, DTUtils.RandomDirection(2), Main.rand.NextFloat(-0.3f, 0.3f), Color.DarkMagenta, 1f, 100, FireDrawMode.Additive, PixelLayer.AboveProjectiles);
-                ParticleEngine.BehindProjectiles.Add(fire2);
-
-                Fire fire3 = new Fire();
-                fire3.PrepareFire(Projectile.Center, Vector2.Zero, DTUtils.RandomDirection(2), Main.rand.NextFloat(-0.3f, 0.3f), OpusColorUtils.Pastel(Color.HotPink, 0.5f), 0.5f, 100, FireDrawMode.Additive, PixelLayer.AboveProjectiles);
-                ParticleEngine.BehindProjectiles.Add(fire3);
-            }
-
             Lighting.AddLight(Projectile.Center, Color.DarkMagenta.ToVector3() * 0.2f);
+
+            Fire fire = new Fire();
+  
+
+            fire.PrepareFire(Projectile.Center, Projectile.velocity * 0.1f, DTUtils.RandomDirection(2), Main.rand.NextFloat(-0.12f, 0.12f), Color.Black, 0.8f, 30, FireDrawMode.AlphaBlend, PixelLayer.AboveProjectiles);
+
+            ParticleEngine.BehindProjectiles.Add(fire);
 
         }
 

@@ -1,9 +1,9 @@
-﻿using DestroyerTest.Common;
+﻿using Talid.Common;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs.Imbues
+namespace Talid.Content.Buffs.Imbues
 {
     public abstract class BaseImbueBuff : ModBuff
     {

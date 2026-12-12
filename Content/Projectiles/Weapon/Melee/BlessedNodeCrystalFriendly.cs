@@ -2,9 +2,6 @@
 using System.Linq;
 using BreadLibrary.Core;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -15,11 +12,11 @@ using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Projectiles.Weapon.Melee
+namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class BlessedNodeCrystalFriendly : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/Boss/NodeBoss/Blessed/BlessedNodeCrystal";
+        public override string Texture => "Talid/Content/Projectiles/Boss/NodeBoss/Blessed/BlessedNodeCrystal";
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 20;
@@ -82,7 +79,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.PlaySound(new SoundStyle("DestroyerTest/Assets/Audio/CrystalBreak") with { MaxInstances = 0, PitchVariance = 0.5f }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/CrystalBreak") with { MaxInstances = 0, PitchVariance = 0.5f }, Projectile.Center);
             for (int g = 0; g < 4; g++)
             {
                 Dust.NewDust(Projectile.position, Projectile.width, Projectile.height, DustID.IceTorch, Projectile.velocity.X * 0.2f, Projectile.velocity.Y * 0.2f, 100, default, 1.2f);
@@ -105,7 +102,7 @@ namespace DestroyerTest.Content.Projectiles.Weapon.Melee
 
     public class PurityBlessedNodeCrystal : ModProjectile
     {
-        public override string Texture => "DestroyerTest/Content/Projectiles/Boss/NodeBoss/Blessed/BlessedNodeCrystal";
+        public override string Texture => "Talid/Content/Projectiles/Boss/NodeBoss/Blessed/BlessedNodeCrystal";
         public override void SetStaticDefaults()
         {
             ProjectileID.Sets.TrailCacheLength[Projectile.type] = 120;

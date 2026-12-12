@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Tiles.RoseGarden.Flowers
+namespace Talid.Content.Tiles.RoseGarden.Flowers
 {
     public class Item_HoleisBed : ModItem
     {

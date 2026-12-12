@@ -1,13 +1,9 @@
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles.Weapon.Summon;
-using DestroyerTest.Content.Resources;
-using DestroyerTest.Rarity;
 using Terraria;
 using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.SummonItems
+namespace Talid.Content.SummonItems
 {
     public class StarConstruct : ModItem
     {
@@ -26,7 +22,7 @@ namespace DestroyerTest.Content.SummonItems
             Item.shoot = ModContent.ProjectileType<StarConstructInactive>();
             Item.width = 26;
             Item.height = 28;
-            Item.UseSound = new SoundStyle("Destroyertest/Assets/Audio/Chroma_Throw") with { PitchVariance = 0.4f, MaxInstances = 0 };
+            Item.UseSound = new SoundStyle("Talid/Assets/Audio/Chroma_Throw") with { PitchVariance = 0.4f, MaxInstances = 0 };
             Item.useAnimation = 15;
             Item.useTime = 15;
             Item.noUseGraphic = true;

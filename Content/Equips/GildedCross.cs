@@ -1,8 +1,7 @@
-
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Equips
+namespace Talid.Content.Equips
 {
     public class GildedCross : ModItem
     {
