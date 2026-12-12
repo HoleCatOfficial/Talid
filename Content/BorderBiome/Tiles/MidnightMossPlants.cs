@@ -1,14 +1,14 @@
 ﻿using System.Linq;
-using DestroyerTest.Content.BorderBiome.Tiles;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Tiles;
+using Talid.Content.BorderBiome.Tiles;
+using Talid.Content.Dusts;
+using Talid.Content.Tiles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome.Tiles
+namespace Talid.Content.BorderBiome.Tiles
 {
     public class MidnightMossPlants : ModTile
     {

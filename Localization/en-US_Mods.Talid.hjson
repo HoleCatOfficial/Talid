@@ -61,6 +61,7 @@ Conditions: {
 	TenebrousConstructBossDowned: Defeated the Tenebrous Construct
 	NightTime: Mods.Talid.Conditions.NightTime
 	DayTime: Mods.Talid.Conditions.DayTime
+	BehemothBossDowned: Mods.Talid.Conditions.BehemothBossDowned
 }
 
 Configs: {

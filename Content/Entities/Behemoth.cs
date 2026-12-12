@@ -1,14 +1,14 @@
 ﻿using System.IO;
 using BreadLibrary.Core.ScreenShake;
 using BreadLibrary.Core.Utilities;
-using DestroyerTest.Common;
-using DestroyerTest.Common.BorderGeneration;
-using DestroyerTest.Common.NPC_Folder;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Projectiles;
-using DestroyerTest.Content.Projectiles.EntitiesProjectiles;
-using DestroyerTest.Content.Resources;
+using Talid.Common;
+using Talid.Common.BorderGeneration;
+using Talid.Common.NPC_Folder;
+using Talid.Common.Systems;
+using Talid.Content.Buffs;
+using Talid.Content.Projectiles;
+using Talid.Content.Projectiles.EntitiesProjectiles;
+using Talid.Content.Resources;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -22,7 +22,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Entities
+namespace Talid.Content.Entities
 {
     [AutoloadBossHead]
     public class BehemothHead : WormHead

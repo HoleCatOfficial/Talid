@@ -1,12 +1,12 @@
 ﻿using System;
-using DestroyerTest.Common.BorderGeneration;
-using DestroyerTest.Content.RiftBiome.RiftDesertResources;
-using DestroyerTest.Content.RiftBiome.RiftSurfaceResources;
-using DestroyerTest.Content.RiftBiome.RiftTundraResources;
+using Talid.Common.BorderGeneration;
+using Talid.Content.RiftBiome.RiftDesertResources;
+using Talid.Content.RiftBiome.RiftSurfaceResources;
+using Talid.Content.RiftBiome.RiftTundraResources;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.Systems
+namespace Talid.Common.Systems
 {
     public class BorderTileCounts : ModSystem
     {

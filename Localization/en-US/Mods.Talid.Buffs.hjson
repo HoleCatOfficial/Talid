@@ -534,10 +534,10 @@ VoidHeartBuff: {
 
 DeepChill: {
 	DisplayName: Deep Chill
-	Description: Mods.DestroyerTest.Buffs.DeepChill.Description
+	Description: Mods.Talid.Buffs.DeepChill.Description
 }
 
 HeatExhaustion: {
 	DisplayName: Heat Exhaustion
-	Description: Mods.DestroyerTest.Buffs.HeatExhaustion.Description
+	Description: Mods.Talid.Buffs.HeatExhaustion.Description
 }

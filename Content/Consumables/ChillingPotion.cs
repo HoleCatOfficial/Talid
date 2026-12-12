@@ -1,11 +1,11 @@
-﻿using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Resources;
+﻿using Talid.Content.Buffs;
+using Talid.Content.Resources;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Consumables
+namespace Talid.Content.Consumables
 {
     public class ChillingPotion : ModItem
     {

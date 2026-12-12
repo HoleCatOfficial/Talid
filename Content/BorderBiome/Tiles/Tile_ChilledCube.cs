@@ -4,9 +4,9 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
+using Talid.Common;
+using Talid.Content.Dusts;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
@@ -22,7 +22,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using Terraria.ObjectData;
 
-namespace DestroyerTest.Content.BorderBiome.Tiles
+namespace Talid.Content.BorderBiome.Tiles
 {
     public class Tile_ChilledCube : ModTile
     {
@@ -35,7 +35,7 @@ namespace DestroyerTest.Content.BorderBiome.Tiles
 
             DustType = ModContent.DustType<CarbonaceousShaleDust>();
             // Names
-            AddMapEntry(Color.SkyBlue, Language.GetText("Mods.DestroyerTest.Tiles.Tile_ChilledCube.MapEntry"));
+            AddMapEntry(Color.SkyBlue, Language.GetText("Mods.Talid.Tiles.Tile_ChilledCube.MapEntry"));
 
             // Placement
             TileObjectData.newTile.CopyFrom(TileObjectData.Style1x2);

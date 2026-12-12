@@ -4,12 +4,12 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.BorderBiome.Tiles;
-using DestroyerTest.Content.BorderBiome.Tiles.Rubble;
-using DestroyerTest.Content.BorderBiome.Walls;
-using DestroyerTest.Content.Tiles;
-using DestroyerTest.Content.Tiles.Walls;
+using Talid.Common.Systems;
+using Talid.Content.BorderBiome.Tiles;
+using Talid.Content.BorderBiome.Tiles.Rubble;
+using Talid.Content.BorderBiome.Walls;
+using Talid.Content.Tiles;
+using Talid.Content.Tiles.Walls;
 using Microsoft.Xna.Framework;
 using Mono.Cecil;
 using Mono.Cecil.Cil;
@@ -23,7 +23,7 @@ using Terraria.IO;
 using Terraria.ModLoader;
 using Terraria.WorldBuilding;
 
-namespace DestroyerTest.Common.BorderGeneration
+namespace Talid.Common.BorderGeneration
 {
     /*
     Border terrain generation is mostly shelves with some chutes. A very open area.

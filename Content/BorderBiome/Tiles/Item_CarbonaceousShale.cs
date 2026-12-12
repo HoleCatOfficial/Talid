@@ -2,7 +2,7 @@
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome.Tiles
+namespace Talid.Content.BorderBiome.Tiles
 {
     public class Item_CarbonaceousShale: ModItem
     {

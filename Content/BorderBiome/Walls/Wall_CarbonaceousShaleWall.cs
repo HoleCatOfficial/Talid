@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DestroyerTest.Content.Dusts;
+using Talid.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome.Walls
+namespace Talid.Content.BorderBiome.Walls
 {
     public class Wall_CarbonaceousShaleWall : ModWall
     {

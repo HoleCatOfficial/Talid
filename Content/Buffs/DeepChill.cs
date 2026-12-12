@@ -1,12 +1,12 @@
 ﻿using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.BorderBiome;
-using DestroyerTest.Content.Particles;
+using Talid.Content.BorderBiome;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Buffs
+namespace Talid.Content.Buffs
 {
     public class DeepChill : ModBuff
     {

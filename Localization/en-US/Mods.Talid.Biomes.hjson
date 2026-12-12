@@ -39,6 +39,6 @@ RoseGardenUnderground: {
 }
 
 Border: {
-	DisplayName: Mods.DestroyerTest.Biomes.Border.DisplayName
-	TownNPCDialogueName: Mods.DestroyerTest.Biomes.Border.TownNPCDialogueName
+	DisplayName: Mods.Talid.Biomes.Border.DisplayName
+	TownNPCDialogueName: Mods.Talid.Biomes.Border.TownNPCDialogueName
 }

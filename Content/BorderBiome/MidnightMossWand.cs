@@ -3,13 +3,13 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DestroyerTest.Content.BorderBiome.Tiles;
+using Talid.Content.BorderBiome.Tiles;
 using Terraria;
 using Terraria.Enums;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome
+namespace Talid.Content.BorderBiome
 {
     public class MidnightMossWand : ModItem
     {

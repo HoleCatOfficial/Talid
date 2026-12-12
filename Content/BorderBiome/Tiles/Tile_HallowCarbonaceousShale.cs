@@ -1,5 +1,5 @@
-﻿using DestroyerTest.Common;
-using DestroyerTest.Content.Dusts;
+﻿using Talid.Common;
+using Talid.Content.Dusts;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Audio;
@@ -7,7 +7,7 @@ using Terraria.ID;
 using Terraria.Localization;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome.Tiles
+namespace Talid.Content.BorderBiome.Tiles
 {
     public class Tile_HallowCarbonaceousShale : ModTile
     {

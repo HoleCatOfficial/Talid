@@ -4,11 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Common;
-using DestroyerTest.Common.BorderGeneration;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
-using DestroyerTest.Content.Tiles.Plants;
+using Talid.Common;
+using Talid.Common.BorderGeneration;
+using Talid.Content.Dusts;
+using Talid.Content.Particles;
+using Talid.Content.Tiles.Plants;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -16,7 +16,7 @@ using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome.Tiles
+namespace Talid.Content.BorderBiome.Tiles
 {
     // This file is an example of making a grass tile. Grass tiles have a few unique behaviors:
     // 1. Grass tiles are tiles that place over an existing "dirt" tile, unlike other tiles which can only be placed in empty spaces.

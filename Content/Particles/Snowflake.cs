@@ -7,7 +7,7 @@ using Terraria;
 using Terraria.Graphics.Renderers;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.Particles
+namespace Talid.Content.Particles
 {
     public class Snowflake : BaseParticle<HallowedPallStar>
     {
@@ -59,7 +59,7 @@ namespace DestroyerTest.Content.Particles
 
         public override void Draw(ref ParticleRendererSettings settings, SpriteBatch spriteBatch)
         {
-            Texture2D texture = ModContent.Request<Texture2D>("DestroyerTest/Content/Particles/Snowflake").Value;
+            Texture2D texture = ModContent.Request<Texture2D>("Talid/Content/Particles/Snowflake").Value;
             int height = 38;
             Rectangle Frame = new Rectangle(0, height * variant, texture.Width, height);
 

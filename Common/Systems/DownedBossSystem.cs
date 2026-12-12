@@ -89,7 +89,7 @@ namespace Talid.Common.Systems
         public static Condition downedTenebrousConstructBossCondition = new Condition("Mods.Talid.Conditions.TenebrousConstructBossDowned", downedTenebrousConstructBossConditionbool);
 
         public static Func<bool> downedBehemothBossConditionbool = () => downedBehemothBoss;
-        public static Condition downedBehemothBossCondition = new Condition("Mods.DestroyerTest.Conditions.BehemothBossDowned", downedBehemothBossConditionbool);
+        public static Condition downedBehemothBossCondition = new Condition("Mods.Talid.Conditions.BehemothBossDowned", downedBehemothBossConditionbool);
 
         public override void ClearWorld()
         {

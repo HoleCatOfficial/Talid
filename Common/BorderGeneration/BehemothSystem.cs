@@ -3,12 +3,12 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Entities;
+using Talid.Common.Systems;
+using Talid.Content.Entities;
 using Terraria;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Common.BorderGeneration
+namespace Talid.Common.BorderGeneration
 {
     public class BehemothSystem : ModSystem
     {

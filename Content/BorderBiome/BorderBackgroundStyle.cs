@@ -5,7 +5,7 @@ using System.Text;
 using System.Threading.Tasks;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome
+namespace Talid.Content.BorderBiome
 {
     public class BorderBackgroundStyle : ModUndergroundBackgroundStyle
     {

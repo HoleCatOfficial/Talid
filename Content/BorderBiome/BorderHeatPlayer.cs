@@ -3,8 +3,8 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using DestroyerTest.Common;
-using DestroyerTest.Content.Buffs;
+using Talid.Common;
+using Talid.Content.Buffs;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
@@ -16,7 +16,7 @@ using Terraria.Localization;
 using Terraria.ModLoader;
 using static tModPorter.ProgressUpdate;
 
-namespace DestroyerTest.Content.BorderBiome
+namespace Talid.Content.BorderBiome
 {
     public class BorderHeatPlayer : ModPlayer
     {
@@ -28,7 +28,7 @@ namespace DestroyerTest.Content.BorderBiome
         public int ExhaustionThreshold = 200;
         public int[] DamageThreshold = [400, 600, 800];
 
-        string DeathMessage => Language.GetTextValueWith("Mods.DestroyerTest.CustomDeath.BorderCooked", Player.name);
+        string DeathMessage => Language.GetTextValueWith("Mods.Talid.CustomDeath.BorderCooked", Player.name);
 
         public bool IsInCoolingState = false;
         public bool DeepChill = false;

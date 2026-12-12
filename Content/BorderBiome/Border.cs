@@ -4,18 +4,18 @@ using System.Linq;
 using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
-using DestroyerTest.Common;
-using DestroyerTest.Common.Systems;
-using DestroyerTest.Content.Buffs;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.RiftBiome;
+using Talid.Common;
+using Talid.Common.Systems;
+using Talid.Content.Buffs;
+using Talid.Content.Dusts;
+using Talid.Content.RiftBiome;
 using Microsoft.Xna.Framework;
 using Terraria;
 using Terraria.Graphics.Capture;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome
+namespace Talid.Content.BorderBiome
 {
     public class Border : ModBiome
     {
@@ -27,7 +27,7 @@ namespace DestroyerTest.Content.BorderBiome
         {
             Main.UseHeatDistortion = true;
         }
-        public override string BestiaryIcon => "DestroyerTest/Assets/Textures/BorderIcon";
+        public override string BestiaryIcon => "Talid/Assets/Textures/BorderIcon";
         public override string BackgroundPath => base.BackgroundPath;
         public override Color? BackgroundColor => base.BackgroundColor;
         public override string MapBackground => BackgroundPath;

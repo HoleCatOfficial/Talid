@@ -4,8 +4,8 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using BreadLibrary.Core.Graphics.Particles;
-using DestroyerTest.Content.Dusts;
-using DestroyerTest.Content.Particles;
+using Talid.Content.Dusts;
+using Talid.Content.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
@@ -14,7 +14,7 @@ using Terraria.GameContent.Generation;
 using Terraria.ID;
 using Terraria.ModLoader;
 
-namespace DestroyerTest.Content.BorderBiome.Tiles
+namespace Talid.Content.BorderBiome.Tiles
 {
     // This is an example of a vine tile. Vine tiles are fairly straightforward, but vines randomly growing and properly converting to other tiles are a bit more complicated. The ExampleVineGlobalTile class below contains the vine growing and converting code and is necessary for a fully working vine.
     public class MidnightMossVine : ModTile
