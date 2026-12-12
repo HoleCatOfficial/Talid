@@ -92,21 +92,24 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
                 Projectile.timeLeft = 60;
                 Projectile.ai[0]++;
 
-                if (Projectile.ai[0] == 60)
+                if (Owner.HasAmmo(Owner.HeldItem))
                 {
-                    SoundEngine.PlaySound(SoundID.Item149 with { Pitch = -0.5f }, Projectile.Center);
-                }
-                if (Projectile.ai[0] >= 90)
-                {
-                    Projectile.ai[0] = 0;
-                    if (DTConfig.instance.WeaponKickback)
+                    if (Projectile.ai[0] == 60)
                     {
-                        Owner.velocity += -Owner.MountedCenter.DirectionTo(Main.MouseWorld) * 10f;
+                        SoundEngine.PlaySound(SoundID.Item149 with { Pitch = -0.5f }, Projectile.Center);
                     }
-                    SoundEngine.PlaySound(FireSound, Projectile.Center);
-                    SoundEngine.PlaySound(SoundID.Item38, Projectile.Center);
-                    Fire();
-                    Effects();
+                    if (Projectile.ai[0] >= 90)
+                    {
+                        Projectile.ai[0] = 0;
+                        if (DTConfig.instance.WeaponKickback)
+                        {
+                            Owner.velocity += -Owner.MountedCenter.DirectionTo(Main.MouseWorld) * 10f;
+                        }
+                        SoundEngine.PlaySound(FireSound, Projectile.Center);
+                        SoundEngine.PlaySound(SoundID.Item38, Projectile.Center);
+                        Fire();
+                        Effects();
+                    }
                 }
 
             }

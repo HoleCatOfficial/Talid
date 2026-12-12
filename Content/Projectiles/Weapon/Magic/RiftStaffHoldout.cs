@@ -25,7 +25,8 @@ namespace Talid.Content.Projectiles.Weapon.Magic
             Projectile.friendly = true;
             Projectile.timeLeft = 120;
             Projectile.netImportant = true;
-
+            Projectile.tileCollide = false;
+            Projectile.penetrate = -1;
         }
 
         public override bool? CanHitNPC(NPC target)

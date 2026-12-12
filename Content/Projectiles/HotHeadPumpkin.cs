@@ -26,14 +26,14 @@ namespace Talid.Content.Projectiles
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.ignoreWater = true;
-            Projectile.timeLeft = 120;
+            Projectile.timeLeft = 1200;
             Projectile.tileCollide = false;
             Projectile.penetrate = 1;
         }
 
         public override bool PreDraw(ref Color lightColor)
         {
-
+            /*
             Opus.StartSpriteBatchWithBlending(Main.spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
             Texture2D value = DTAssetLib.FaintGlow.Value;
             for (int i = 0; i < Projectile.oldPos.Length; i++)
@@ -61,6 +61,13 @@ namespace Talid.Content.Projectiles
             }
 
             Main.EntitySpriteDraw(TextureAssets.Projectile[Type].Value, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, TextureAssets.Projectile[Type].Value.Size() / 2, Projectile.scale, FX, 0f);
+            */
+
+
+            Main.EntitySpriteDraw(DTAssetLib.Circle.Value, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, DTAssetLib.Circle.Value.Size() / 2, Projectile.scale * 0.98f, SpriteEffects.None, 0f);
+
+            DTUtils.DrawPillarForceField(Projectile.Center, DTAssetLib.TilableNoise(10).Value, Color.Red, 1f, new Vector2(2f, 2f));
+            
             return false;
         }
 

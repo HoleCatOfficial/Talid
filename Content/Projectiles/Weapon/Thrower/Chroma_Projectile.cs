@@ -25,8 +25,8 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
 
         public override void SetDefaults()
         {
-            Projectile.width = 48;
-            Projectile.height = 48;
+            Projectile.width =  32;
+            Projectile.height = 32;
             Projectile.friendly = true;
             Projectile.hostile = false;
             Projectile.DamageType = DamageClass.Throwing;
@@ -41,6 +41,9 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
         float offset = 0f;
 
         float ShakeMag = 0f;
+
+        Vector2 Pos => Projectile.Center + Main.rand.NextVector2Circular(ShakeMag, ShakeMag);
+
         public override bool PreDraw(ref Color lightColor)
         {
             offset += 0.02f;
@@ -56,8 +59,6 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
                 ShakeMag += 0.06f;
             }
 
-            Vector2 Pos = Projectile.Center + Main.rand.NextVector2Circular(ShakeMag, ShakeMag);
-
             Main.EntitySpriteDraw(Tex.Value, Pos - Main.screenPosition, null, Color.White, Projectile.rotation + rotationoffset, Tex.Value.Size() / 2, Projectile.scale, FX, 0f);
 
             return false;
@@ -71,8 +72,7 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
             SpriteEffects FX = Projectile.direction < 0 ? SpriteEffects.FlipHorizontally : SpriteEffects.None;
 
             float rotationoffset = Projectile.direction < 0 ? MathHelper.PiOver2 : 0f;
-            Vector2 Pos = Projectile.Center + Main.rand.NextVector2Circular(ShakeMag, ShakeMag);
-
+            
             Main.EntitySpriteDraw(Glow.Value, Pos - Main.screenPosition, null, Color.White * GlowOpacity, Projectile.rotation + rotationoffset, Glow.Value.Size() / 2, Projectile.scale, FX, 0f);
         }
 
@@ -96,7 +96,7 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
 
             if (Dying)
             {
-                Projectile.velocity *= 0.99f;
+                Projectile.velocity *= 0.93f;
                 if (GlowOpacity < 1f)
                 {
 
@@ -142,7 +142,7 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
                 ParticleEngine.BehindProjectiles.Add(Star);
             }
 
-            if (Projectile.penetrate > 1)
+            if (Projectile.penetrate > 2)
             {
                 Projectile.velocity *= 0.4f;
             }

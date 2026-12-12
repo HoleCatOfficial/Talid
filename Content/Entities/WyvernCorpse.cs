@@ -1675,6 +1675,10 @@ namespace Talid.Content.Entities
                 storedVolume = head.StoredVolume;
 
             }
+            else
+            {
+                ShouldFadeBackMusic = true;
+            }
 
             if (ShouldFadeBackMusic)
             {

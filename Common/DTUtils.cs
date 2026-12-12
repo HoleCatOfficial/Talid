@@ -21,6 +21,7 @@ using Talid.Rarity.Scepter;
 using Terraria;
 using Terraria.DataStructures;
 using Terraria.GameContent;
+using Terraria.Graphics.Effects;
 using Terraria.Graphics.Shaders;
 using Terraria.ID;
 using Terraria.Localization;
@@ -768,6 +769,25 @@ namespace Talid.Common
 
         public static int[] OwnedByBossNPC = ProjectileID.Sets.Factory.CreateNamedSet("OnwedByBossNPC").Description("When bosses of a given type despawn, instances of projectiles with types 'owned' by that type will be despawned instantly.").RegisterIntSet();
         public static Tuple<int[], int[]>[] InflictsDebuffs = ProjectileID.Sets.Factory.CreateNamedSet("InflictsDebuffs").Description("Used by Talid for easy infliction of modded debuffs by vanilla projectiles.").RegisterCustomSet<Tuple<int[], int[]>>(new Tuple<int[], int[]>([0], [0]));
+
+        public static void DrawPillarForceField(Vector2 Center, Texture2D Noise, Color Color, float Opacity, Vector2 Scale)
+        {
+            //Taken from Call of Void, which, judging from the variable names, ripped it from vanilla.
+            //Annotated to show understanding.
+
+
+            string key = "Nebula";
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Immediate, BlendState.AlphaBlend, SamplerState.PointWrap, DepthStencilState.Default, RasterizerState.CullNone, null, Main.Transform);
+            float num232 = 0.2f;
+            Filters.Scene[key].GetShader().UseIntensity(1.2f).UseProgress(0f);
+            DrawData value61 = new DrawData(Noise, Center - Main.screenPosition, new Rectangle(0, 0, 600, 600), Color.White * Opacity, 0f, new Vector2(300f, 300f), new Vector2(Scale.X, Scale.Y * 0.66f), SpriteEffects.None);
+            GameShaders.Misc["ForceField"].UseColor(Color.ToVector3());
+            GameShaders.Misc["ForceField"].Apply(value61);
+            value61.Draw(Main.spriteBatch);
+            Main.spriteBatch.End();
+            Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
+        }
     }
 
     public class SwapSolidTileAndFrame : GenAction

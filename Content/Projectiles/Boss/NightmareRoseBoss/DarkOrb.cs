@@ -31,9 +31,13 @@ namespace Talid.Content.Projectiles.Boss.NightmareRoseBoss
         {
             R1 += 0.08f;
             R2 += 0.01f;
+
+            /*
             Main.EntitySpriteDraw(DTAssetLib.AuraRing.Value, Projectile.Center - Main.screenPosition, null, ColorLib.TenebrisGradient, -R1, DTAssetLib.AuraRing.Value.Size() / 2, 1.4f * Projectile.scale, SpriteEffects.None, 0f);
             Main.EntitySpriteDraw(DTAssetLib.AuraRing.Value, Projectile.Center - Main.screenPosition, null, ColorLib.TenebrisGradient, -R2, DTAssetLib.AuraRing.Value.Size() / 2, 1.4f * Projectile.scale, SpriteEffects.None, 0f);
+            */
 
+            DTUtils.DrawPillarForceField(Projectile.Center, DTAssetLib.TilableNoise(10).Value, ColorLib.TenebrisGradient, 1f, new Vector2(0.45f) * Projectile.scale);
 
             Main.EntitySpriteDraw(DTAssetLib.AuraRing.Value, Projectile.Center - Main.screenPosition, null, Color.Black, R1, DTAssetLib.AuraRing.Value.Size() / 2, 1.4f * Projectile.scale, SpriteEffects.None, 0f);
             Main.EntitySpriteDraw(DTAssetLib.AuraRing.Value, Projectile.Center - Main.screenPosition, null, Color.Black, R2, DTAssetLib.AuraRing.Value.Size() / 2, 1.4f * Projectile.scale, SpriteEffects.None, 0f);

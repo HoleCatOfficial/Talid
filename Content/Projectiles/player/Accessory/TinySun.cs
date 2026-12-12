@@ -148,7 +148,7 @@ namespace Talid.Content.Projectiles.player.Accessory
             Rot += spd;
             Sc = Opus.Sine(0.2f, 0.8f, 0.01f);
 
-            Dis = Opus.Sine(80f, 140f, 0.01f) * Owner.GetTotalAttackSpeed(DamageClass.Generic);
+            Dis = Opus.Sine(80f, 140f, 0.01f) * Projectile.scale;
 
             Lighting.AddLight(Projectile.Center, Color.Orange.ToVector3() * Sc);
 

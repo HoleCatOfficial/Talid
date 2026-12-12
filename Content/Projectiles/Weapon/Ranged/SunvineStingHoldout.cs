@@ -81,31 +81,34 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
                 Projectile.ai[0]++;
                 int interval = (int)(15 * Owner.GetAttackSpeed(DamageClass.Ranged));
 
-                if (Projectile.ai[0] % interval == 0)
+                if (Owner.HasAmmo(Owner.HeldItem))
                 {
-                    if (Owner.PickAmmo(Owner.HeldItem, out int Shot, out float Speed, out int Dmg, out float KB, out int ammoID))
+                    if (Projectile.ai[0] % interval == 0)
                     {
-                        Vector2 Dir = Pointing;
-                        Dir.Normalize();
-
-
-
-                        SoundEngine.PlaySound(Fire, GetMuzzle());
-
-                        Projectile PrimaryFire = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse_WithPotentialAmmo(Owner.HeldItem, Owner.FindAmmoDT(AmmoID.Arrow).type), GetMuzzle(), Dir * Speed, ModContent.ProjectileType<SunvineStingArrow>(), (int)Owner.GetTotalDamage(DamageClass.Ranged).ApplyTo(40), KB, Owner.whoAmI);
-
-                        if (Owner.HeldItem.ModItem is SunvineSting Sting)
+                        if (Owner.PickAmmo(Owner.HeldItem, out int Shot, out float Speed, out int Dmg, out float KB, out int ammoID))
                         {
-                            if (Sting.HitCount >= 20)
+                            Vector2 Dir = Pointing;
+                            Dir.Normalize();
+
+
+
+                            SoundEngine.PlaySound(Fire, GetMuzzle());
+
+                            Projectile PrimaryFire = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse_WithPotentialAmmo(Owner.HeldItem, Owner.FindAmmoDT(AmmoID.Arrow).type), GetMuzzle(), Dir * Speed, ModContent.ProjectileType<SunvineStingArrow>(), (int)Owner.GetTotalDamage(DamageClass.Ranged).ApplyTo(40), KB, Owner.whoAmI);
+
+                            if (Owner.HeldItem.ModItem is SunvineSting Sting)
                             {
-                                SoundEngine.PlaySound(SoundID.Zombie104, GetMuzzle());
-                                Projectile SecondaryFire = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse_WithPotentialAmmo(Owner.HeldItem, Owner.FindAmmoDT(AmmoID.Arrow).type), GetMuzzle(), Dir * 0.01f, ModContent.ProjectileType<SunvineStingBeam>(), (int)Owner.GetTotalDamage(DamageClass.Ranged).ApplyTo(180), KB, Owner.whoAmI, Dir.ToRotation());
-                                Sting.HitCount = 0;
+                                if (Sting.HitCount >= 20)
+                                {
+                                    SoundEngine.PlaySound(SoundID.Zombie104, GetMuzzle());
+                                    Projectile SecondaryFire = Projectile.NewProjectileDirect(Owner.GetSource_ItemUse_WithPotentialAmmo(Owner.HeldItem, Owner.FindAmmoDT(AmmoID.Arrow).type), GetMuzzle(), Dir * 0.01f, ModContent.ProjectileType<SunvineStingBeam>(), (int)Owner.GetTotalDamage(DamageClass.Ranged).ApplyTo(180), KB, Owner.whoAmI, Dir.ToRotation());
+                                    Sting.HitCount = 0;
+                                }
                             }
                         }
+
+
                     }
-
-
                 }
 
             }

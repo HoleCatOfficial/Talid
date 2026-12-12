@@ -93,7 +93,10 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
                 Projectile.timeLeft = 60;
                 Projectile.ai[0]++;
 
-                UpdateLevel();
+                if (Owner.HasAmmo(Owner.HeldItem))
+                {
+                    UpdateLevel();
+                }
             }
             else
             {
