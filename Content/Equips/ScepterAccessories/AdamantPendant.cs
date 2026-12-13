@@ -10,6 +10,7 @@ namespace Talid.Content.Equips.ScepterAccessories
         public override void SetStaticDefaults()
         {
             DTUtils.NoUpgradeStack[Type] = true;
+            DTUtils.NoEquipWith[Type] = [ModContent.ItemType<AdamantPendant>(), ModContent.ItemType<AzurePendant>(), ModContent.ItemType<MythicPendant>(), ModContent.ItemType<OrchidPendant>(), ModContent.ItemType<RadiantPendant>(), ModContent.ItemType<TitanPendant>()];
         }
         public override void SetDefaults()
         {
@@ -18,11 +19,6 @@ namespace Talid.Content.Equips.ScepterAccessories
             Item.value = Item.buyPrice(gold: 2);
             Item.rare = ModContent.RarityType<WineRarity>();
             Item.accessory = true;
-        }
-
-        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
-        {
-            return (incomingItem.type != ModContent.ItemType<PendantofUnity>() || incomingItem.type != ModContent.ItemType<ElementalPendant>());
         }
 
         public static readonly float DMGBonus = 0.15f;

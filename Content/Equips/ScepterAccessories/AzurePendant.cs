@@ -10,6 +10,7 @@ namespace Talid.Content.Equips.ScepterAccessories
         public override void SetStaticDefaults()
         {
             DTUtils.NoUpgradeStack[Type] = true;
+            DTUtils.NoEquipWith[Type] = [ModContent.ItemType<AdamantPendant>(), ModContent.ItemType<AzurePendant>(), ModContent.ItemType<MythicPendant>(), ModContent.ItemType<OrchidPendant>(), ModContent.ItemType<RadiantPendant>(), ModContent.ItemType<TitanPendant>()];
         }
         public override void SetDefaults()
         {

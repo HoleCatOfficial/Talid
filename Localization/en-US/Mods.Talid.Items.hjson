@@ -4424,7 +4424,7 @@ ManaWand: {
 
 StarFangNecklace: {
 	DisplayName: Star Fang Necklace
-	Tooltip: ""
+	Tooltip: "Melee attacks ignore 13 points of enemy defense."
 }
 
 ConstitutionT2_Crimtane: {

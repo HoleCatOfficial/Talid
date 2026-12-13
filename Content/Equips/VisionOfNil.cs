@@ -1,6 +1,8 @@
-﻿using BreadLibrary.Core.Graphics.Particles;
+﻿using System.Reflection;
+using BreadLibrary.Core.Graphics.Particles;
 using CalamityEntropy;
 using CalamityEntropy.Content.Buffs;
+using CalamityEntropy.Content.Buffs.PortsDoT;
 using CalamityEntropy.Content.Items;
 using CalamityEntropy.Content.Items.Accessories;
 using CalamityEntropy.Content.Projectiles;
@@ -105,6 +107,80 @@ namespace Talid.Content.Equips
 
             Lighting.AddLight(player.Center, Color.Indigo.ToVector3() * 0.1f);
 
+            if (DTCrossMod.CalamityIsLoaded)
+            {
+                player.brainOfConfusionItem = Item;
+
+                var calPlayerInstance = DTCrossMod.CalamityMod.Find<ModPlayer>("CalamityPlayer");
+                
+                var calPlayer = DTCrossMod.CalamityMod.Code.GetType("CalamityMod.CalPlayer.CalamityPlayer");
+
+                if (calPlayer != null && calPlayerInstance != null)
+                {
+                    FieldInfo rBrain = calPlayer.GetField("rBrain");
+                    FieldInfo amalgam = calPlayer.GetField("amalgam");
+
+                    rBrain.SetValue(calPlayerInstance, true);
+                    amalgam.SetValue(calPlayerInstance, true);
+
+                    void Increment(FieldInfo field, float amount)
+                    {
+                        var Value = field.GetValue(calPlayerInstance);
+                        if (Value is float number)
+                        {
+                            number += amount;
+
+                            field.SetValue(calPlayerInstance, number);
+                        }
+                    }
+
+                    
+
+                    var HDM = calPlayer.GetField("HeatDebufMultiplier");
+
+                    if (HDM != null)
+                    {
+                        Increment(HDM, 2.25f);
+                    }
+
+            
+                    var CDM = calPlayer.GetField("ColdDebuffMultiplier");
+
+                    if (CDM != null)
+                    {
+                        Increment(CDM, 2.25f);
+                    }
+
+
+                    var SDM = calPlayer.GetField("SicknessDebuffMultiplier");
+
+                    if (SDM != null)
+                    {
+                        Increment(SDM, 2.25f);
+                    }
+
+
+                    var WDM = calPlayer.GetField("WaterDebuffMultiplier");
+
+                    if (WDM != null)
+                    {
+                        Increment(WDM, 2.25f);
+                    }
+
+                    var EDM = calPlayer.GetField("ElectricDebuffMultiplier");
+
+                    if (EDM != null)
+                    {
+                        Increment(EDM, 2.25f);
+                    }
+
+                }
+
+                int GSI = DTCrossMod.CalamityMod.Find<ModBuff>("GodSlayerInferno").Type;
+                player.buffImmune[GSI] = true;
+                player.buffImmune[ModContent.BuffType<Defilement>()] = true;
+            }
+
             if (player.TryGetModPlayer<VoidHeartPlayer>(out var Heart))
             {
                 Heart.Active = true;
@@ -134,14 +210,28 @@ namespace Talid.Content.Equips
 
         public override void AddRecipes()
         {
-            CreateRecipe()
-                .AddIngredient<ShadeHeart>()
-                .AddIngredient(ItemID.StalkersQuiver)
-                .AddIngredient<ThiefsPocketwatchOfEclipse>()
-                .AddIngredient<HematoidVisage>()
-                .AddIngredient<VoidBar>(13)
-                .AddTile<VoidWellTile>()
-            .Register();
+            if (ModLoader.HasMod("TalidCalamity") && ModLoader.TryGetMod("TalidCalamnity", out Mod tC))
+            {
+                CreateRecipe()
+                    .AddIngredient(DTCrossMod.GetItem(tC, "UnfathomableConglomeration").Type)
+                    .AddIngredient(ItemID.StalkersQuiver)
+                    .AddIngredient<ThiefsPocketwatchOfEclipse>()
+                    .AddIngredient<HematoidVisage>()
+                    .AddIngredient<VoidBar>(13)
+                    .AddTile<VoidWellTile>()
+                .Register();
+            }
+            else
+            {
+                CreateRecipe()
+                    .AddIngredient<ShadeHeart>()
+                    .AddIngredient(ItemID.StalkersQuiver)
+                    .AddIngredient<ThiefsPocketwatchOfEclipse>()
+                    .AddIngredient<HematoidVisage>()
+                    .AddIngredient<VoidBar>(13)
+                    .AddTile<VoidWellTile>()
+                .Register();
+            }
         }
     }
 

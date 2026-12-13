@@ -14,24 +14,85 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Projectiles.ParentClasses
 {
-    public class ThrownScepter : ModProjectile
+    /*
+    __/\\\________/\\\______/\\\_        
+     _\/\\\_____/\\\//___/\\\\\\\_       
+      _\/\\\__/\\\//_____\/////\\\_      
+       _\/\\\\\\//\\\_________\/\\\_     
+        _\/\\\//_\//\\\________\/\\\_    
+         _\/\\\____\//\\\_______\/\\\_   
+          _\/\\\_____\//\\\______\/\\\_  
+           _\/\\\______\//\\\_____\/\\\_ 
+            _\///________\///______\///_  
+    https://symboldb.org/font-generator/big/
+    */
+    // For a long time now, there have been absolute messes of classes, such as ThrownScepter and NightmareRoseBoss, that I've wanted a good excuse to tackle.
+    // With the K1 initiative, I got my chance.
+    // Also wanting to add the Brimstone Scroll in the Calamity DLC but realizing that it's gonna be a pain in the ass unless I add cross-mod support in the form
+    // of a more verbose system.
+
+    /// <summary>
+    /// This class describes an effect that can be triggered by projectiles inheriting from the ThrownScepter class.
+    /// <br/> All methods run no code of their own.
+    /// </summary>
+    public abstract class ThrownScepterEffect()
     {
-        public Color ThemeColor { get; set; }
-        public int WidthDim { get; set; }
-        public int HeightDim { get; set; }
-        public int DustType { get; set; }
-        private Color _dustColor;
-        public bool DustUsesColorOnDraw;
-        public Color DustColor
+        /// <summary>
+        /// Used for debug purposes and lookup.
+        /// </summary>
+        public abstract string Name { get; }
+
+        /// <summary>
+        /// Called every tick in AI(). Keep that in mind.
+        /// </summary>
+        public virtual void ConstantEffect()
         {
-            get => _dustColor;
-            set
-            {
-                if (DustUsesColorOnDraw)
-                    _dustColor = value;
-            }
+
         }
 
+        /// <summary>
+        /// Called once when the scepter enters its return state.
+        /// <br/> This also means that it will trigger when colliding with an enemy and/or when hitting a tile.
+        /// </summary>
+        public virtual void ReturnEffect()
+        {
+
+        }
+
+        /// <summary>
+        /// Called once when the scepter collides with a tile.
+        /// </summary>
+        /// <param name="oldVelocity"> The velocity of the scepter during the previous tick. </param>
+        public virtual void TileCollideEffect(Vector2 oldVelocity)
+        {
+
+        }
+
+        /// <summary>
+        /// Called every time the scepter collides with an NPC.
+        /// </summary>
+        /// <param name="target"> the NPC being hit </param>
+        /// <param name="info"></param>
+        public virtual void HitNPCEffect(NPC target, NPC.HitInfo info)
+        {
+
+        }
+    }
+
+    /// <summary>
+    /// The base class for all Thrown Scepter projectiles.
+    /// Handles all behaviour for scrolls and armor set effects.
+    /// </summary>
+    public abstract class ThrownScepter : ModProjectile
+    {
+        public abstract Color ThemeColor { get; }
+        public abstract int WidthDim { get; }
+        public abstract int HeightDim { get; }
+        public virtual int DustType { get; } = -1;
+        public virtual Color DustColor { get; } = Color.White;
+        public virtual bool IgnoresLight { get; } = false;
+
+        public int State = 0;
         public bool returning = false;
         public int flightTime = 0;
         public int HitCount = 0;
@@ -52,11 +113,13 @@ namespace Talid.Content.Projectiles.ParentClasses
 
         public override void SetDefaults()
         {
+            //All thrown scepters have the dimensions of one tile for collision purposes.
+            //NPC collision is handled separately using WidthDim and HeightDim.
             Projectile.width = 16;
             Projectile.height = 16;
+
             Projectile.friendly = true;
             Projectile.penetrate = -1;
-            Projectile.light = 0.5f;
             Projectile.ignoreWater = true;
             Projectile.timeLeft = 9000;
             Projectile.DamageType = ModContent.GetInstance<ScepterClass>();
@@ -66,58 +129,36 @@ namespace Talid.Content.Projectiles.ParentClasses
             Projectile.tileCollide = true;
         }
 
-        public override void SendExtraAI(BinaryWriter writer)
-        {
-            writer.Write(returning);
-            writer.Write(flightTime);
-            writer.Write(HitCount);
-            writer.Write(soundCooldown);
-            writer.Write(existenceTimer);
-            writer.Write(TileCollisions);
-        }
-
-        public override void ReceiveExtraAI(BinaryReader reader)
-        {
-            returning = reader.ReadBoolean();
-            flightTime = reader.ReadInt32();
-            HitCount = reader.ReadInt32();
-            soundCooldown = reader.ReadInt32();
-            existenceTimer = reader.ReadInt32();
-            TileCollisions = reader.ReadInt32();
-        }
-
         public virtual Asset<Texture2D> GlowMask { get; set; } = null;
+
+        public void DrawWind()
+        {
+            Vector2 Size = new Vector2(WidthDim, HeightDim);
+            if (State == 0)
+            {
+                Main.EntitySpriteDraw(DTAssetLib.Cyclone(1).Value, Projectile.Center - Main.screenPosition, null, ThemeColor with { A = 0 } * 0.4f, Projectile.rotation, DTAssetLib.Cyclone(1).Value.Size() / 2, DTAssetLib.Cyclone(1).Value.ScaleRingTextureToMatchRadius(Size.Length(), 296) * Projectile.scale * 0.5f, SpriteEffects.FlipHorizontally, 0);
+            }
+            else
+            {
+                Main.EntitySpriteDraw(DTAssetLib.Cyclone(1).Value, Projectile.Center - Main.screenPosition, null, ThemeColor with { A = 0 } * 0.4f, Projectile.rotation, DTAssetLib.Cyclone(1).Value.Size() / 2, DTAssetLib.Cyclone(1).Value.ScaleRingTextureToMatchRadius(Size.Length(), 296) * Projectile.scale * 0.5f, SpriteEffects.None, 0);
+            }
+
+            Main.EntitySpriteDraw(DTAssetLib.BloomRing.Value, Projectile.Center - Main.screenPosition, null, ThemeColor with { A = 0 } * 0.4f, Projectile.rotation, DTAssetLib.BloomRing.Value.Size() / 2, DTAssetLib.BloomRing.Value.ScaleRingTextureToMatchRadius(Size.Length(), 73) * Projectile.scale * 0.5f, SpriteEffects.None, 0);
+        }
+
         public override bool PreDraw(ref Color lightColor)
         {
-            lightColor = ThemeColor;
-            if (Projectile.timeLeft < 30)
-            {
-                lightColor *= (Projectile.timeLeft / 30f);
-            }
 
             Vector2 Size = new Vector2(WidthDim, HeightDim);
             SpriteBatch spriteBatch = Main.spriteBatch;
             Texture2D projectileTexture = TextureAssets.Projectile[Projectile.type].Value;
-            DTUtils Utility = new DTUtils();
 
             if (!ArmorSetHelper_AetherianShimmerEffects)
             {
-                Opus.StartSpriteBatchWithBlending(spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
 
-                if (returning)
-                {
-                    Main.EntitySpriteDraw(DTAssetLib.Cyclone(1).Value, Projectile.Center - Main.screenPosition, null, lightColor * 0.4f, Projectile.rotation, DTAssetLib.Cyclone(1).Value.Size() / 2, DTAssetLib.Cyclone(1).Value.ScaleRingTextureToMatchRadius(Size.Length(), 296) * Projectile.scale * 0.5f, SpriteEffects.FlipHorizontally, 0);
-                }
-                else
-                {
-                    Main.EntitySpriteDraw(DTAssetLib.Cyclone(1).Value, Projectile.Center - Main.screenPosition, null, lightColor * 0.4f, Projectile.rotation, DTAssetLib.Cyclone(1).Value.Size() / 2, DTAssetLib.Cyclone(1).Value.ScaleRingTextureToMatchRadius(Size.Length(), 296) * Projectile.scale * 0.5f, SpriteEffects.None, 0);
-                }
+                DrawWind();
 
-                Main.EntitySpriteDraw(DTAssetLib.BloomRing.Value, Projectile.Center - Main.screenPosition, null, lightColor * 0.4f, Projectile.rotation, DTAssetLib.BloomRing.Value.Size() / 2, DTAssetLib.BloomRing.Value.ScaleRingTextureToMatchRadius(Size.Length(), 73) * Projectile.scale * 0.5f, SpriteEffects.None, 0);
-
-                Opus.ReturnToDefaultDrawing(spriteBatch);
-
-                Main.EntitySpriteDraw(projectileTexture, Projectile.Center - Main.screenPosition, null, Color.White, Projectile.rotation, projectileTexture.Size() / 2, Projectile.scale, SpriteEffects.None, 0);
+                Main.EntitySpriteDraw(projectileTexture, Projectile.Center - Main.screenPosition, null, IgnoresLight ? Color.White : lightColor, Projectile.rotation, projectileTexture.Size() / 2, Projectile.scale, SpriteEffects.None, 0);
 
                 if (GlowMask != null)
                 {
@@ -128,20 +169,9 @@ namespace Talid.Content.Projectiles.ParentClasses
             {
                 Opus.StartSpriteBatchWithBlending(spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
 
+                DrawWind();
 
-
-                if (returning)
-                {
-                    Main.EntitySpriteDraw(DTAssetLib.Cyclone(1).Value, Projectile.Center - Main.screenPosition, null, OpusColorUtils.Pastel(Main.DiscoColor, 0.4f) * 0.4f, Projectile.rotation, DTAssetLib.Cyclone(1).Value.Size() / 2, DTAssetLib.Cyclone(1).Value.ScaleRingTextureToMatchRadius(Size.Length(), 296) * Projectile.scale * 0.5f, SpriteEffects.FlipHorizontally, 0);
-                }
-                else
-                {
-                    Main.EntitySpriteDraw(DTAssetLib.Cyclone(1).Value, Projectile.Center - Main.screenPosition, null, OpusColorUtils.Pastel(Main.DiscoColor, 0.4f) * 0.4f, Projectile.rotation, DTAssetLib.Cyclone(1).Value.Size() / 2, DTAssetLib.Cyclone(1).Value.ScaleRingTextureToMatchRadius(Size.Length(), 296) * Projectile.scale * 0.5f, SpriteEffects.None, 0);
-                }
-
-                Main.EntitySpriteDraw(DTAssetLib.BloomRing.Value, Projectile.Center - Main.screenPosition, null, OpusColorUtils.Pastel(Main.DiscoColor, 0.4f) * 0.4f, Projectile.rotation, DTAssetLib.BloomRing.Value.Size() / 2, DTAssetLib.BloomRing.Value.ScaleRingTextureToMatchRadius(Size.Length(), 73) * Projectile.scale * 0.5f, SpriteEffects.None, 0);
-
-                Main.EntitySpriteDraw(projectileTexture, Projectile.Center - Main.screenPosition, null, OpusColorUtils.Pastel(Main.DiscoColor, 0.4f) * 0.6f, Projectile.rotation, projectileTexture.Size() / 2, Projectile.scale, SpriteEffects.None, 0);
+                Main.EntitySpriteDraw(projectileTexture, Projectile.Center - Main.screenPosition, null, OpusColorUtils.Pastel(Main.DiscoColor, 0.4f) with { A = 0 } * 0.6f, Projectile.rotation, projectileTexture.Size() / 2, Projectile.scale, SpriteEffects.None, 0);
 
                 Opus.ReturnToDefaultDrawing(spriteBatch);
             }
@@ -207,10 +237,11 @@ namespace Talid.Content.Projectiles.ParentClasses
             );
         }
 
-        public event EventHandler? OnReturnEvent;
+
+
         public virtual void OnReturn()
         {
-            OnReturnEvent?.Invoke(this, EventArgs.Empty);
+            
         }
 
         public bool OnReturnFlag = false;
@@ -235,9 +266,12 @@ namespace Talid.Content.Projectiles.ParentClasses
                 TileCollideFXTimer -= 1f;
             }
 
-            Player player = Main.player[Projectile.owner];
+            foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
+            {
+                effect.ConstantEffect();
+            }
 
-            if (Projectile.Distance(player.Center) < 25 || ArmorSetHelper_AetherianShimmerEffects)
+            if (Projectile.Distance(Owner.Center) < 25 || ArmorSetHelper_AetherianShimmerEffects)
             {
                 Projectile.tileCollide = false;
             }
@@ -249,15 +283,18 @@ namespace Talid.Content.Projectiles.ParentClasses
             Projectile.rotation += (Projectile.velocity.Length() * 0.03f) * Projectile.direction;
             OldRotations.Add(Projectile.rotation);
 
-            if (Main.rand.NextBool(3) && !ArmorSetHelper_AetherianShimmerEffects)
+            if (DustType > -1)
             {
-                Dust dust = Dust.NewDustPerfect(Projectile.Center, DustType, Projectile.velocity * 0.2f, 100, DustColor, 1.2f);
-                dust.noGravity = true;
-            }
-            else if (Main.rand.NextBool(3) && ArmorSetHelper_AetherianShimmerEffects)
-            {
-                Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.TintableDustLighted, Projectile.velocity * 0.2f, 100, OpusColorUtils.Pastel(Main.DiscoColor, 0.4f), 1.2f);
-                dust.noGravity = true;
+                if (Main.rand.NextBool(3) && !ArmorSetHelper_AetherianShimmerEffects)
+                {
+                    Dust dust = Dust.NewDustPerfect(Projectile.Center, DustType, Projectile.velocity * 0.2f, 100, DustColor, 1.2f);
+                    dust.noGravity = true;
+                }
+                else if (Main.rand.NextBool(3) && ArmorSetHelper_AetherianShimmerEffects)
+                {
+                    Dust dust = Dust.NewDustPerfect(Projectile.Center, DustID.TintableDustLighted, Projectile.velocity * 0.2f, 100, OpusColorUtils.Pastel(Main.DiscoColor, 0.4f), 1.2f);
+                    dust.noGravity = true;
+                }
             }
 
             DTConfig config = ModContent.GetInstance<DTConfig>();
@@ -265,37 +302,41 @@ namespace Talid.Content.Projectiles.ParentClasses
 
 
 
-            if (!returning)
+            if (State == 0)
             {
 
                 flightTime++;
-                float returnDelayMultiplier = 1f + (player.ScepterClass().Range * 0.01f);
+                float returnDelayMultiplier = 1f + (Owner.ScepterClass().Range * 0.01f);
                 int baseFlightTime = 60;
                 if (flightTime >= baseFlightTime * returnDelayMultiplier)
                 {
                     if (config.EnableDebugMessages)
                     {
-                        Main.NewText($"Range: {player.ScepterClass().Range}, FlightTime: {flightTime}, Multiplier: {returnDelayMultiplier}");
+                        Main.NewText($"Range: {Owner.ScepterClass().Range}, FlightTime: {flightTime}, Multiplier: {returnDelayMultiplier}");
                     }
                     returnspeed = 24f;
                     returning = true;
                 }
             }
 
-            if (returning)
+            if (State == 1)
             {
 
                 if (!OnReturnFlag)
                 {
+                    foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
+                    {
+                        effect.ReturnEffect();
+                    }
                     OnReturn();
                     OnReturnFlag = true;
                 }
-                ArmCatchAnimate(player);
+                ArmCatchAnimate(Owner);
 
-                Projectile.SmoothMoveToPoint(player.MountedCenter, returnspeed * (player.ScepterClass().ThrowSpeedModifier), 100);
+                Projectile.SmoothMoveToPoint(Owner.MountedCenter, returnspeed * (Owner.ScepterClass().ThrowSpeedModifier), 100);
 
                 // If close enough, remove the projectile
-                if (Projectile.Distance(player.Center) < 50) // 8 pixels radius
+                if (Projectile.Distance(Owner.Center) < 50) // 8 pixels radius
                 {
                     HitCount = 0;
                     existenceTimer = 0;
@@ -306,14 +347,17 @@ namespace Talid.Content.Projectiles.ParentClasses
 
         public override void OnKill(int timeLeft)
         {
-            if (!returning && TileCollisions >= 5)
+            if (State == 0 && TileCollisions >= 5)
             {
                 for (int u = 0; u < 6; u++)
                 {
-                    Dust.NewDustPerfect(Projectile.Center, DustType, Main.rand.NextVector2CircularEdge(60, 60), 0, DustColor, 1.35f);
+                    if (DustType > -1)
+                    {
+                        Dust.NewDustPerfect(Projectile.Center, DustType, Main.rand.NextVector2CircularEdge(60, 60), 0, DustColor, 1.35f);
+                    }
                 }
             }
-            returning = false;
+            State = 0;
         }
 
         public void ArmCatchAnimate(Player player)
@@ -340,31 +384,27 @@ namespace Talid.Content.Projectiles.ParentClasses
             }
         }
 
-        public EventHandler<NPC>? HitNPCEvent;
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             target.AddBuff(BuffID.Confused, 120);
             SoundEngine.PlaySound(SoundID.Item175, Projectile.position);
             HitCount += 1;
 
-            HitNPCEvent?.Invoke(this, target);
+            foreach(ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
+            {
+                effect.HitNPCEffect(target, hit);
+            }
 
-            returning = true;
+            State = 1;
         }
 
-        public event EventHandler? TileCollideEvent;
 
         /// <summary>
         /// Use this for any tile collision effects. Always return base at the end so that the timer works right.
         /// </summary>
-        public void TileCollideEffects()
+        public virtual void TileCollideEffects(ref Vector2 oldVelocity)
         {
-            if (TileCollideFXTimer <= 0f)
-            {
-                //Blah Blah run here.
-                TileCollideEvent?.Invoke(this, EventArgs.Empty);
-                TileCollideFXTimer = ModContent.GetInstance<DTConfig>().ScepterTileCollsionsCooldown;
-            }
+            
         }
 
         private void CommonTileCollideEffects(ref Vector2 oldVelocity)
@@ -389,16 +429,26 @@ namespace Talid.Content.Projectiles.ParentClasses
                 TileCollisions = 0;
             }
 
-
-            for (int i = 0; i < 10; i++)
+            if (DustType > -1)
             {
-                Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustType, oldVelocity.X * 0.5f, oldVelocity.Y * 0.5f, 0, DustColor, 1.5f);
-                dust.noGravity = true;
-                dust.fadeIn = 1.5f;
+                for (int i = 0; i < 10; i++)
+                {
+                    Dust dust = Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustType, oldVelocity.X * 0.5f, oldVelocity.Y * 0.5f, 0, DustColor, 1.5f);
+                    dust.noGravity = true;
+                    dust.fadeIn = 1.5f;
+                }
             }
 
-            // Activate return phase
-            returning = true;
+            if (TileCollideFXTimer <= 0f)
+            {
+                foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
+                {
+                    effect.TileCollideEffect(oldVelocity);
+                }
+                TileCollideFXTimer = ModContent.GetInstance<DTConfig>().ScepterTileCollsionsCooldown;
+            }
+
+            State = 1;
         }
 
         public override bool OnTileCollide(Vector2 oldVelocity)
@@ -407,10 +457,10 @@ namespace Talid.Content.Projectiles.ParentClasses
             {
                 CommonTileCollideEffects(ref oldVelocity);
 
-                TileCollideEffects();
+                TileCollideEffects(ref oldVelocity);
             }
 
-            return false; // Prevents the projectile from being destroyed on collision
+            return false;
         }
 
     }

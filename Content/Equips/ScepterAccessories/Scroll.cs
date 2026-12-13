@@ -155,97 +155,13 @@ namespace Talid.Content.Equips.ScepterAccessories
         }
     }
 
-    public class ScrollManager
+    public class ScrollManager : ModPlayer
     {
-        public static readonly Dictionary<Player, List<EventHandler>> TileEventSubscriptions = new();
-        public static readonly Dictionary<Player, List<EventHandler<NPC>>> HitNPCEventSubscriptions = new();
-        public static readonly Dictionary<Player, List<EventHandler>> OnReturnEventSubscriptions = new();
+        public List<ThrownScepterEffect> CurrentEffects = new();
 
-
-
-        public static void AddTileEffect(Player player, EventHandler handler)
+        public override void ResetEffects()
         {
-            ThrownScepter thrownScepter = Main.projectile.First(n => n.active && n.owner == player.whoAmI).ModProjectile as ThrownScepter;
-            thrownScepter.TileCollideEvent += handler;
-
-            if (!TileEventSubscriptions.TryGetValue(player, out var handlers))
-            {
-                TileEventSubscriptions[player] = handlers = [];
-            }
-
-            handlers.Add(handler);
-        }
-
-        public static void AddReturnEffect(Player player, EventHandler handler)
-        {
-            ThrownScepter thrownScepter = Main.projectile.First(n => n.active && n.owner == player.whoAmI).ModProjectile as ThrownScepter;
-            thrownScepter.OnReturnEvent += handler;
-
-            if (!OnReturnEventSubscriptions.TryGetValue(player, out var handlers))
-            {
-                OnReturnEventSubscriptions[player] = handlers = [];
-            }
-
-            handlers.Add(handler);
-        }
-
-        public static void AddHitNPCEffect(Player player, NPC target, EventHandler<NPC> handler)
-        {
-            ThrownScepter thrownScepter = Main.projectile.First(n => n.active && n.owner == player.whoAmI).ModProjectile as ThrownScepter;
-            thrownScepter.HitNPCEvent += handler;
-
-            if (!HitNPCEventSubscriptions.TryGetValue(player, out var handlers))
-            {
-                HitNPCEventSubscriptions[player] = handlers = [];
-            }
-
-            handlers.Add(handler);
-        }
-
-        public static void RemoveAllTileEffects(Player player)
-        {
-            ThrownScepter thrownScepter = Main.projectile.First(n => n.active && n.owner == player.whoAmI).ModProjectile as ThrownScepter;
-
-            if (!TileEventSubscriptions.TryGetValue(player, out var handlers))
-                return;
-
-            foreach (EventHandler handler in handlers)
-            {
-                thrownScepter.TileCollideEvent -= handler;
-            }
-
-            TileEventSubscriptions.Remove(player);
-        }
-
-        public static void RemoveAllReturnEffects(Player player)
-        {
-            ThrownScepter thrownScepter = Main.projectile.First(n => n.active && n.owner == player.whoAmI).ModProjectile as ThrownScepter;
-
-            if (!OnReturnEventSubscriptions.TryGetValue(player, out var handlers))
-                return;
-
-            foreach (EventHandler handler in handlers)
-            {
-                thrownScepter.OnReturnEvent -= handler;
-            }
-
-            OnReturnEventSubscriptions.Remove(player);
-        }
-
-        public static void RemoveAllHitNPCEffects(Player player)
-        {
-
-            ThrownScepter thrownScepter = Main.projectile.First(n => n.active && n.owner == player.whoAmI).ModProjectile as ThrownScepter;
-
-            if (!HitNPCEventSubscriptions.TryGetValue(player, out var handlers))
-                return;
-
-            foreach (EventHandler<NPC> handler in handlers)
-            {
-                thrownScepter.HitNPCEvent -= handler;
-            }
-
-            HitNPCEventSubscriptions.Remove(player);
+            CurrentEffects.Clear();
         }
     }
 

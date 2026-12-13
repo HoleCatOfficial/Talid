@@ -105,7 +105,6 @@ global using Talid.Content.Projectiles.WyvernSoul;
 global using Talid.Content.RangedItems;
 global using Talid.Content.Remnants;
 global using Talid.Content.Resources;
-global using Talid.Content.Resources.Cloths;
 global using Talid.Content.RiftArsenal;
 global using Talid.Content.RiftBiome;
 global using Talid.Content.RiftBiome.RiftDesertResources;

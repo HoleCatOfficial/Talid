@@ -1634,11 +1634,11 @@ namespace Talid.Content.Entities
         {
             SunlightModification.Reset();
             //SoundEngine.StopTrackedSounds();
-
+            ModContent.GetInstance<WyvernCorpseMasochistMusicVolumeRestorationSystem>().ShouldFadeBackMusic = true;
             if (TalidMod.MasochistIsActive)
             {
                 ScreenFlashSystem.FlashIntensity = 1f;
-                ModContent.GetInstance<WyvernCorpseMasochistMusicVolumeRestorationSystem>().ShouldFadeBackMusic = true;
+                
             }
 
         }
@@ -1674,10 +1674,6 @@ namespace Talid.Content.Entities
             {
                 storedVolume = head.StoredVolume;
 
-            }
-            else
-            {
-                ShouldFadeBackMusic = true;
             }
 
             if (ShouldFadeBackMusic)

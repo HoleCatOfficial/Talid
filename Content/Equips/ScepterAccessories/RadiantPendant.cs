@@ -7,6 +7,10 @@ namespace Talid.Content.Equips.ScepterAccessories
 {
     public class RadiantPendant : ModItem
     {
+        public override void SetStaticDefaults()
+        {
+            DTUtils.NoEquipWith[Type] = [ModContent.ItemType<AdamantPendant>(), ModContent.ItemType<AzurePendant>(), ModContent.ItemType<MythicPendant>(), ModContent.ItemType<OrchidPendant>(), ModContent.ItemType<RadiantPendant>(), ModContent.ItemType<TitanPendant>()];
+        }
         public override void SetDefaults()
         {
             Item.width = 30;
@@ -15,12 +19,6 @@ namespace Talid.Content.Equips.ScepterAccessories
             Item.rare = ModContent.RarityType<WineRarity>();
             Item.accessory = true;
         }
-
-        public override bool CanAccessoryBeEquippedWith(Item equippedItem, Item incomingItem, Player player)
-        {
-            return (incomingItem.type != ModContent.ItemType<PendantofUnity>() || incomingItem.type != ModContent.ItemType<ElementalPendant>());
-        }
-
         public static readonly float DMGBonus = 0.10f;
         public static readonly int CritBonus = 10;
         public static readonly int RangeBonus = 25;
