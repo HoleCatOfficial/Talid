@@ -50,7 +50,7 @@ namespace Talid.Content.Equips
 
             if (Main.player[projectile.owner].GetModPlayer<HematoidVisagePlayer>().Active)
             {
-                if (projectile.type != ModContent.ProjectileType<HematoidBlob>() && !DTUtils.ThrowerProjectilesThatCantTriggerEquipEffects[projectile.type] && (projectile.DamageType.CountsAsClass(DamageClass.Throwing) || projectile.DamageType == DamageClass.Ranged) && Main.rand.NextBool(5))
+                if (projectile.type != ModContent.ProjectileType<HematoidBlob>() && !DTUtils.CantTriggerEquipEffects[projectile.type] && (projectile.DamageType.CountsAsClass(DamageClass.Throwing) || projectile.DamageType == DamageClass.Ranged) && Main.rand.NextBool(5))
                 {
                     Vector2 v = projectile.velocity;
                     v.Normalize();

@@ -1,5 +1,7 @@
-﻿using OpusLib.Content.Helpers;
+﻿using Microsoft.Xna.Framework;
+using OpusLib.Content.Helpers;
 using Terraria;
+using Terraria.DataStructures;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -15,7 +17,7 @@ namespace Talid.Content.Scepter
         {
             base.SetStaticDefaults();
 
-            OpusNPCDropHelper.DropsFromNPC[Type] = new NPCDropData(NPCID.BloodNautilus, ItemDropRule.Common(Type, 5));
+            OpusNPCDropHelper.DropsFromNPC[Type] = new NPCDropData(NPCID.BloodNautilus, ItemDropRule.ByCondition(new Conditions.BeatAnyMechBoss(), Type, 3));
         }
 
         public override void SetDefaults()
@@ -43,6 +45,10 @@ namespace Talid.Content.Scepter
             base.SetDefaults();
         }
 
+        public override bool Shoot(Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            return base.Shoot(player, source, position, velocity, type, damage, knockback);
+        }
         public override void ShootDefaults()
         {
             base.ShootDefaults();

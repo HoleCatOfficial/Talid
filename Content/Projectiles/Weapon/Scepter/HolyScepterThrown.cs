@@ -16,15 +16,6 @@ namespace Talid.Content.Projectiles.Weapon.Scepter
             DustType = DustID.RedTorch;
             base.SetDefaults();
         }
-
-        public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
-        {
-            Player player = Main.player[Main.myPlayer];  // Accessing the current player
-            SoundEngine.PlaySound(SoundID.Item113, Projectile.position);
-            HitCount += 1;
-            //PRTLoader.NewParticle(PRTLoader.GetParticleID<BloomRingSharp>(), target.Center, Vector2.Zero, Color.Red, 0.025f);
-            base.OnHitNPC(target, hit, damageDone);
-        }
     }
 }
 

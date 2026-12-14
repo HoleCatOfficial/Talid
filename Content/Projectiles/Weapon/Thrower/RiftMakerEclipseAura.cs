@@ -17,7 +17,7 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
 
         public override void SetStaticDefaults()
         {
-            DTUtils.ThrowerProjectilesThatCantTriggerEquipEffects[Type] = true;
+            DTUtils.CantTriggerEquipEffects[Type] = true;
         }
         public override void SetDefaults()
         {
@@ -151,7 +151,7 @@ namespace Talid.Content.Projectiles.Weapon.Thrower
 
         public override void SetStaticDefaults()
         {
-            DTUtils.ThrowerProjectilesThatCantTriggerEquipEffects[Type] = true;
+            DTUtils.CantTriggerEquipEffects[Type] = true;
         }
         public override void SetDefaults()
         {

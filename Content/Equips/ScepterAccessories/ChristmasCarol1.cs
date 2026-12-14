@@ -1,4 +1,7 @@
 using Terraria;
+using Terraria.Audio;
+using Terraria.ID;
+using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.ScepterAccessories
 {
@@ -6,6 +9,7 @@ namespace Talid.Content.Equips.ScepterAccessories
     {
         public override void SetDefaults()
         {
+            base.SetDefaults();
             Item.width = 32;
             Item.height = 30;
             Item.accessory = true;
@@ -13,11 +17,22 @@ namespace Talid.Content.Equips.ScepterAccessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            foreach (Projectile proj in Main.projectile)
+            player.ThrownScepterEffects().Add(new ScepterPineNeedles());
+        }
+    }
+
+    public class ScepterPineNeedles : ThrownScepterEffect
+    {
+        public override string Name => "PineNeedles";
+
+        public override void ReturnEffect(Projectile projectile)
+        {
+            if (Main.rand.NextBool(5))
             {
-                if (proj.TryGetGlobalProjectile<ScrollScepterProj>(out ScrollScepterProj Scptr))
+                SoundEngine.PlaySound(SoundID.Item17, projectile.Center);
+                for (int i = 0; i < 9; i++)
                 {
-                    Scptr.ChristmasScroll1 = true;
+                    Projectile.NewProjectile(projectile.GetSource_FromAI(), projectile.Center, Main.rand.NextVector2Circular(10f, 10f), ModContent.ProjectileType<PineNeedle>(), (int)(projectile.damage * 0.2f), 6, projectile.owner);
                 }
             }
         }

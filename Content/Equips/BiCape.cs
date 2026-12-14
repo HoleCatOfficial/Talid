@@ -21,15 +21,5 @@ namespace Talid.Content.Equips
             Item.backSlot = realBackSlot;
             Item.accessory = true;
         }
-
-        public override void AddRecipes()
-        {
-            CreateRecipe()
-                .AddIngredient<PurpleCloth>(7)
-                .AddIngredient<VioletCloth>(5)
-                .AddIngredient<BlueCloth>(7)
-                .AddTile(TileID.Loom)
-                .Register();
-        }
     }
 }

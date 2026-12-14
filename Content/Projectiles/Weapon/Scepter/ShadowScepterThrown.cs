@@ -75,7 +75,7 @@ namespace Talid.Content.Projectiles.Weapon.Scepter
 
         public override void OnKill(int timeLeft)
         {
-            SoundEngine.StopTrackedSounds();
+            
             base.OnKill(timeLeft);
         }
     }

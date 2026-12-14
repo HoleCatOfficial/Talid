@@ -14,7 +14,7 @@ namespace Talid.Content.Projectiles.Weapon.Scepter
             WidthDim = 54;
             HeightDim = 54;
             DustType = DustID.FireworksRGB;
-            DustUsesColorOnDraw = true;
+            DustColor = ColorLib.StellarFireGradient(flightTime / (float)baseFlightTime);
             base.SetDefaults();
         }
     }

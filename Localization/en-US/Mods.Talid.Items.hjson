@@ -2964,17 +2964,17 @@ Scroll: {
 }
 
 ChristmasCarol1: {
-	DisplayName: Christmas Carol
-	Tooltip: Thrown Scepters have a chance to release tens of pine needles outward as they travel.
+	DisplayName: Holiday Caroler's Collection (Volume I)
+	Tooltip: Thrown Scepters have a chance to release a burst of pine needles upon returning.
 }
 
 ChristmasCarol2: {
-	DisplayName: Christmas Carol
-	Tooltip: Thrown Scepters have a chance to release multiple ornaments outward as they travel that explode after a moment.
+	DisplayName: Holiday Caroler's Collection (Volume II)
+	Tooltip: Throwing Scepters have a chance to release multiple ornaments that linger in the air.
 }
 
 ChristmasCarol3: {
-	DisplayName: Christmas Carol
+	DisplayName: Holiday Caroler's Collection (Volume III)
 	Tooltip: Thrown Scepters have a chance to release tens of snowflakes outward as they travel.
 }
 
@@ -3233,7 +3233,7 @@ SpectralThiefHeadgear: {
 
 CursedFlameScroll: {
 	DisplayName: Cursed Flame Scroll
-	Tooltip: Englufs your scepter in an aura. All enemies inside the aura are afflicted with Cursed Inferno.
+	Tooltip: Thrown scepters have a chance to create 3 unholy eyes when hitting an npc that slow before shooting a fireball.
 }
 
 IchorScroll: {
@@ -4424,7 +4424,7 @@ ManaWand: {
 
 StarFangNecklace: {
 	DisplayName: Star Fang Necklace
-	Tooltip: "Melee attacks ignore 13 points of enemy defense."
+	Tooltip: Melee attacks ignore 13 points of enemy defense.
 }
 
 ConstitutionT2_Crimtane: {

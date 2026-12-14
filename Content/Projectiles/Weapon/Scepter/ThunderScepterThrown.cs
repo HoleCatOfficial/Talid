@@ -35,7 +35,6 @@ namespace Talid.Content.Projectiles.Weapon.Scepter
 
             if (player.controlUseTile && player.HeldItem.type == ModContent.ItemType<ThunderScepter>())
             {
-                returning = false;
                 Projectile.SmoothMoveToPoint(Main.MouseWorld, 32f, 100f);
 
                 if (Projectile.ai[0] % 15 == 0)
@@ -73,24 +72,7 @@ namespace Talid.Content.Projectiles.Weapon.Scepter
                 }
 
             }
-            else
-            {
-                returning = true;
-            }
-
-            if (returning)
-            {
-                ArmCatchAnimate(player);
-
-                Projectile.SmoothMoveToPoint(player.MountedCenter, 32f, 100f);
-
-                if (Projectile.Distance(player.MountedCenter) < 32)
-                {
-                    HitCount = 0;
-                    existenceTimer = 0;
-                    Projectile.Kill();
-                }
-            }
+     
         }
     }
 }

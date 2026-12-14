@@ -185,12 +185,6 @@ namespace Talid
                 rarity: 0.70f
             );
             ChestLootSystem.RegisterChestLoot(
-                ChestID.Water,
-                ModContent.ItemType<CoralScepter>(),
-                stack: 1,
-                rarity: 0.66666666666f
-            );
-            ChestLootSystem.RegisterChestLoot(
                 ChestID.Gold,
                 ModContent.ItemType<InsurgentCirclet>(),
                 stack: 1,

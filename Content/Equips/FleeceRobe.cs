@@ -47,9 +47,7 @@ namespace Talid.Content.Equips
         public override void AddRecipes()
         {
             CreateRecipe()
-            .AddIngredient<BrownCloth>()
-            .AddIngredient<CyanCloth>()
-            .AddIngredient<LimeCloth>()
+            .AddIngredient(ItemID.Silk, 12)
             .Register();
         }
     }

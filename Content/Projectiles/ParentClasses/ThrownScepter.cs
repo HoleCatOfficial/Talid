@@ -8,6 +8,7 @@ using OpusLib.Content.Helpers;
 using ReLogic.Content;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -37,6 +38,7 @@ namespace Talid.Content.Projectiles.ParentClasses
     /// </summary>
     public abstract class ThrownScepterEffect()
     {
+
         /// <summary>
         /// Used for debug purposes and lookup.
         /// </summary>
@@ -45,7 +47,7 @@ namespace Talid.Content.Projectiles.ParentClasses
         /// <summary>
         /// Called every tick in AI(). Keep that in mind.
         /// </summary>
-        public virtual void ConstantEffect()
+        public virtual void ConstantEffect(Projectile projectile)
         {
 
         }
@@ -54,7 +56,7 @@ namespace Talid.Content.Projectiles.ParentClasses
         /// Called once when the scepter enters its return state.
         /// <br/> This also means that it will trigger when colliding with an enemy and/or when hitting a tile.
         /// </summary>
-        public virtual void ReturnEffect()
+        public virtual void ReturnEffect(Projectile projectile)
         {
 
         }
@@ -63,7 +65,7 @@ namespace Talid.Content.Projectiles.ParentClasses
         /// Called once when the scepter collides with a tile.
         /// </summary>
         /// <param name="oldVelocity"> The velocity of the scepter during the previous tick. </param>
-        public virtual void TileCollideEffect(Vector2 oldVelocity)
+        public virtual void TileCollideEffect(Projectile projectile, Vector2 oldVelocity)
         {
 
         }
@@ -73,33 +75,40 @@ namespace Talid.Content.Projectiles.ParentClasses
         /// </summary>
         /// <param name="target"> the NPC being hit </param>
         /// <param name="info"></param>
-        public virtual void HitNPCEffect(NPC target, NPC.HitInfo info)
+        public virtual void HitNPCEffect(Projectile projectile, NPC target, NPC.HitInfo info)
         {
 
         }
     }
 
+    
+
+
+    //While ideally I would have made this into an abstract class, that would have broken all existing scepters.
+    // I dont quite feel like uprooting this entire thing right now, so I won't.
+
     /// <summary>
     /// The base class for all Thrown Scepter projectiles.
     /// Handles all behaviour for scrolls and armor set effects.
     /// </summary>
-    public abstract class ThrownScepter : ModProjectile
+    public class ThrownScepter : ModProjectile
     {
-        public abstract Color ThemeColor { get; }
-        public abstract int WidthDim { get; }
-        public abstract int HeightDim { get; }
-        public virtual int DustType { get; } = -1;
-        public virtual Color DustColor { get; } = Color.White;
-        public virtual bool IgnoresLight { get; } = false;
+        public Color ThemeColor;
+        public int WidthDim;
+        public int HeightDim; 
+        public int DustType = -1;
+        public Color DustColor = Color.White;
+        public  bool IgnoresLight = false;
 
-        public int State = 0;
-        public bool returning = false;
-        public int flightTime = 0;
-        public int HitCount = 0;
-        public int soundCooldown = 0;
-        public int existenceTimer = 0;
-        public int TileCollisions = 0;
-        public float TileCollideFXTimer = 0f;
+        
+        
+        public int State { get; private set; } = 0;
+        public int flightTime { get; private set; } = 0;
+        public int HitCount { get; private set; } = 0;
+        public int soundCooldown { get; private set; } = 0;
+        public int existenceTimer { get; private set; } = 0;
+        public int TileCollisions { get; private set; } = 0;
+        public float TileCollideFXTimer { get; private set; } = 0f;
 
         public bool ArmorSetHelper_AetherianShimmerEffects = false;
 
@@ -188,6 +197,71 @@ namespace Talid.Content.Projectiles.ParentClasses
         public override void AI()
         {
             Projectile.scale = 1f * Owner.GetAdjustedItemScale(Owner.HeldItem);
+
+            Sounds();
+
+            if (TileCollideFXTimer > 0)
+            {
+                TileCollideFXTimer -= 1f;
+            }
+
+            foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentThrownEffects)
+            {
+                effect.ConstantEffect(Projectile);
+            }
+
+            returningTileCollision();
+
+            Projectile.rotation += (Projectile.velocity.Length() * 0.03f) * Projectile.direction;
+            OldRotations.Add(Projectile.rotation);
+
+            if (!DTOptimizationsConfig.instance.DisableExcessDusts)
+            {
+                DustSpawn();
+            }
+
+            if (State == 0)
+            {
+
+                flightTime++;
+                float returnDelayMultiplier = 1f + (Owner.ScepterClass().Range * 0.01f);
+                int baseFlightTime = 60;
+                if (flightTime >= baseFlightTime * returnDelayMultiplier)
+                {
+                    if (DTConfig.instance.EnableDebugMessages)
+                    {
+                        Main.NewText($"Range: {Owner.ScepterClass().Range}, FlightTime: {flightTime}, Multiplier: {returnDelayMultiplier}");
+                    }
+                    returnspeed = 24f;
+                    State = 1;
+                }
+            }
+
+            if (State == 1)
+            {
+
+                if (!OnReturnFlag)
+                {
+                    foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentThrownEffects)
+                    {
+                        effect.ReturnEffect(Projectile);
+                    }
+                    OnReturn();
+                    OnReturnFlag = true;
+                }
+                ArmCatchAnimate(Owner);
+
+                Projectile.SmoothMoveToPoint(Owner.MountedCenter, returnspeed * (Owner.ScepterClass().ThrowSpeedModifier), 100);
+
+                // If close enough, remove the projectile
+                if (Projectile.Distance(Owner.Center) < 50) // 8 pixels radius
+                {
+                    HitCount = 0;
+                    existenceTimer = 0;
+                    Projectile.Kill();
+                }
+            }
+
             DefaultBehaviour();
             EnchantmentVisuals();
         }
@@ -247,30 +321,19 @@ namespace Talid.Content.Projectiles.ParentClasses
         public bool OnReturnFlag = false;
         List<float> OldRotations = new();
         float returnspeed = 12f;
-        public virtual void DefaultBehaviour()
-        {
-            // Decrease the cooldown timer on each tick
-            if (soundCooldown > 0)
-            {
-                soundCooldown--;
-            }
 
-            if (soundCooldown <= 0)
+        void Sounds()
+        {
+            soundCooldown++;
+
+            if (soundCooldown % 30 == 0)
             {
                 SoundEngine.PlaySound(SoundID.Item169);
-                soundCooldown = 30;
             }
+        }
 
-            if (TileCollideFXTimer > 0)
-            {
-                TileCollideFXTimer -= 1f;
-            }
-
-            foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
-            {
-                effect.ConstantEffect();
-            }
-
+        void returningTileCollision()
+        {
             if (Projectile.Distance(Owner.Center) < 25 || ArmorSetHelper_AetherianShimmerEffects)
             {
                 Projectile.tileCollide = false;
@@ -279,9 +342,10 @@ namespace Talid.Content.Projectiles.ParentClasses
             {
                 Projectile.tileCollide = true;
             }
+        }
 
-            Projectile.rotation += (Projectile.velocity.Length() * 0.03f) * Projectile.direction;
-            OldRotations.Add(Projectile.rotation);
+        void DustSpawn()
+        {
 
             if (DustType > -1)
             {
@@ -297,63 +361,25 @@ namespace Talid.Content.Projectiles.ParentClasses
                 }
             }
 
-            DTConfig config = ModContent.GetInstance<DTConfig>();
-            DTOptimizationsConfig optcfg = ModContent.GetInstance<DTOptimizationsConfig>();
+        }
 
-
-
-            if (State == 0)
-            {
-
-                flightTime++;
-                float returnDelayMultiplier = 1f + (Owner.ScepterClass().Range * 0.01f);
-                int baseFlightTime = 60;
-                if (flightTime >= baseFlightTime * returnDelayMultiplier)
-                {
-                    if (config.EnableDebugMessages)
-                    {
-                        Main.NewText($"Range: {Owner.ScepterClass().Range}, FlightTime: {flightTime}, Multiplier: {returnDelayMultiplier}");
-                    }
-                    returnspeed = 24f;
-                    returning = true;
-                }
-            }
-
-            if (State == 1)
-            {
-
-                if (!OnReturnFlag)
-                {
-                    foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
-                    {
-                        effect.ReturnEffect();
-                    }
-                    OnReturn();
-                    OnReturnFlag = true;
-                }
-                ArmCatchAnimate(Owner);
-
-                Projectile.SmoothMoveToPoint(Owner.MountedCenter, returnspeed * (Owner.ScepterClass().ThrowSpeedModifier), 100);
-
-                // If close enough, remove the projectile
-                if (Projectile.Distance(Owner.Center) < 50) // 8 pixels radius
-                {
-                    HitCount = 0;
-                    existenceTimer = 0;
-                    Projectile.Kill();
-                }
-            }
+        public virtual void DefaultBehaviour()
+        {
+            
         }
 
         public override void OnKill(int timeLeft)
         {
             if (State == 0 && TileCollisions >= 5)
             {
-                for (int u = 0; u < 6; u++)
+                if (DTOptimizationsConfig.instance.DisableExcessDusts)
                 {
-                    if (DustType > -1)
+                    for (int u = 0; u < 6; u++)
                     {
-                        Dust.NewDustPerfect(Projectile.Center, DustType, Main.rand.NextVector2CircularEdge(60, 60), 0, DustColor, 1.35f);
+                        if (DustType > -1)
+                        {
+                            Dust.NewDustPerfect(Projectile.Center, DustType, Main.rand.NextVector2CircularEdge(60, 60), 0, DustColor, 1.35f);
+                        }
                     }
                 }
             }
@@ -390,9 +416,9 @@ namespace Talid.Content.Projectiles.ParentClasses
             SoundEngine.PlaySound(SoundID.Item175, Projectile.position);
             HitCount += 1;
 
-            foreach(ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
+            foreach(ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentThrownEffects)
             {
-                effect.HitNPCEffect(target, hit);
+                effect.HitNPCEffect(Projectile, target, hit);
             }
 
             State = 1;
@@ -441,9 +467,9 @@ namespace Talid.Content.Projectiles.ParentClasses
 
             if (TileCollideFXTimer <= 0f)
             {
-                foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentEffects)
+                foreach (ThrownScepterEffect effect in Owner.GetModPlayer<ScrollManager>().CurrentThrownEffects)
                 {
-                    effect.TileCollideEffect(oldVelocity);
+                    effect.TileCollideEffect(Projectile, oldVelocity);
                 }
                 TileCollideFXTimer = ModContent.GetInstance<DTConfig>().ScepterTileCollsionsCooldown;
             }

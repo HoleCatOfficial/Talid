@@ -43,7 +43,7 @@ namespace Talid.Content.Projectiles.Weapon.Classless
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
             ProjectileID.Sets.TrailingMode[Type] = 3;
             ProjectileID.Sets.TrailCacheLength[Type] = 20;
-            DTUtils.ThrowerProjectilesThatCantTriggerEquipEffects[Type] = true;
+            DTUtils.CantTriggerEquipEffects[Type] = true;
         }
 
         public int variant;

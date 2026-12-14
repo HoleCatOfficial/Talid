@@ -13,7 +13,7 @@ namespace Talid.Content.Projectiles.Boss.WyvernCorpseBoss
     public class FleshBomb : ModProjectile
     {
         public SoundStyle BombPlant = SoundID.Item50;
-        public SoundStyle BombBlow = new SoundStyle("Talid/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 };
+        public static SoundStyle BombBlow = new SoundStyle("Talid/Assets/Audio/Corpse/FleshBombExplode") with { PitchVariance = 1.0f, MaxInstances = 0 };
 
         public override void SetStaticDefaults()
         {

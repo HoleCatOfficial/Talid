@@ -28,7 +28,7 @@ namespace Talid.Content.Projectiles.Pets
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<BlueCloth>(8)
+                .AddIngredient(ItemID.Silk, 8)
                 .AddIngredient(ItemID.Gel, 12)
                 .AddTile(TileID.Solidifier)
                 .Register();

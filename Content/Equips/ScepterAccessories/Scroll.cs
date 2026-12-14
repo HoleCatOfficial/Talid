@@ -155,13 +155,54 @@ namespace Talid.Content.Equips.ScepterAccessories
         }
     }
 
+    public abstract class ScepterUseEffect
+    {
+        public abstract string Name { get; }
+        public virtual void PrimaryFire(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 Velocity, int Type, int Damage, float Knockback)
+        {
+
+        }
+
+        public virtual void SecondaryFire(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 Velocity, int Type, int Damage, float Knockback)
+        {
+
+        }
+    }
     public class ScrollManager : ModPlayer
     {
-        public List<ThrownScepterEffect> CurrentEffects = new();
+        public List<ThrownScepterEffect> CurrentThrownEffects = new();
+        public List<ScepterUseEffect> CurrentUseEffects = new();
 
         public override void ResetEffects()
         {
-            CurrentEffects.Clear();
+            CurrentThrownEffects.Clear();
+            CurrentUseEffects.Clear();
+        }
+    }
+
+    public class ScrollScepterUseGlobal : GlobalItem
+    {
+        public override bool InstancePerEntity => true;
+
+        public override bool AppliesToEntity(Item entity, bool lateInstantiation)
+        {
+            return entity.DamageType.CountsAsClass<ScepterClass>();
+        }
+
+        public override bool Shoot(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 velocity, int type, int damage, float knockback)
+        {
+            foreach (ScepterUseEffect effect in player.ScepterUseEffects())
+            {
+                if (player.altFunctionUse == 2)
+                {
+                    effect.SecondaryFire(item, player, source, position, velocity, type, damage, knockback);
+                }
+                else
+                {
+                    effect.PrimaryFire(item, player, source, position, velocity, type, damage, knockback);
+                }
+            }
+            return base.Shoot(item, player, source, position, velocity, type, damage, knockback);
         }
     }
 

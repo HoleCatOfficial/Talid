@@ -25,8 +25,8 @@ namespace Talid.Content.Equips.ScepterAccessories
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient(ItemID.FireFeather, 6)
-                .AddTile(TileID.MythrilAnvil)
+                .AddIngredient<ShimmeringShards>(7)
+                .AddTile(TileID.LunarCraftingStation)
                 .Register();
         }
     }

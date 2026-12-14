@@ -47,7 +47,7 @@ namespace Talid.Content.Equips
             CreateRecipe()
             .AddIngredient(ItemID.PlatinumBar, 8)
             .AddIngredient(ItemID.IceBlock, 2)
-            .AddIngredient<BlueCloth>(6)
+            .AddIngredient(ItemID.Silk, 6)
             .AddTile(TileID.Anvils)
             .Register();
         }

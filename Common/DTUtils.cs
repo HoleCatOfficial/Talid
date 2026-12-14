@@ -746,7 +746,7 @@ namespace Talid.Common
             return new BezierCurve(CurvePoints);
         }
 
-        public static bool[] ThrowerProjectilesThatCantTriggerEquipEffects = ProjectileID.Sets.Factory.CreateNamedSet("NoHematoidVisageActivation").Description("Cannot trigger the effects of Hematoid Visage and related items.").RegisterBoolSet();
+        public static bool[] CantTriggerEquipEffects = ProjectileID.Sets.Factory.CreateNamedSet("NoEquipActivation").Description("Cannot trigger on-hit effects granted by accessories.").RegisterBoolSet();
 
         public static bool CalamityBossRushActive()
         {
@@ -1634,6 +1634,22 @@ namespace Talid.Common
         {
             return value >= lowerBound && value < upperBound;
         }
+
+        public static ScrollManager ScrollManager(this Player player)
+        {
+            return player.GetModPlayer<ScrollManager>();
+        }
+
+        public static List<ThrownScepterEffect> ThrownScepterEffects(this Player player)
+        {
+            return player.GetModPlayer<ScrollManager>().CurrentThrownEffects;
+        }
+
+        public static List<ScepterUseEffect> ScepterUseEffects(this Player player)
+        {
+            return player.GetModPlayer<ScrollManager>().CurrentUseEffects;
+        }
+
 
     }
 

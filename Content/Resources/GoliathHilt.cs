@@ -29,7 +29,7 @@ namespace Talid.Content.Resources
             CreateRecipe()
                 .AddIngredient(ItemID.Ruby, 1)
                 .AddIngredient<Vesper>(12)
-                .AddIngredient<RedCloth>(3)
+                .AddIngredient(ItemID.Silk, 3)
                 .AddIngredient(ItemID.Cobweb, 2)
                 .AddTile(TileID.Anvils)
                 .Register();
