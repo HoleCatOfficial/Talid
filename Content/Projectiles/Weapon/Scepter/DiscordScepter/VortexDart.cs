@@ -133,10 +133,11 @@ namespace Talid.Content.Projectiles.Weapon.Scepter.DiscordScepter
         public override void OnHitNPC(NPC target, NPC.HitInfo hit, int damageDone)
         {
             Player player = Main.player[Projectile.owner];
-            if (player.HeldItem.ModItem is CelestialDiscord CD && CD.Charge < 100)
+            var p = player.GetModPlayer<CelestialDiscordPlayer>();
+            if (p.CanCharge && p.Charge < 100)
             {
-                CD.Charge++;
-                CD.ChargeIncrementInterval = 60;
+                p.Charge++;
+                p.ChargeIncrementInterval = 60;
             }
 
             target.AddBuff(BuffID.Electrified, 300);

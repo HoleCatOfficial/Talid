@@ -45,6 +45,7 @@ namespace Talid.Content.Projectiles.player.Accessory
             Projectile.localNPCHitCooldown = -1;
             Projectile.penetrate = -1;
             Projectile.frame = Main.rand.Next(1);
+            Projectile.scale = 0.01f;
         }
 
         public override bool PreDraw(ref Color lightColor)
@@ -57,6 +58,11 @@ namespace Talid.Content.Projectiles.player.Accessory
         public override void AI()
         {
             Lighting.AddLight(Projectile.Center, ColorLib.IchorCrystal3.ToVector3());
+
+            if (Projectile.scale < 1f)
+            {
+                Projectile.scale += 0.05f;
+            }
 
             if (free)
             {

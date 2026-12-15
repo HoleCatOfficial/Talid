@@ -1918,6 +1918,8 @@ namespace Talid.Common
             }
         }
 
+        public static Color[] CelestialColormap = [Stardust, Vortex, Solar, Nebula];
+
         public static Color IchorCrystal1 = new Color(129, 64, 0);
         public static Color IchorCrystal2 = new Color(169, 101, 0);
         public static Color IchorCrystal3 = new Color(197, 165, 13);

@@ -101,7 +101,7 @@ namespace Talid.Common.NPC_Folder
         bool HandBoltFlag = false;
         public override void AI(NPC npc)
         {
-            if (DTVanillaChangesConfig.instance.BossRework == false)
+            if (DTVanillaChangesConfig.instance.BossRework == false || TalidMod.EternityIsActive)
             {
                 return;
             }
@@ -587,39 +587,42 @@ namespace Talid.Common.NPC_Folder
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (npc.type == NPCID.MoonLordCore)
+            if (DTVanillaChangesConfig.instance.BossRework && !TalidMod.EternityIsActive)
             {
-                if (npc.active)
+                if (npc.type == NPCID.MoonLordCore)
                 {
-                    Player target = npc.HasValidTarget ? Main.player[npc.target] : Main.LocalPlayer;
-                    if (!target.dead)
+                    if (npc.active)
                     {
-                        if (Opacity < 1f)
+                        Player target = npc.HasValidTarget ? Main.player[npc.target] : Main.LocalPlayer;
+                        if (!target.dead)
                         {
-                            Opacity += 0.01f;
+                            if (Opacity < 1f)
+                            {
+                                Opacity += 0.01f;
+                            }
                         }
+                        else
+                        {
+                            Opacity = 0f;
+                        }
+
+                        ScrollX += 2;
+                        ScrollY += 1;
+
+                        var Cap = spriteBatch.Capture();
+                        spriteBatch.End();
+
+                        Cap.SamplerState = SamplerState.PointWrap;
+                        Cap.BlendState = BlendState.Additive;
+
+                        spriteBatch.Begin(Cap);
+
+                        //Main.EntitySpriteDraw(DTAssetLib.TilableNoise(8).Value, Vector2.Zero, Utils.CenteredRectangle(npc.Center + new Vector2(ScrollX, ScrollY), DTAssetLib.TilableNoise(8).Value.Size() * 4f), Color.MediumSeaGreen, 0f, DTAssetLib.TilableNoise(8).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
+                        //  Main.EntitySpriteDraw(DTAssetLib.TilableNoise(8).Value, Vector2.Zero, Utils.CenteredRectangle(npc.Center + new Vector2(ScrollX * -1.3f, ScrollY * -0.5f), DTAssetLib.TilableNoise(8).Value.Size() * 4f), Color.SeaGreen, 0f, DTAssetLib.TilableNoise(8).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
+
+                        spriteBatch.ResetToDefault();
+                        return true;
                     }
-                    else
-                    {
-                        Opacity = 0f;
-                    }
-
-                    ScrollX += 2;
-                    ScrollY += 1;
-
-                    var Cap = spriteBatch.Capture();
-                    spriteBatch.End();
-
-                    Cap.SamplerState = SamplerState.PointWrap;
-                    Cap.BlendState = BlendState.Additive;
-
-                    spriteBatch.Begin(Cap);
-
-                    //Main.EntitySpriteDraw(DTAssetLib.TilableNoise(8).Value, Vector2.Zero, Utils.CenteredRectangle(npc.Center + new Vector2(ScrollX, ScrollY), DTAssetLib.TilableNoise(8).Value.Size() * 4f), Color.MediumSeaGreen, 0f, DTAssetLib.TilableNoise(8).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
-                    //  Main.EntitySpriteDraw(DTAssetLib.TilableNoise(8).Value, Vector2.Zero, Utils.CenteredRectangle(npc.Center + new Vector2(ScrollX * -1.3f, ScrollY * -0.5f), DTAssetLib.TilableNoise(8).Value.Size() * 4f), Color.SeaGreen, 0f, DTAssetLib.TilableNoise(8).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
-
-                    spriteBatch.ResetToDefault();
-                    return true;
                 }
             }
             return base.PreDraw(npc, spriteBatch, screenPos, drawColor);
@@ -640,7 +643,7 @@ namespace Talid.Common.NPC_Folder
         float BigCoreBoltWarningMultiplier = 0f;
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (DTVanillaChangesConfig.instance.BossRework == false)
+            if (DTVanillaChangesConfig.instance.BossRework == false || TalidMod.EternityIsActive)
             {
                 return;
             }

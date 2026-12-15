@@ -69,7 +69,7 @@ namespace Talid.Content.Equips.HellSet
 
         public override void OnHitAnything(float x, float y, Entity victim)
         {
-            if (Active && Main.rand.NextBool(10))
+            if (Active && Main.rand.NextBool(40))
             {
                 Projectile.NewProjectile(Player.GetSource_OnHit(victim), new Vector2(x, y), Vector2.Zero, ModContent.ProjectileType<HellExplosion>(), (int)Player.GetTotalDamage(DamageClass.Generic).ApplyTo(300), 2f, Player.whoAmI);
             }

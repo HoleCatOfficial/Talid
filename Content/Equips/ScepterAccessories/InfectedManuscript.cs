@@ -16,14 +16,8 @@ namespace Talid.Content.Equips.ScepterAccessories
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetDamage(ModContent.GetInstance<ScepterClass>()) *= 1.1f;
-            foreach (Projectile proj in Main.projectile)
-            {
-                if (proj.TryGetGlobalProjectile<ScrollScepterProj>(out ScrollScepterProj Scptr))
-                {
-                    Scptr.IchorScroll = true;
-                    Scptr.CursedFlameScroll = true;
-                }
-            }
+            player.ThrownScepterEffects().Add(new UnholyEyeEffect());
+            player.ThrownScepterEffects().Add(new IchorScrollBlisterEffect());
         }
 
         public override void AddRecipes()

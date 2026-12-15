@@ -1,4 +1,6 @@
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.ScepterAccessories
 {
@@ -17,11 +19,21 @@ namespace Talid.Content.Equips.ScepterAccessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            foreach (Projectile proj in Main.projectile)
+            player.GetModPlayer<DiabolicScrollPlayer>().Active = false;
+        }
+    }
+
+    public class DiabolicScrollPlayer : ModPlayer
+    {
+        public bool Active = false;
+
+        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (proj.DamageType.CountsAsClass<ScepterClass>() && proj.ModProjectile is not ThrownScepter && Active)
             {
-                if (proj.TryGetGlobalProjectile<ScrollScepterProj>(out ScrollScepterProj Scptr))
+                if (Main.rand.NextBool(4))
                 {
-                    Scptr.DiabolicScroll = true;
+                    Projectile.NewProjectile(proj.GetSource_FromAI(), proj.Center, Vector2.Zero, ModContent.ProjectileType<DiabolicScrollBlast>(), proj.damage / 4, 1, Player.whoAmI);
                 }
             }
         }

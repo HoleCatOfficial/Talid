@@ -7,6 +7,7 @@ using Talid.Common;
 using Talid.Common.Interfaces;
 using Talid.Content.Buffs;
 using Terraria;
+using Terraria.Audio;
 using Terraria.ID;
 using Terraria.ModLoader;
 
@@ -173,6 +174,25 @@ namespace Talid.Content.Projectiles.player.Accessory
 
         public override void OnKill(int timeLeft)
         {
+            switch (CurseType)
+            {
+                case curseType.Hellfire:
+                    {
+                        SoundEngine.PlaySound(SoundID.DD2_BetsysWrathImpact, Projectile.Center);
+                        break;
+                    }
+                case curseType.Shadowflame:
+                    {
+                        SoundEngine.PlaySound(SoundID.DD2_BetsysWrathImpact, Projectile.Center);
+                        break;
+                    }
+                case curseType.SpiritDrift:
+                    {
+                        SoundEngine.PlaySound(new SoundStyle(DTAssetLib.AudioPath + "/DAHit") with { PitchVariance = 0.2f }, Projectile.Center);
+                        break;
+                    }
+            }
+
 
             for (int i = 0; i < 5; i++)
             {
