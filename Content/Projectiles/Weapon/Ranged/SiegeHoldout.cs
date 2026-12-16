@@ -57,6 +57,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
         {
             Player player = Main.player[Projectile.owner];
             Projectile.velocity *= 0;
+            player.direction = Projectile.direction = Math.Sign(player.Center.DirectionTo(Main.MouseWorld).X);
 
             if (player.HeldItem.type == ModContent.ItemType<Siege>() && player.controlUseItem && !player.CCed && !player.dead)
             {

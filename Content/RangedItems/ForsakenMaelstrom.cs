@@ -36,7 +36,7 @@ namespace Talid.Content.RangedItems
             Item.useTurn = true;
 
             Item.shoot = ModContent.ProjectileType<ForsakenMaelstromHoldout>();
-            Item.shootSpeed = 5f;
+            Item.shootSpeed = 0f;
             //Item.useAmmo = AmmoID.Bullet;
 
         }

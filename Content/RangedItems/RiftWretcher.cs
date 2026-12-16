@@ -24,12 +24,7 @@ namespace Talid.Content.RangedItems
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.autoReuse = true;
 
-            Item.UseSound = new SoundStyle($"Talid/Assets/Audio/HSZap")
-            {
-                Volume = 0.6f,
-                PitchVariance = 0.4f,
-                MaxInstances = 0
-            };
+            Item.UseSound = SoundID.Item34;
 
             Item.DamageType = DamageClass.Ranged;
             Item.damage = 30;

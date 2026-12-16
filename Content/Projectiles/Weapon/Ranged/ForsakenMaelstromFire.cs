@@ -49,9 +49,12 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
         {
             AnimateProjectile();
 
-            TintableSmoke Smoke = new();
-            Smoke.CreateWithBlending(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity * Main.rand.NextFloat(0.05f, 0.3f), Color.MediumPurple, 0.5f, Main.rand.NextFloat(0.1f, 1f), 100, PixelLayer.AbovePlayer, BlendState.Additive, true);
-            ParticleEngine.BehindProjectiles.Add(Smoke);
+            if (!DTOptimizationsConfig.instance.DisableExcessParticles)
+            {
+                TintableSmoke Smoke = new();
+                Smoke.CreateWithBlending(Main.rand.NextVector2FromRectangle(Projectile.Hitbox), Projectile.velocity * Main.rand.NextFloat(0.05f, 0.3f), Color.MediumPurple, 0.5f, Main.rand.NextFloat(0.1f, 1f), 100, PixelLayer.AbovePlayer, BlendState.Additive, true);
+                ParticleEngine.BehindProjectiles.Add(Smoke);
+            }
         }
 
 

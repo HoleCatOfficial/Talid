@@ -60,6 +60,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
         {
             Projectile.velocity *= 0;
             Owner.SetCompositeArmFront(Projectile.active, Player.CompositeArmStretchAmount.Full, Pointing.ToRotation() - MathHelper.PiOver2);
+            Owner.direction = Projectile.direction = Math.Sign(Owner.Center.DirectionTo(Main.MouseWorld).X);
             Projectile.Center = Owner.MountedCenter + new Vector2(20, 0).RotatedBy(Projectile.rotation);
             Projectile.rotation = Pointing.ToRotation();
         }

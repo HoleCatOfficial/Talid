@@ -6,6 +6,7 @@ namespace Talid.Content.RangedItems
 {
     public class Blitz : ModItem
     {
+        public bool GoodToFire = false;
         public override void SetStaticDefaults()
         {
 
@@ -41,6 +42,11 @@ namespace Talid.Content.RangedItems
         public override bool CanUseItem(Player player)
         {
             return player.ownedProjectileCounts[Item.shoot] < 1;
+        }
+
+        public override void UpdateInventory(Player player)
+        {
+            GoodToFire = player.HasAmmo(Item);
         }
 
         public override bool RangedPrefix()

@@ -1,8 +1,11 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using ReLogic.Utilities;
 using Terraria;
 using Terraria.Audio;
+using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.ID;
 using Terraria.ModLoader;
@@ -62,7 +65,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
 
         public override void DrawBehind(int index, List<int> behindNPCsAndTiles, List<int> behindNPCs, List<int> behindProjectiles, List<int> overPlayers, List<int> overWiresUI)
         {
-            overPlayers.Add(index);
+            
         }
         public override bool? CanHitNPC(NPC target)
         {
@@ -73,12 +76,20 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
 
         public SoundStyle FireSound = SoundID.DD2_BetsyFlameBreath with { Pitch = -0.7f };
 
-        public bool[] Level = new bool[3];
-
-        private bool[] soundflag = new bool[3];
-        private bool fireFlag = false;
-
         Vector2 ShootPoint;
+
+        public override void OnSpawn(IEntitySource source)
+        {
+            SoundEngine.PlaySound(FireSound, Projectile.Center);
+        }
+
+        SlotId LoopSlot;
+        public SoundStyle Loop = new SoundStyle("Talid/Assets/Audio/AuraLoop/ForsakenMaelstromLoop")
+        {
+            MaxInstances = 0,
+            IsLooped = true,
+            PauseBehavior = PauseBehavior.PauseWithGame
+        };
 
         public override void AI()
         {
@@ -86,9 +97,35 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
             Vector2 dir = Main.MouseWorld - Projectile.Center;
             dir.Normalize();
             Projectile.rotation = dir.ToRotation();
+            Owner.direction = Projectile.direction = Math.Sign(Owner.Center.DirectionTo(Main.MouseWorld).X);
+           // Owner.heldProj = Projectile.whoAmI;
             Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, dir.ToRotation() - MathHelper.PiOver2);
-            Projectile.Center = Owner.Center + new Vector2(15, 0).RotatedBy(Projectile.rotation);
+            Projectile.Center = Owner.Center + new Vector2(30, -5 * Projectile.direction).RotatedBy(Projectile.rotation);
             ShootPoint = Projectile.Center + new Vector2(50, 0).RotatedBy(Projectile.rotation);
+
+            if (!SoundEngine.TryGetActiveSound(LoopSlot, out var activeSound))
+            {
+                var tracker = new ProjectileAudioTracker(Projectile);
+                LoopSlot = SoundEngine.PlaySound(Loop, Projectile.Center, soundInstance =>
+                {
+                    soundInstance.Position = Projectile.Center;
+                    return tracker.IsActiveAndInGame();
+                });
+            }
+            else
+            {
+                activeSound.Position = Projectile.Center;
+
+                if (Owner.HeldItem.type == ModContent.ItemType<ForsakenMaelstrom>() && Owner.controlUseItem && !Owner.CCed && !Owner.dead)
+                {
+                    activeSound.Volume = 1f;
+                }
+                else
+                {
+                    activeSound.Volume -= 0.03f;
+                }
+            }
+
 
             if (Owner.HeldItem.type == ModContent.ItemType<ForsakenMaelstrom>() && Owner.controlUseItem && !Owner.CCed && !Owner.dead)
             {
@@ -96,11 +133,18 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
                 Projectile.timeLeft = 60;
                 Projectile.ai[0]++;
 
+
+                
+
                 if (Projectile.ai[0] % 4 == 0)
                 {
-                    SoundEngine.PlaySound(FireSound);
+                    
                     Fire();
                 }
+
+            }
+            else
+            {
 
             }
         }
@@ -117,7 +161,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
             Projectile.ai[2]++;
             Projectile Shot1 = Projectile.NewProjectileDirect(Source, ShootPoint, Vel, ModContent.ProjectileType<ForsakenMaelstromFire>(), Owner.HeldItem.damage, Owner.HeldItem.knockBack, Owner.whoAmI);
 
-            if (Projectile.ai[2] % 5 == 0)
+            if (Projectile.ai[2] % 10 == 0)
             {
                 Projectile ExtraShot1 = Projectile.NewProjectileDirect(Source, ShootPoint, (Vel * 2f).RotatedBy(-0.1f), ModContent.ProjectileType<ForsakenMaelstromHomingFireball>(), Owner.HeldItem.damage, Owner.HeldItem.knockBack, Owner.whoAmI);
                 Projectile ExtraShot2 = Projectile.NewProjectileDirect(Source, ShootPoint, Vel * 2f, ModContent.ProjectileType<ForsakenMaelstromHomingFireball>(), Owner.HeldItem.damage, Owner.HeldItem.knockBack, Owner.whoAmI);

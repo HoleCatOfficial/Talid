@@ -1,4 +1,5 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using Terraria;
@@ -84,6 +85,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
             dir.Normalize();
             Projectile.rotation = dir.ToRotation();
             Owner.SetCompositeArmFront(true, Player.CompositeArmStretchAmount.Full, dir.ToRotation() - MathHelper.PiOver2);
+            Owner.direction = Projectile.direction = Math.Sign(Owner.Center.DirectionTo(Main.MouseWorld).X);
             Projectile.Center = Owner.Center + new Vector2(15, 0).RotatedBy(Projectile.rotation);
 
 

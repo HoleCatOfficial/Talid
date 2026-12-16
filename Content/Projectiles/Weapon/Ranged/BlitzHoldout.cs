@@ -54,6 +54,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
         {
             Projectile.velocity *= 0;
             Owner.SetCompositeArmFront(Projectile.active, Player.CompositeArmStretchAmount.Full, Pointing.ToRotation() - MathHelper.PiOver2);
+            Owner.direction = Projectile.direction = Math.Sign(Owner.Center.DirectionTo(Main.MouseWorld).X);
             Projectile.Center = Owner.MountedCenter + new Vector2(24, 0).RotatedBy(Projectile.rotation);
             Projectile.rotation = Pointing.ToRotation();
         }
@@ -74,7 +75,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
             SetPosition();
 
 
-            if (Owner.controlUseItem && !Owner.CCed && !Owner.dead && Owner.HeldItem.type == ModContent.ItemType<Blitz>())
+            if (Owner.controlUseItem && !Owner.CCed && !Owner.dead && Owner.HeldItem.ModItem is Blitz bz)
             {
                 Projectile.timeLeft = 60;
                 if (!HeavyShot)
@@ -83,7 +84,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
 
                     if (Projectile.ai[0] % 3 == 0)
                     {
-                        if (Owner.PickAmmo(Owner.HeldItem, out int Shot, out float Speed, out int Dmg, out float KB, out int ammoID))
+                        if (Owner.PickAmmo(Owner.HeldItem, out int Shot, out float Speed, out int Dmg, out float KB, out int ammoID) && bz.GoodToFire)
                         {
                             Vector2 Dir = Pointing;
                             Dir.Normalize();

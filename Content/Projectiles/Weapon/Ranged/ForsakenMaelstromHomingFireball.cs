@@ -101,7 +101,7 @@ namespace Talid.Content.Projectiles.Weapon.Ranged
         public override void OnKill(int timeLeft)
         {
             SoundEngine.PlaySound(SoundID.DD2_BetsyFireballImpact, Projectile.Center);
-            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/DAHit") with { PitchVariance = 0.5f, MaxInstances = 0 }, Projectile.Center);
+            SoundEngine.PlaySound(new SoundStyle("Talid/Assets/Audio/TPHit") with { PitchVariance = 0.5f, MaxInstances = 0, Volume = 0.3f }, Projectile.Center);
 
             SimpleExplosionParticle Explosion1 = new();
             Explosion1.Prepare(Projectile.Center, Vector2.Zero, Color.MediumPurple, 0.1f, 0.02f, 1.6f, BlendState.Additive);
