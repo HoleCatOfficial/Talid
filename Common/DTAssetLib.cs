@@ -369,6 +369,7 @@ namespace Talid.Common
             public static SoundStyle Woosh = new SoundStyle($"{Path}/DefaultWoosh");
             public static SoundStyle EvilSwing = new SoundStyle($"{Path}/EvilSwing", 3);
             public static SoundStyle HeavySwing = new SoundStyle($"{Path}/HeavySwing", 3);
+            public static SoundStyle HeavyAltSwing = new SoundStyle($"{Path}/HeavyAltSwing", 3);
             public static SoundStyle HellSword = new SoundStyle($"{Path}/HellSword", 3);
             public static SoundStyle LightGoreCut = new SoundStyle($"{Path}/LightGoreCut", 4);
             public static SoundStyle LightSnap = new SoundStyle($"{Path}/LightSnap");
@@ -377,8 +378,10 @@ namespace Talid.Common
             public static SoundStyle MediumHeavySwing = new SoundStyle($"{Path}/MediumHeavySwing", 3);
             public static SoundStyle MemoriamSwing = new SoundStyle($"{Path}/MemoriamSwing");
             public static SoundStyle MetalSwing = new SoundStyle($"{Path}/MetalSwing", 4);
+            public static SoundStyle MetalAltSwing = new SoundStyle($"{Path}/MetalAltSwing", 3);
+            public static SoundStyle PiercingHit = new SoundStyle($"{Path}/PiercingHit");
+            public static SoundStyle PiercingSlash = new SoundStyle($"{Path}/PiercingSlash");
             public static SoundStyle QuickSwing = new SoundStyle($"{Path}/QuickSwing", 4);
-
             public static SoundStyle RuneSong = new SoundStyle($"{Path}/RuneSongSwing");
             public static SoundStyle SwiftSwing = new SoundStyle($"{Path}/SwiftSwing1");
             public static SoundStyle Slam = new SoundStyle($"{Path}/Slam", 2);
@@ -387,6 +390,7 @@ namespace Talid.Common
             public static SoundStyle ThinSlice = new SoundStyle($"{Path}/ThinSlice", 5);
             public static SoundStyle StandardSwing = new SoundStyle($"{Path}/StandardSwing");
             public static SoundStyle SpiritOfJusticeSwing = new SoundStyle($"{Path}/SpiritOfJusticeSwing");
+            public static SoundStyle Zenith = new SoundStyle($"{Path}/ZenithSound");
         }
 
         public static SoundStyle RapidThrow = new SoundStyle($"{AudioPath}/RapidThrow");

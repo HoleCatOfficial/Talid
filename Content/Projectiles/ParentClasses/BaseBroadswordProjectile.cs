@@ -86,7 +86,7 @@ namespace Talid.Content.Projectiles.ParentClasses
         {
             OnSpawnExtras(source);
 
-            Projectile.spriteDirection = Main.MouseWorld.X > Owner.MountedCenter.X ? 1 : -1;
+            Owner.direction = Projectile.direction = Projectile.spriteDirection = Main.MouseWorld.X > Owner.MountedCenter.X ? 1 : -1;
 
             targetAngle = (Main.MouseWorld - Owner.MountedCenter);
             if (targetAngle == Vector2.Zero)
@@ -184,6 +184,7 @@ namespace Talid.Content.Projectiles.ParentClasses
             {
                 Owner.SetDummyItemTime(60);
                 Owner.heldProj = Projectile.whoAmI;
+                Owner.direction = Projectile.direction = Projectile.spriteDirection = Main.MouseWorld.X > Owner.MountedCenter.X ? 1 : -1;
 
                 if (CurrentState == State.Wait)
                 {
@@ -471,12 +472,14 @@ namespace Talid.Content.Projectiles.ParentClasses
                 }
             }
 
+            float Rot = Projectile.spriteDirection == 1 ? (Projectile.rotation + DrawInfo.Offset) + (-MathHelper.PiOver4 * LastSwing) : (Projectile.rotation + DrawInfo.Offset) + (MathHelper.PiOver4 * LastSwing);
+
             var Cap = spriteBatch.Capture();
             Cap.TransformMatrix = PixelationSystem.PixelationMatrix;
             spriteBatch.End();
             spriteBatch.Begin(Cap);
-            Main.EntitySpriteDraw(Tex, Owner.MountedCenter - Main.screenPosition, null, SweepColor with { A = 0 } * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (SweepScale * Projectile.scale) * TungstenEnchantAdjustment, FX);
-            Main.EntitySpriteDraw(TexH, Owner.MountedCenter - Main.screenPosition, null, SweepHighlightColor with { A = 0 } * SweepOpacity, (Projectile.rotation + MathHelper.PiOver4) + rOffset, Tex.Size() / 2, (SweepScale * Projectile.scale) * TungstenEnchantAdjustment, FX);
+            Main.EntitySpriteDraw(Tex, Owner.MountedCenter - Main.screenPosition, null, SweepColor with { A = 0 } * SweepOpacity, Rot, Tex.Size() / 2, (SweepScale * Projectile.scale) * TungstenEnchantAdjustment, DrawInfo.SpriteEffects);
+            Main.EntitySpriteDraw(TexH, Owner.MountedCenter - Main.screenPosition, null, SweepHighlightColor with { A = 0 } * SweepOpacity, Rot, Tex.Size() / 2, (SweepScale * Projectile.scale) * TungstenEnchantAdjustment, DrawInfo.SpriteEffects);
             spriteBatch.ResetToDefault();
         }
 

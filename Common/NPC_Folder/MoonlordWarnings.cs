@@ -587,6 +587,11 @@ namespace Talid.Common.NPC_Folder
 
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+            {
+                return true;
+            }
+
             if (DTVanillaChangesConfig.instance.BossRework && !TalidMod.EternityIsActive)
             {
                 if (npc.type == NPCID.MoonLordCore)
@@ -643,7 +648,7 @@ namespace Talid.Common.NPC_Folder
         float BigCoreBoltWarningMultiplier = 0f;
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (DTVanillaChangesConfig.instance.BossRework == false || TalidMod.EternityIsActive)
+            if (DTVanillaChangesConfig.instance.BossRework == false || TalidMod.EternityIsActive || npc.IsABestiaryIconDummy)
             {
                 return;
             }

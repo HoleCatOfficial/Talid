@@ -45,6 +45,11 @@ namespace Talid.Content.Buffs
 
         public override void PostDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+            {
+                return;
+            }
+
             if (Locked)
             {
                 Main.EntitySpriteDraw(DTAssetLib.MobilityHexDoll.Value, (npc.Center + new Vector2(0, -80)) - Main.screenPosition, null, Color.White, 0f, DTAssetLib.MobilityHexDoll.Value.Size() / 2, 1f, SpriteEffects.None, 0f);

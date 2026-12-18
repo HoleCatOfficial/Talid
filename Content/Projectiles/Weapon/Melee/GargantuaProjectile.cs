@@ -17,9 +17,9 @@ namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class GargantuaProjectile : BaseBroadswordProjectileFullSwing
     {
-        public SoundStyle Hit = new SoundStyle("Talid/Assets/Audio/Impacts/DreamHit", 3) with { PitchVariance = 0.4f, MaxInstances = 0 };
+        public SoundStyle Hit = DTAssetLib.Impacts.ShortShine with { PitchVariance = 0.4f, MaxInstances = 0, Pitch = -0.8f };
 
-        public override SoundStyle Swing => DTAssetLib.SwordSounds.ConSwing;
+        public override SoundStyle Swing => DTAssetLib.SwordSounds.MetalAltSwing with { MaxInstances = 0 };
         public override void SetDefaults()
         {
             base.SetDefaults();

@@ -1,5 +1,7 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
+using System.Runtime.Intrinsics;
 using BreadLibrary.Core.Graphics.Particles;
 using BreadLibrary.Core.Graphics.Pixelation;
 using Microsoft.Xna.Framework;
@@ -14,6 +16,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.UI;
 
 namespace Talid.Content.Entities
 {
@@ -147,6 +150,51 @@ namespace Talid.Content.Entities
         public static SoundStyle Teleport = DTAssetLib.SwordSounds.ConSwing;
         public static SoundStyle Dash = DTAssetLib.SwordSounds.MagicSwing;
 
+    }
+
+    internal class ConstitutionBestiaryStar
+    {
+        public Texture2D BackTexture = DTAssetLib.ShineFlare.Value;
+        public Texture2D Texture = DTAssetLib.Star(1).Value;
+
+        public Vector3 TruePosition;
+
+        Vector2 CalculatedPos()
+        {
+            return new Vector2(TruePosition.X / TruePosition.Z, TruePosition.Y / TruePosition.Z);
+        }
+        public Vector2 DrawPosition => CalculatedPos();
+
+        public float DrawScale = 0f;
+
+        public Vector2 velocity;
+
+        public Color DrawColor;
+
+        public ConstitutionBestiaryStar(Vector2 Velocity)
+        {
+            TruePosition = Vector3.Zero;
+            DrawScale = 0f;
+            velocity = Velocity;
+        }
+
+        public ConstitutionBestiaryStar(Vector2 Velocity, Color drawColor)
+        {
+            TruePosition = Vector3.Zero;
+            DrawScale = 0f;
+            velocity = Velocity;
+            DrawColor = drawColor;
+        }
+
+
+        public ConstitutionBestiaryStar(Texture2D Value, Vector2 Velocity, Color drawColor)
+        {
+            Texture = Value;
+            TruePosition = Vector3.Zero;
+            DrawScale = 0f;
+            velocity = Velocity;
+            DrawColor = drawColor;
+        }
     }
 
     [AutoloadBossHead]
@@ -284,23 +332,84 @@ namespace Talid.Content.Entities
 
         public int WO1 = 0;
         public int WO2 = 0;
+
+        float BestiaryRotation = 0f;
+        int bT = 0;
+
+        List<ConstitutionBestiaryStar> BestiaryStars = new();
+
+        void DrawStars(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            bT++;
+
+            Color[] StarColorOptions = [Color.Pink, Color.Goldenrod, ColorLib.StellarFire3, Color.White, Color.PaleGreen];
+            Color choice = Main.rand.NextFromCollection<Color>(StarColorOptions.ToList());
+
+            if (bT % 5 == 0)
+            {
+                BestiaryStars.Add(new ConstitutionBestiaryStar(new Vector2(Main.rand.Next(300, 1200), 0).RotatedByRandom(MathHelper.TwoPi), choice));
+            }
+
+            for (int i = 0; i < BestiaryStars.Count - 1; i++)
+            {
+                if (BestiaryStars[i].TruePosition.Z < 40f)
+                {
+                    BestiaryStars[i].TruePosition.Z += 0.1f;
+                }
+                else
+                {
+                    BestiaryStars.RemoveAt(i);
+                }
+
+                BestiaryStars[i].TruePosition.X = MathHelper.Lerp(0f, BestiaryStars[i].velocity.X, BestiaryStars[i].TruePosition.Z / 40f);
+                BestiaryStars[i].TruePosition.Y = MathHelper.Lerp(0f, BestiaryStars[i].velocity.Y, BestiaryStars[i].TruePosition.Z / 40f);
+
+                Vector2 CalculatedPos()
+                {
+                    return new Vector2(BestiaryStars[i].TruePosition.X, BestiaryStars[i].TruePosition.Y);
+                }
+
+
+                BestiaryStars[i].DrawScale = MathHelper.Lerp(0f, 0.2f, BestiaryStars[i].TruePosition.Z / 20f);
+                
+
+                spriteBatch.Draw(BestiaryStars[i].BackTexture, NPC.Center + CalculatedPos(), null, BestiaryStars[i].DrawColor with { A = 0 } * 0.6f, 0f, BestiaryStars[i].BackTexture.Size() / 2, BestiaryStars[i].DrawScale, SpriteEffects.None, 0f);
+                spriteBatch.Draw(BestiaryStars[i].Texture, NPC.Center + CalculatedPos(), null, BestiaryStars[i].DrawColor with { A = 0 }, 0f, BestiaryStars[i].Texture.Size() / 2, BestiaryStars[i].DrawScale, SpriteEffects.None, 0f); 
+            }
+        }
+
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-
-
-
-            if (LancesEternity)
+            if (NPC.IsABestiaryIconDummy)
             {
-                spriteBatch.Draw(DTAssetLib.ConstitutionLanceWarning.Value, ArenaCTR - Main.screenPosition, null, OpusColorUtils.MultiLerp(LanceWarningOpacity, ColorLib.StellarFireColormap) with { A = 0 } * LanceWarningOpacity, 0f, DTAssetLib.ConstitutionLanceWarning.Value.Size() / 2, 1f, SpriteEffects.None, 0f);
+                Main.EntitySpriteDraw(DTAssetLib.Circle.Value, NPC.Center, null, Color.Black, 0f, DTAssetLib.Circle.Size() / 2, 0.4f, SpriteEffects.None);
+
+                BestiaryRotation += 0.02f;
+
+                DrawStars(spriteBatch, screenPos, drawColor);
+
+                NPC.rotation = BestiaryRotation;
+                return true;
             }
-            DTConfig cfg = ModContent.GetInstance<DTConfig>();
-            if (cfg.EnableDebugMessages)
+
+            else
             {
-                Utils.DrawBorderString(spriteBatch, AITimer.ToString(), (NPC.Center - new Vector2(0, 40)) - Main.screenPosition, Color.Red, 1f);
+
+
+
+                if (LancesEternity)
+                {
+                    spriteBatch.Draw(DTAssetLib.ConstitutionLanceWarning.Value, ArenaCTR - Main.screenPosition, null, OpusColorUtils.MultiLerp(LanceWarningOpacity, ColorLib.StellarFireColormap) with { A = 0 } * LanceWarningOpacity, 0f, DTAssetLib.ConstitutionLanceWarning.Value.Size() / 2, 1f, SpriteEffects.None, 0f);
+                }
+                DTConfig cfg = ModContent.GetInstance<DTConfig>();
+                if (cfg.EnableDebugMessages)
+                {
+                    Utils.DrawBorderString(spriteBatch, AITimer.ToString(), (NPC.Center - new Vector2(0, 40)) - Main.screenPosition, Color.Red, 1f);
+                }
+
+
+                return true;
             }
-
-
-            return true;
         }
 
         public void ScrollingTextureSpine(Line line, Asset<Texture2D> texture, Color drawColor, SpriteBatch spriteBatch, int TexOffset, float Width = 1f)

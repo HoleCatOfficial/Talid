@@ -135,6 +135,11 @@ namespace Talid.Content.RangedItems
         bool Release = false;
         public override bool PreDraw(NPC npc, SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (npc.IsABestiaryIconDummy)
+            {
+                return true;
+
+            }
             if (Reanimated)
             {
                 if (GlowOpacity < 1f)

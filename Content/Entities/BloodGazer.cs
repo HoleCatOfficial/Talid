@@ -13,6 +13,7 @@ using Terraria.GameContent.Bestiary;
 using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
+using static Terraria.GameContent.Animations.IL_Actions.Sprites;
 
 namespace Talid.Content.Entities
 {
@@ -247,6 +248,11 @@ namespace Talid.Content.Entities
         #region Drawcode
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (NPC.IsABestiaryIconDummy)
+            {
+                return false;
+            }
+
             DrawCrystalCore(spriteBatch, NPC.Center, Color.Black, Color.DarkRed, TextureRotationOffset, 1.5f);
             return true;
         }
@@ -280,8 +286,67 @@ namespace Talid.Content.Entities
             spriteBatch.ResetToDefault();
         }
 
+        float BestiaryRot = 0f;
+
+        int bT = 0;
+
+        int SoundTimer = 0;
+
+        Vector2 EyeOffset = Vector2.Zero;
+        Vector2 BestiaryEyePos = Vector2.Zero;
         public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
+            if (NPC.IsABestiaryIconDummy)
+            {
+                bT++;
+
+                BestiaryRot += 0.06f;
+
+                if (EyeOffset != Vector2.Zero)
+                {
+                    BestiaryEyePos += BestiaryEyePos.DirectionTo(EyeOffset) * 0.2f;
+                }
+
+
+                if (bT > 60)
+                {
+                    if (bT == 61)
+                    {
+                        EyeOffset = Main.rand.NextVector2CircularEdge(16, 16);
+                    }
+
+                   
+                }
+                if (bT > 120)
+                {
+                    EyeOffset = Vector2.Zero;
+ 
+                }
+                if (bT > 180)
+                {
+
+                    bT = 0;
+                }
+
+                
+
+                Main.EntitySpriteDraw(DTAssetLib.Circle.Value, NPC.Center, null, Color.Black, 0f, DTAssetLib.Circle.Size() / 2, 0.4f, SpriteEffects.None);
+
+
+                var tex = DTAssetLib.Cyclone(2).Value;
+                Vector2 Origin = tex.Size() / 2;
+                Main.spriteBatch.Draw(tex, NPC.Center, null, Color.DarkRed, -BestiaryRot, Origin, 0.2f, SpriteEffects.None, 1f);
+
+                tex = DTAssetLib.FeatheredCircle.Value;
+                Main.spriteBatch.Draw(tex, NPC.Center, null, Color.Black, BestiaryRot, tex.Size() / 2f, 1.5f, SpriteEffects.None, 1f);
+
+
+
+                Main.EntitySpriteDraw(DTAssetLib.Star(3).Value, NPC.Center + BestiaryEyePos, null, Color.Red, 0f, DTAssetLib.Star(3).Value.Size() / 2, new Vector2(0.8f, 1.2f), SpriteEffects.None, 0f);
+
+                return;
+            }
+
 
             if (Ropes is not null)
                 for (int i = 0; i < Ropes.Count; i++)
