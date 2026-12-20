@@ -196,7 +196,7 @@ namespace Talid.Content.Entities
                     float BodyY = MathF.Sin((BestiaryTime + (BodyLag * i)) * AnimSpeed) * Amplitude;
 
                     
-                    float BodyRot = -MathHelper.PiOver2 - MathF.Cos((BestiaryTime + ((BodyLag - 0.1f) * i)) * AnimSpeed) * MathHelper.PiOver4 * RotStrength;
+                    float BodyRot = -MathHelper.PiOver2 - MathF.Cos((BestiaryTime + ((BodyLag - 0.3f) * i)) * AnimSpeed) * MathHelper.PiOver4 * RotStrength;
 
                     Main.EntitySpriteDraw(BodyTex, NPC.Center + new Vector2(-40 + (25 * i), BodyY), null, Color.White, BodyRot, BodyTex.Size() / 2, NPC.scale, SpriteEffects.None);
                 }

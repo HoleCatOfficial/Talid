@@ -288,6 +288,11 @@ Configs: {
 				Talid is intended to be played with this enabled.
 				'''
 		}
+
+		GuaranteedEclipse: {
+			Label: Guaranteed Eclipse
+			Tooltip: ""
+		}
 	}
 }
 

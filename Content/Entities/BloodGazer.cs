@@ -211,7 +211,7 @@ namespace Talid.Content.Entities
                 if (EternityHandTimer % 300 == 0)
                 {
                     SoundEngine.PlaySound(DTAssetLib.Djinn.Hit with { Pitch = -0.4f, PitchVariance = 0.3f }, NPC.Center);
-                    Opus.RingSpreadProjectileRandom(ModContent.ProjectileType<GazerShadow>(), 3, player.Center, 300, 30, 4, -2f);
+                    Opus.RingSpreadProjectileRandom(ModContent.ProjectileType<GazerShadow>(), 1, player.Center, 300, 30, 4, -2f);
                 }
             }
         }

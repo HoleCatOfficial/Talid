@@ -187,26 +187,43 @@ namespace Talid.Content.Scepter
         public static DrawData[] GetBarData(Player player, Color[] BackColors, Color[] FrontColors)
         {
             DrawData backdata = new();
-            CelestialDiscordPlayer discord = player.GetModPlayer<CelestialDiscordPlayer>();
-            
+            if (player == null || player.whoAmI < 0 || player.whoAmI > Main.maxPlayers)
+            {
+                return null;
+            }
+
+            if (player.TryGetModPlayer<CelestialDiscordPlayer>(out var discord))
+            {
+
+                if (discord == null)
+                {
+                    return null;
+                }
 
 
-            backdata.texture = DTAssetLib.LongBarback.Value;
-            backdata.sourceRect = null;
-            backdata.rotation = 0f;
-            backdata.color = OpusColorUtils.MultiLerp(discord.Normalized, BackColors) * discord.BarOpacity;
-            backdata.origin = DTAssetLib.LongBarback.Value.Size() / 2;
-            backdata.scale = new Vector2(1f, 0.5f);
+                backdata.texture = DTAssetLib.LongBarback.Value;
+                backdata.position = (player.MountedCenter + new Vector2(0f, 30f)) - Main.screenPosition;
+                backdata.sourceRect = null;
+                backdata.rotation = 0f;
+                backdata.color = OpusColorUtils.MultiLerp(discord.Normalized, BackColors) * discord.BarOpacity;
+                backdata.origin = DTAssetLib.LongBarback.Value.Size() / 2;
+                backdata.scale = new Vector2(1f, 0.5f);
 
-            DrawData frontdata = new();
-            frontdata.texture = DTAssetLib.LongBarfront.Value;
-            frontdata.sourceRect = null;
-            frontdata.rotation = 0f;
-            frontdata.color = OpusColorUtils.MultiLerp(discord.Normalized, FrontColors) * discord.BarOpacity;
-            frontdata.origin = DTAssetLib.LongBarback.Value.Size() / 2;
-            frontdata.scale = new Vector2((discord.Normalized), 0.5f);
+                DrawData frontdata = new();
+                frontdata.texture = DTAssetLib.LongBarfront.Value;
+                frontdata.position = (player.MountedCenter + new Vector2(0f, 30f)) - Main.screenPosition;
+                frontdata.sourceRect = null;
+                frontdata.rotation = 0f;
+                frontdata.color = OpusColorUtils.MultiLerp(discord.Normalized, FrontColors) * discord.BarOpacity;
+                frontdata.origin = DTAssetLib.LongBarback.Value.Size() / 2;
+                frontdata.scale = new Vector2((discord.Normalized), 0.5f);
 
-            return [backdata, frontdata];
+                return [backdata, frontdata];
+            }
+            else
+            {
+                return null;
+            }
         }
     }
 
@@ -219,9 +236,11 @@ namespace Talid.Content.Scepter
 
         protected override void Draw(ref PlayerDrawSet drawInfo)
         {
-            if (drawInfo.shadow == 0)
+            bool nullcheck = CelestialDiscordPlayer.GetBarData(Main.LocalPlayer, [ColorLib.CelestialGradient.Darken(0.7f), ColorLib.CelestialGradient.Darken(0.6f), ColorLib.CelestialGradient.Darken(0.5f), ColorLib.CelestialGradient.Darken(0.4f)], [ColorLib.CelestialGradient.Darken(0.3f), ColorLib.CelestialGradient.Darken(0.2f), ColorLib.CelestialGradient.Darken(0.1f), ColorLib.CelestialGradient]) == null;
+            if (drawInfo.shadow == 0 && !nullcheck)
             {
-
+                drawInfo.DrawDataCache.Add(CelestialDiscordPlayer.GetBarData(Main.LocalPlayer, [ColorLib.CelestialGradient.Darken(0.7f), ColorLib.CelestialGradient.Darken(0.6f), ColorLib.CelestialGradient.Darken(0.5f), ColorLib.CelestialGradient.Darken(0.4f)], [ColorLib.CelestialGradient.Darken(0.3f), ColorLib.CelestialGradient.Darken(0.2f), ColorLib.CelestialGradient.Darken(0.1f), ColorLib.CelestialGradient])[0]);
+                drawInfo.DrawDataCache.Add(CelestialDiscordPlayer.GetBarData(Main.LocalPlayer, [ColorLib.CelestialGradient.Darken(0.7f), ColorLib.CelestialGradient.Darken(0.6f), ColorLib.CelestialGradient.Darken(0.5f), ColorLib.CelestialGradient.Darken(0.4f)], [ColorLib.CelestialGradient.Darken(0.3f), ColorLib.CelestialGradient.Darken(0.2f), ColorLib.CelestialGradient.Darken(0.1f), ColorLib.CelestialGradient])[1]);
             }
         }
     }
@@ -262,8 +281,8 @@ namespace Talid.Content.Scepter
             if (Main.LocalPlayer.TryGetModPlayer<CelestialDiscordPlayer>(out var C))
             {
 
-                Main.EntitySpriteDraw(CelestialDiscordPlayer.GetBarData(Main.LocalPlayer, [ColorLib.CelestialGradient.Darken(0.7f), ColorLib.CelestialGradient.Darken(0.6f), ColorLib.CelestialGradient.Darken(0.5f), ColorLib.CelestialGradient.Darken(0.4f)], [ColorLib.CelestialGradient.Darken(0.3f), ColorLib.CelestialGradient.Darken(0.2f), ColorLib.CelestialGradient.Darken(0.1f), ColorLib.CelestialGradient])[0] with { position = area.GetDimensions().Position()});
-                Main.EntitySpriteDraw(CelestialDiscordPlayer.GetBarData(Main.LocalPlayer, [ColorLib.CelestialGradient.Darken(0.7f), ColorLib.CelestialGradient.Darken(0.6f), ColorLib.CelestialGradient.Darken(0.5f), ColorLib.CelestialGradient.Darken(0.4f)], [ColorLib.CelestialGradient.Darken(0.3f), ColorLib.CelestialGradient.Darken(0.2f), ColorLib.CelestialGradient.Darken(0.1f), ColorLib.CelestialGradient])[1]);
+                //Main.EntitySpriteDraw(CelestialDiscordPlayer.GetBarData(Main.LocalPlayer, [ColorLib.CelestialGradient.Darken(0.7f), ColorLib.CelestialGradient.Darken(0.6f), ColorLib.CelestialGradient.Darken(0.5f), ColorLib.CelestialGradient.Darken(0.4f)], [ColorLib.CelestialGradient.Darken(0.3f), ColorLib.CelestialGradient.Darken(0.2f), ColorLib.CelestialGradient.Darken(0.1f), ColorLib.CelestialGradient])[0] with { position = area.GetDimensions().Position()});
+                //Main.EntitySpriteDraw(CelestialDiscordPlayer.GetBarData(Main.LocalPlayer, [ColorLib.CelestialGradient.Darken(0.7f), ColorLib.CelestialGradient.Darken(0.6f), ColorLib.CelestialGradient.Darken(0.5f), ColorLib.CelestialGradient.Darken(0.4f)], [ColorLib.CelestialGradient.Darken(0.3f), ColorLib.CelestialGradient.Darken(0.2f), ColorLib.CelestialGradient.Darken(0.1f), ColorLib.CelestialGradient])[1]);
             }
         }
 

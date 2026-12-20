@@ -35,6 +35,9 @@ namespace Talid.Content.Projectiles.Weapon.Summon
             Projectile.timeLeft = 2;
             Projectile.minion = true;
             Projectile.minionSlots = 0.5f;
+
+            Projectile.usesLocalNPCImmunity = true;
+            Projectile.localNPCHitCooldown = 10;
         }
 
         public override bool? CanHitNPC(NPC target)
@@ -78,7 +81,12 @@ namespace Talid.Content.Projectiles.Weapon.Summon
         {
             if (Owner.HasBuff<WispMinionBuff>())
             {
-                TargetIndex = Projectile.AutoTarget();
+                TargetIndex = Projectile.AutoTarget(1000);
+
+                if (Projectile.Distance(Owner.Center) > 1000)
+                {
+                    Projectile.Center = Owner.Center;
+                }
 
                 if (TargetIndex < 0)
                 {
@@ -124,8 +132,6 @@ namespace Talid.Content.Projectiles.Weapon.Summon
             Projectile.timeLeft = 2;
             NPC Target = Main.npc[TargetIndex];
             Vector2 Targ = Target.Center + new Vector2(100, 0).RotatedBy(off);
-
-            Dust.NewDustPerfect(Targ, DustID.WhiteTorch).noGravity = true;
 
             if (Target.active)
             {

@@ -16,13 +16,30 @@ using Terraria.Audio;
 using Terraria.DataStructures;
 using Terraria.GameContent;
 using Terraria.GameContent.Bestiary;
+using Terraria.GameContent.Drawing;
 using Terraria.GameContent.ItemDropRules;
+using Terraria.Graphics.Light;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Talid.Content.Entities
 {
     [AutoloadBossHead]
+
+    /*
+    __/\\\________/\\\______/\\\_        
+     _\/\\\_____/\\\//___/\\\\\\\_       
+      _\/\\\__/\\\//_____\/////\\\_      
+       _\/\\\\\\//\\\_________\/\\\_     
+        _\/\\\//_\//\\\________\/\\\_    
+         _\/\\\____\//\\\_______\/\\\_   
+          _\/\\\_____\//\\\______\/\\\_  
+           _\/\\\______\//\\\_____\/\\\_ 
+            _\///________\///______\///_  
+    https://symboldb.org/font-generator/big/
+    */
+
+
     public class WyvernCorpseHead : ModNPC
     {
         public enum attackType
@@ -38,8 +55,8 @@ namespace Talid.Content.Entities
             Enraged
         }
 
-        public bool HasTriggeredNodes = false;
 
+        # region Sounds
         public SoundStyle Roar = new SoundStyle("Talid/Assets/Audio/Corpse/CorpseRoar1") with { PitchVariance = 1.0f, MaxInstances = 0 };
         public SoundStyle Kill = new SoundStyle("Talid/Assets/Audio/Corpse/Enrage") with { PitchVariance = 1.0f, Volume = 4 };
         public SoundStyle Teeth = new SoundStyle("Talid/Assets/Audio/Corpse/ToothShoot") with { PitchVariance = 1.0f };
@@ -49,6 +66,79 @@ namespace Talid.Content.Entities
         public SoundStyle Kill2 = new SoundStyle("Talid/Assets/Audio/Corpse/DespRoar");
         public SoundStyle Desperation = new SoundStyle("Talid/Assets/Audio/Corpse/Desperation");
 
+        #endregion
+
+        #region Data Values
+
+        // Drawcode
+        int Frame = 0;
+        int EternityScrollX = 0;
+        int EternityScrollY = 0;
+        public Asset<Texture2D> texture;
+        public Asset<Texture2D> Glowtexture;
+        float RingOpacity = 0f;
+        float FlashOpacity = 1f;
+
+        public int BestiaryTime = 0;
+
+        //Nodes
+        public bool HasTriggeredNodes = false;
+        public bool anyNodesAlive;
+        public int nodeCount;
+        public List<NPC> iNodes;
+        public int[] NodeShakeTimers;
+        public float[] NodeShakeMaxX;
+        public float[] NodeShakeMaxY;
+
+        //AI
+        public bool flag = false;
+        public attackType CurrentAttack = attackType.Follow;
+        public bool SpawnFlag = false;
+        public bool invulnerableFromNodes => anyNodesAlive;
+        public bool invulnerableFromAttack => CurrentAttack == attackType.CrystalBombMatrix;
+        public bool shouldBeInvisible => invulnerableFromAttack;
+        public bool SoundFlag1 = false;
+        public int AITimer = 0;
+        bool UsesRegularAI = true;
+        public Vector2 Center;
+        public int DeathInterval = 10;
+        public List<NPC> BodySegments = new List<NPC>();
+        public int bodySegmentHolder = 0;
+        bool HasShedBlisters = false;
+        bool HasSpawnedOrb = false;
+        int PostCrystalWaitTime = 0;
+        int ToothRoundCount = 0;
+        float OrganSpinRotOff = 0f;
+        bool OrganSpinRecordPlayer = false;
+        Vector2 OrganSpinCenter;
+        int OrganSpinSpawnCount = 0;
+        Projectile[] EternityHeadBeams;
+        float EternityHeadBeamWarningOpacity = 0f;
+        float NeedleOffset = 0f;
+        Vector2 StoredCenter = Vector2.Zero;
+        public float StoredVolume = 1f;
+        int IdleTime = 240;
+        int BombTime => IdleTime + ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? 600 : 360);
+        int OrganTime => BombTime + ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? 600 : 360);
+        int MatrixTime => OrganTime + ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? 30 * 60 : 360);
+        Player player => Main.player[NPC.target];
+        public float LifeProgress => NPC.life / (float)NPC.lifeMax;
+        public int organSegmentIndex = 0;
+        public int NumBombs = 0;
+        int DeathTimer = 0;
+        public bool CanDie = false;
+
+
+
+        // Hit effects
+        int NumCrimstoneDusts = 0;
+        int NumSoulParticles = 0;
+        int NumBoneDusts = 0;
+
+
+        #endregion
+
+        #region Loading
         public void immunities()
         {
             NPCID.Sets.SpecificDebuffImmunity[Type][ModContent.BuffType<HaepiensBlizzard>()] = true;
@@ -73,8 +163,6 @@ namespace Talid.Content.Entities
             NPCID.Sets.NPCBestiaryDrawModifiers value = new NPCID.Sets.NPCBestiaryDrawModifiers()
             {
 
-
-
             };
             NPCID.Sets.NPCBestiaryDrawOffset.Add(Type, value);
 
@@ -83,10 +171,23 @@ namespace Talid.Content.Entities
             Main.npcFrameCount[Type] = 6;
         }
 
+        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+        {
+            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
+                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheCrimson,
+                new FlavorTextBestiaryInfoElement(DTUtils.GetModNPCLocalizationEntry(this, 1)),
+                new FlavorTextBestiaryInfoElement(DTUtils.GetModNPCLocalizationEntry(this, 2)),
+            });
+        }
+
+        #endregion
+
+        #region Init
+
         public override void SetDefaults()
         {
-            NPC.width = 100;
-            NPC.height = 36;
+            NPC.width = 40;
+            NPC.height = 40;
 
             NPC.aiStyle = NPCAIStyleID.Worm;
 
@@ -116,20 +217,24 @@ namespace Talid.Content.Entities
             NPC.netID = ModContent.NPCType<WyvernCorpseHead>();
             NPC.BossBar = ModContent.GetInstance<CrimsonBossBar>();
 
-            NPC.hide = true;
             NPC.value = Item.buyPrice(platinum: 1, gold: 15, silver: 75);
 
             HasShedBlisters = false;
         }
 
-        public override void SetBestiary(BestiaryDatabase database, BestiaryEntry bestiaryEntry)
+
+        public override void OnSpawn(IEntitySource source)
         {
-            bestiaryEntry.Info.AddRange(new IBestiaryInfoElement[] {
-                BestiaryDatabaseNPCsPopulator.CommonTags.SpawnConditions.Biomes.TheCrimson,
-                new FlavorTextBestiaryInfoElement(DTUtils.GetModNPCLocalizationEntry(this, 1)),
-                new FlavorTextBestiaryInfoElement(DTUtils.GetModNPCLocalizationEntry(this, 2)),
-            });
+            FablesTitleCardSystem.RegisterFablesBossIntro(FablesTitleCardSystem.WyvernCorpseTitle.Name, FablesTitleCardSystem.WyvernCorpseTitle.Title, 180, true, ColorLib.IchorCrystalGradient, ColorLib.IchorCrystalGradient, ColorLib.Soul, ColorLib.Soul, FablesTitleCardSystem.WyvernCorpseTitle.MusicTitle, FablesTitleCardSystem.WyvernCorpseTitle.MusicArtist);
+
+            SoulSky.Activate();
+            SunlightModification.Reset();
         }
+
+
+
+        #endregion
+
         public override bool CheckActive()
         {
             return false;
@@ -163,7 +268,7 @@ namespace Talid.Content.Entities
             return new bool?();
         }
 
-        int Frame = 0;
+        #region Drawcode
         public override void FindFrame(int frameHeight)
         {
             if (NPC.IsABestiaryIconDummy)
@@ -178,10 +283,7 @@ namespace Talid.Content.Entities
             NPC.frame.Y = Frame * frameHeight;
         }
 
-        public bool flag = false;
-
-        public Asset<Texture2D> texture;
-        public Asset<Texture2D> Glowtexture;
+     
         public void SetTex()
         {
             if (!flag)
@@ -202,31 +304,26 @@ namespace Talid.Content.Entities
             }
         }
 
-        int EternityScrollX = 0;
-        int EternityScrollY = 0;
-
-        float RingOpacity = 0f;
-
-        float FlashOpacity = 1f;
-        int IntroTime = 0;
-
-        Color ScrollBackColor = ColorLib.Soul;
-
-        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        
+        void BestiaryAnim(SpriteBatch spriteBatch)
         {
-            if (NPC.IsABestiaryIconDummy)
-            {
-                return false;
-            }
+            //This is derived from the Calamity Mod worm bestiary code, but is original, and is founded on an understanding of how it works, demonstrated by my annotations.
+            BestiaryTime++;
+            SetTex();
+            Texture2D HeadTex = TalidMod.MasochistIsActive ? ModContent.Request<Texture2D>("Talid/Content/Entities/WyvernCorpseHead_Bestiary_Maso").Value : ModContent.Request<Texture2D>("Talid/Content/Entities/WyvernCorpseHead_Bestiary").Value;
+            Texture2D BodyTex = TalidMod.MasochistIsActive ? ModContent.Request<Texture2D>("Talid/Content/Entities/WyvernCorpseBody1_Bestiary_Maso").Value : ModContent.Request<Texture2D>("Talid/Content/Entities/WyvernCorpseBody1_Bestiary").Value;
 
-            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !DTUtils.CalamityBossRushActive())
+
+            if (TalidMod.EternityIsActive)
             {
                 EternityScrollX += 4;
                 EternityScrollY += 2;
 
                 float GlobalOpacity = DTConfig.instance.PhotosensitivityMode ? 0.3f : 1f;
 
-                Main.EntitySpriteDraw(DTAssetLib.Vingette2.Value, player.Center - Main.screenPosition, null, Color.White with { A = 0 } * GlobalOpacity, 0f, DTAssetLib.Vingette2.Value.Size() / 2, 1.5f, SpriteEffects.None, 0f);
+                Main.EntitySpriteDraw(DTAssetLib.Circle.Value, NPC.Center, null, (ColorLib.Soul3), 0f, DTAssetLib.Circle.Value.Size() / 2, 1f, SpriteEffects.None, 0f);
+
+                Main.EntitySpriteDraw(DTAssetLib.Vingette2.Value, player.Center, null, Color.White with { A = 0 } * GlobalOpacity, 0f, DTAssetLib.Vingette2.Value.Size() / 2, 1.5f, SpriteEffects.None, 0f);
 
                 var Cap = spriteBatch.Capture();
 
@@ -236,31 +333,85 @@ namespace Talid.Content.Entities
 
                 spriteBatch.Begin(Cap);
 
-                Vector2 Position = Main.Camera.ScaledPosition;
-
-                Main.EntitySpriteDraw(DTAssetLib.Square.Value, Position - Main.screenPosition, new Rectangle((int)(EternityScrollX * 1.1f), (int)(EternityScrollY * 1.1f), Main.screenWidth, Main.screenHeight), (ColorLib.Soul3.Darken(0.7f)) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 40f, SpriteEffects.None, 0f);
+                Main.EntitySpriteDraw(DTAssetLib.Square.Value, NPC.Center, new Rectangle((int)(EternityScrollX * 1.1f), (int)(EternityScrollY * 1.1f), Main.screenWidth, Main.screenHeight), (ColorLib.Soul3.Darken(0.7f)) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 40f, SpriteEffects.None, 0f);
 
                 //Why do you use noise 3 for noise 10's drawing?
                 //I don't know, but doing it any other way causes it to not fit properly on the screen without needing to scale up the texture further, and I like the scale it's at.
-                Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, Position - Main.screenPosition, new Rectangle(EternityScrollX, EternityScrollY, Main.screenWidth, Main.screenHeight), (ColorLib.Soul3 with { A = 0 } * 0.5f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
-                Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, Position - Main.screenPosition, new Rectangle((int)(EternityScrollX * 1.2f), (int)(EternityScrollY * 1.2f), Main.screenWidth, Main.screenHeight), (ScrollBackColor with { A = 0 } * 0.35f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
-                Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, Position - Main.screenPosition, new Rectangle((int)(EternityScrollX * 1.1f), (int)(EternityScrollY * 1.1f), Main.screenWidth, Main.screenHeight), (Color.White with { A = 0 } * 0.75f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
+                Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, NPC.Center, new Rectangle(EternityScrollX, EternityScrollY, Main.screenWidth, Main.screenHeight), (ColorLib.Soul3 with { A = 0 } * 0.5f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 3f, SpriteEffects.None, 0f);
+                Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, NPC.Center, new Rectangle((int)(EternityScrollX * 1.2f), (int)(EternityScrollY * 1.2f), Main.screenWidth, Main.screenHeight), (ColorLib.Soul2 with { A = 0 } * 0.35f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 3f, SpriteEffects.None, 0f);
+                Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, NPC.Center, new Rectangle((int)(EternityScrollX * 1.1f), (int)(EternityScrollY * 1.1f), Main.screenWidth, Main.screenHeight), (Color.White with { A = 0 } * 0.75f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 3f, SpriteEffects.None, 0f);
+            }
+
+            //The basis of the worm wiggle is all just Sine and Cosine.
+            //Getting the sine of an incrementing number returns an oscillating value between 1 and -1.
+
+            //Getting the sine of the incrementing number multiplied by a modifier value such as AnimSpeed will
+            //produce the same motion at a different speed, since you are changing the speed at which the number increments.
+
+            //To increase the amplitude of the sine wave, you simply multiply it by the absolute value of the desired amplitude.
+            //In this case, the amplitude is 25, so the resulting sine value will oscillate between 25 and -25.
+
+            //As can be seen, this oscillating value is best fit to be the Y offset for the position of a body segment.
+
+            float Amplitude = 25f;
+            float AnimSpeed = 0.02f;
+            float RotStrength = 0.4f;
+
+            float HeadSpeed = 0.6f;
+            float HeadY = MathF.Sin((BestiaryTime) * AnimSpeed) * Amplitude;
+
+            float BodyLag = -35f;
+
+            //This code runs the body and is a rehash of the head code. Go read the below code first.
+            for (int i = 4; i > 0; i--)
+            {
+                //The trickiness to overcome with the segment rotation is getting them to follow the oscillation the same but at different times.
+
+                //Seeing as we know that an incrementing number produces a wave of a certain period, if we add to the incremented value without changing how fast it increments,
+                //we should be able to shift the period of the wave.
+
+                float BodyY = MathF.Sin((BestiaryTime + (BodyLag * i)) * AnimSpeed) * Amplitude;
 
 
+                float BodyRot = -MathHelper.PiOver2 - MathF.Cos((BestiaryTime + ((BodyLag) * i)) * AnimSpeed) * MathHelper.PiOver4 * RotStrength;
 
-
-                if (!DTConfig.instance.PhotosensitivityMode)
-                {
-                    Main.EntitySpriteDraw(DTAssetLib.Square.Value, Position - Main.screenPosition, null, Color.White with { A = 0 } * FlashOpacity, 0f, DTAssetLib.Square.Value.Size() / 2, 4000f, SpriteEffects.None, 0f);
-                }
-
-                spriteBatch.ResetToDefault();
-
+                Main.EntitySpriteDraw(BodyTex, NPC.Center + new Vector2(-20 + (40 * i), BodyY), null, Color.White, BodyRot, BodyTex.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally);
             }
 
 
 
+            //But we come to a problem when we reach the head rotation.
+            //If we attempt to use Sine for our head rotation, it will have the angle we want sometimes, and won't have it other times.
+            //Go to a graphing calculator like Desmos to understand.
 
+            //If you make variable T the Sine of X, and variable K the Cosine of X, you will seethat they are slightly offset from one another.
+            //They don't cancel eachother out in terms of positioning, since they have the same frequency.
+
+            //That aside (that was more for me because I lack a fundamental understanding of what trig functions actually do),
+            //Cosine is needed to make the segment rotate the way we want. In this case it is the head.
+
+            //The first component, -MathHelper.PiOver2, is to put our texture in the right rotation, since it normally faces upwards.
+            //Much like Sine, getting the Cosine of an incrementing number will give us an oscillating value, but we aren't using it for a coordinate position.
+
+            //Instead, we multiply it by a base value of MathHelper.PiOver4. You can use any value as the base, but if you want the calamity look, you use MathHelper.PiOver4.
+            //What does this give you? An oscillation between MathHelper.PiOver4 and -MathHelper.PiOver4.
+
+            //This can be used as-is, but you may notice it is rather steep. A simple multiplier on how far it oscillates is enough to keep it within the bounds of your liking.
+            float HeadRot = -MathHelper.PiOver2 - MathF.Cos((BestiaryTime - HeadSpeed) * AnimSpeed) * MathHelper.PiOver4 * RotStrength;
+
+            Main.EntitySpriteDraw(HeadTex, NPC.Center + new Vector2(-40, HeadY), null, Color.White, HeadRot, HeadTex.Size() / 2, NPC.scale, SpriteEffects.FlipHorizontally);
+
+
+            spriteBatch.ResetToDefaultUI();
+        }
+
+        void DrawSky(SpriteBatch spriteBatch)
+        {
+            
+        }
+
+        void DrawBarrierRing()
+        {
             if (CurrentAttack == attackType.OrganCircle)
             {
                 if (RingOpacity < 1)
@@ -278,6 +429,22 @@ namespace Talid.Content.Entities
 
             Main.EntitySpriteDraw(DTAssetLib.BarrierRing.Value, OrganSpinCenter - Main.screenPosition, null, ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? ColorLib.Soul with { A = 0 } : Color.Red with { A = 0 }) * RingOpacity, -OrganSpinRotOff, DTAssetLib.BarrierRing.Value.Size() / 2, DTAssetLib.BarrierRing.Value.ScaleRingTextureToMatchRadius(anyNodesAlive ? 1700 : 1000, 1300), SpriteEffects.None, 0);
 
+        }
+
+        public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            if (NPC.IsABestiaryIconDummy)
+            {
+                BestiaryAnim(spriteBatch);
+                return false;
+            }
+
+            if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !DTUtils.CalamityBossRushActive())
+            {
+                DrawSky(spriteBatch);
+            }
+
+            DrawBarrierRing();
 
             SetTex();
 
@@ -300,35 +467,35 @@ namespace Talid.Content.Entities
 
 
             SpriteEffects effects = SpriteEffects.None;
-            if (NPC.spriteDirection == 1) effects = SpriteEffects.FlipHorizontally;
-            spriteBatch.Draw(texture.Value, drawPos, NPC.frame, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
-            spriteBatch.Draw(Glowtexture.Value, drawPos, NPC.frame, Color.White * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+            if (NPC.spriteDirection == 1)
+            {
+                effects = SpriteEffects.FlipHorizontally;
+            }
+            if (!TalidMod.MasochistIsActive)
+            {
+                spriteBatch.Draw(texture.Value, NPC.Center - screenPos, NPC.frame, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+                spriteBatch.Draw(Glowtexture.Value, NPC.Center - screenPos, NPC.frame, Color.White * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+            }
+            else
+            {
+                spriteBatch.Draw(texture.Value, NPC.Center - screenPos, null, drawColor * NPC.Opacity, NPC.rotation, texture.Value.Size() / 2, NPC.scale, effects, 0f);
+                spriteBatch.Draw(Glowtexture.Value, NPC.Center - screenPos, null, Color.White * NPC.Opacity, NPC.rotation, texture.Value.Size() / 2, NPC.scale, effects, 0f);
+            }
             return false;
         }
 
 
-        public attackType CurrentAttack = attackType.Follow;
-
-        public bool SpawnFlag = false;
-
-        public bool anyNodesAlive;
-        public int nodeCount;
-
-        public bool invulnerableFromNodes => anyNodesAlive;
-        public bool invulnerableFromAttack => CurrentAttack == attackType.CrystalBombMatrix;
-
-        public bool shouldBeInvisible => invulnerableFromAttack;
+        public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
+        {
+            base.PostDraw(spriteBatch, screenPos, drawColor);
 
 
+        }
 
 
-        public bool SoundFlag1 = false;
+        #endregion
 
 
-
-        public int AITimer = 0;
-
-        bool UsesRegularAI = true;
 
         public override void SendExtraAI(BinaryWriter writer)
         {
@@ -346,12 +513,10 @@ namespace Talid.Content.Entities
 
         public override void DrawBehind(int index)
         {
-            Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+
         }
 
-        int NumCrimstoneDusts = 0;
-        int NumSoulParticles = 0;
-        int NumBoneDusts = 0;
+   
 
         void ModifyHitDustAmounts()
         {
@@ -375,7 +540,7 @@ namespace Talid.Content.Entities
 
         }
 
-        public float LifeProgress => NPC.life / (float)NPC.lifeMax;
+
         public override void HitEffect(NPC.HitInfo hit)
         {
             if (!TalidMod.MasochistIsActive)
@@ -522,48 +687,11 @@ namespace Talid.Content.Entities
         }
 
 
-        public Vector2 Center;
-        public int DeathInterval = 10;
-
-        public List<NPC> BodySegments = new List<NPC>();
-        public int bodySegmentHolder = 0;
-
-        public List<NPC> iNodes;
-        public int[] NodeShakeTimers;
-        public float[] NodeShakeMaxX;
-        public float[] NodeShakeMaxY;
-
-        bool HasShedBlisters = false;
-        bool HasSpawnedOrb = false;
-
-        int PostCrystalWaitTime = 0;
-        int ToothRoundCount = 0;
-        float OrganSpinRotOff = 0f;
-        bool OrganSpinRecordPlayer = false;
-
-        Vector2 OrganSpinCenter;
-        int OrganSpinSpawnCount = 0;
-
-        Projectile[] EternityHeadBeams;
-        float EternityHeadBeamWarningOpacity = 0f;
-
-        float NeedleOffset = 0f;
-        Vector2 StoredCenter = Vector2.Zero;
-        public float StoredVolume = 1f;
-
-        int IdleTime = 240;
-
-        int BombTime => IdleTime + ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? 600 : 360);
-
-        int OrganTime => BombTime + ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? 600 : 360);
-
-        int MatrixTime => OrganTime + ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) ? 30 * 60 : 360);
-
-
-        Player player => Main.player[NPC.target];
+        
         public override void AI()
         {
             AITimer++;
+            //AITimer = 0;
 
             NPC.TargetClosest();
 
@@ -653,14 +781,7 @@ namespace Talid.Content.Entities
 
             NPC.dontTakeDamage = invulnerableFromNodes || invulnerableFromAttack;
 
-            if (IntroTime < 120)
-            {
-                IntroTime++;
-
-                FlashOpacity = MathHelper.Lerp(1f, 0f, IntroTime / 120f);
-                ScrollBackColor = Color.Lerp(ColorLib.Soul, ColorLib.Soul3, IntroTime / 120f);
-            }
-
+        
 
 
             Vector2 ToPlayer = NPC.Center - player.Center;
@@ -773,7 +894,6 @@ namespace Talid.Content.Entities
 
                             NPC.velocity *= 0.97f;
                             FlashOpacity = MathHelper.Lerp(0f, 1f, DeathTimer / 300f);
-                            ScrollBackColor = Color.Lerp(ColorLib.Soul3, ColorLib.Soul, DeathTimer / 300f);
                             Main.musicVolume = MathHelper.Lerp(StoredVolume, 0, DeathTimer / 300f);
                         }
 
@@ -788,8 +908,8 @@ namespace Talid.Content.Entities
 
             if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !DTUtils.CalamityBossRushActive())
             {
-                SunlightModification.Sunlight(0.3f, ColorLib.Soul3, 1f);
-
+                Main.time = 12000;
+                SunlightModification.Sunlight(0.01f, ColorLib.SoulLight, 2f);
             }
 
             NoDamageEffects();
@@ -1331,11 +1451,6 @@ namespace Talid.Content.Entities
             }
         }
 
-        public override void PostDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
-        {
-            base.PostDraw(spriteBatch, screenPos, drawColor);
-
-        }
 
 
 
@@ -1474,8 +1589,7 @@ namespace Talid.Content.Entities
             }
         }
 
-        private int organSegmentIndex = 0;
-
+      
         public bool AI_Organs()
         {
             int damage = (int)MathHelper.Lerp(5, 100, LifeProgress);
@@ -1511,7 +1625,7 @@ namespace Talid.Content.Entities
             return false;
         }
 
-        int NumBombs = 0;
+
         public void AI_CrystalBombMatrix()
         {
             int Damage = (int)MathHelper.Lerp(5, 100, LifeProgress);
@@ -1643,17 +1757,7 @@ namespace Talid.Content.Entities
 
         }
 
-        int DeathTimer = 0;
-        public bool CanDie = false;
-
-
-        public override void OnSpawn(IEntitySource source)
-        {
-            FablesTitleCardSystem.RegisterFablesBossIntro(FablesTitleCardSystem.WyvernCorpseTitle.Name, FablesTitleCardSystem.WyvernCorpseTitle.Title, 180, true, ColorLib.IchorCrystalGradient, ColorLib.IchorCrystalGradient, ColorLib.Soul, ColorLib.Soul, FablesTitleCardSystem.WyvernCorpseTitle.MusicTitle, FablesTitleCardSystem.WyvernCorpseTitle.MusicArtist);
-
-            SunlightModification.Reset();
-        }
-
+    
 
 
 
@@ -1920,42 +2024,6 @@ namespace Talid.Content.Entities
         }
     }
 
-    public class WyvernCorpseDeathCutscene : ModSystem
-    {
-        public bool CutsceneActive = false;
-        public static int CutsceneTime = 2400;
-        public int CutsceneTimer = 0;
-
-        void OnCutsceneEnd()
-        {
-
-        }
-
-        public override void PreUpdatePlayers()
-        {
-            if (CutsceneActive)
-            {
-                foreach (Player player in Main.player)
-                {
-                    if (player != null && player.active)
-                    {
-                        player.SetCCed();
-                        player.noItems = true;
-                    }
-                }
-
-
-
-                if (CutsceneTimer < 0)
-                {
-                    CutsceneTimer--;
-                }
-                else
-                {
-                    OnCutsceneEnd();
-                    CutsceneActive = false;
-                }
-            }
-        }
-    }
+    
+    
 }

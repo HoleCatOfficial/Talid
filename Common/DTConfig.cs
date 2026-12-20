@@ -156,6 +156,10 @@ namespace Talid.Common
         [DefaultValue(true)]
         [ReloadRequired()]
         public bool WorldGeneration { get; set; }
+
+        [DefaultValue(true)]
+        [ReloadRequired()]
+        public bool GuaranteedEclipse { get; set; }
     }
 
     public class DTConfigDataModifications : ModSystem

@@ -81,8 +81,8 @@ namespace Talid.Content.Entities
 
         public override void SetDefaults()
         {
-            int width = 32; int height = width;
-            NPC.Size = new Vector2(width, height);
+            NPC.width = 40;
+            NPC.height = 40;
 
             NPC.aiStyle = NPCAIStyleID.Worm;
 
@@ -102,8 +102,7 @@ namespace Talid.Content.Entities
             NPC.knockBackResist = 0.0f;
 
             NPC.netAlways = true;
-            NPC.dontCountMe = true;
-            NPC.hide = true;
+            NPC.dontCountMe = true;;
 
         }
 
@@ -286,9 +285,16 @@ namespace Talid.Content.Entities
 
             SpriteEffects effects = SpriteEffects.None;
             if (NPC.spriteDirection == 1) effects = SpriteEffects.FlipHorizontally;
-            spriteBatch.Draw(texture.Value, new Vector2(NPC.position.X - Main.screenPosition.X + (NPC.width / 2) - texture.Value.Width * NPC.scale / 2f + origin.X * NPC.scale, NPC.position.Y - Main.screenPosition.Y + NPC.height - (texture.Value.Height / 6) * NPC.scale + 4f + origin.Y * NPC.scale + 56f), NPC.frame, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
-            spriteBatch.Draw(Glowtexture.Value, new Vector2(NPC.position.X - Main.screenPosition.X + (NPC.width / 2) - texture.Value.Width * NPC.scale / 2f + origin.X * NPC.scale, NPC.position.Y - Main.screenPosition.Y + NPC.height - (texture.Value.Height / 6) * NPC.scale + 4f + origin.Y * NPC.scale + 56f), NPC.frame, Color.White * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
-
+            if (!TalidMod.MasochistIsActive)
+            {
+                spriteBatch.Draw(texture.Value, NPC.Center - screenPos, NPC.frame, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+                spriteBatch.Draw(Glowtexture.Value, NPC.Center - screenPos, NPC.frame, Color.White * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+            }
+            else
+            {
+                spriteBatch.Draw(texture.Value, NPC.Center - screenPos, null, drawColor * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+                spriteBatch.Draw(Glowtexture.Value, NPC.Center - screenPos, null, Color.White * NPC.Opacity, NPC.rotation, origin, NPC.scale, effects, 0f);
+            }
 
             return false;
         }
@@ -414,7 +420,7 @@ namespace Talid.Content.Entities
 
         public override void DrawBehind(int index)
         {
-            Main.instance.DrawCacheNPCsBehindNonSolidTiles.Add(index);
+
         }
 
 

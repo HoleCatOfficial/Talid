@@ -11,12 +11,15 @@ namespace Talid.Common.Systems
         public bool FirstEclipse = false;
         public override void PostUpdateTime()
         {
-            if (Main.dayTime && NPC.downedMechBossAny)
+            if (DTVanillaChangesConfig.instance.GuaranteedEclipse)
             {
-                if (!FirstEclipse)
+                if (Main.dayTime && NPC.downedMechBossAny)
                 {
-                    Main.eclipse = true;
-                    FirstEclipse = true;
+                    if (!FirstEclipse)
+                    {
+                        Main.eclipse = true;
+                        FirstEclipse = true;
+                    }
                 }
             }
         }

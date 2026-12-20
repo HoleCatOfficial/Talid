@@ -43,3 +43,4 @@ Tile_VesperChest: {
 
 Tile_VesperDresser.MapEntry: Mods.Talid.Tiles.Tile_VesperDresser.MapEntry
 Tile_DreamstoneColumn.MapEntry: Mods.Talid.Tiles.Tile_DreamstoneColumn.MapEntry
+Tile_PackedClay.MapEntry: Tile_ Packed Clay

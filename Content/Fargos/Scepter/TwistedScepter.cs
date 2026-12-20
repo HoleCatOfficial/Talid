@@ -1,4 +1,4 @@
-using FargowiltasSouls.Content.Items.Weapons.Challengers;
+using FargowiltasSouls.Content.Bosses.CursedCoffin.Drops;
 using Talid.Common;
 using Talid.Content.Projectiles.Fargos;
 using Talid.Content.Scepter;

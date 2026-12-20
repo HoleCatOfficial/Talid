@@ -61,19 +61,19 @@ namespace Talid.Content.Entities
             NPC.frame.Y = CurrentFrame * frameHeight;
         }
 
-        //Ignore this.
-        bool AfterImages = false;
+        float r = 0f;
         public override bool PreDraw(SpriteBatch spriteBatch, Vector2 screenPos, Color drawColor)
         {
-            if (AfterImages)
-            {
-
-            }
-
+            r += 0.01f;
             Texture2D Tex = TextureAssets.Npc[Type].Value;
             Vector2 Origin = new Vector2(NPC.frame.Width / 2, Tex.Height / Main.npcFrameCount[NPC.type] / 2);
 
             SpriteEffects FX = NPC.spriteDirection == 1 ? SpriteEffects.None : SpriteEffects.FlipHorizontally;
+
+            for (int i = 0; i < 4; i++)
+            {
+                Main.EntitySpriteDraw(Tex, (NPC.Center + new Vector2(4f, 0).RotatedBy((MathHelper.PiOver2 * i) + r)) - screenPos, NPC.frame, ColorLib.Rift with { A = 0 } * 0.5f, NPC.rotation, Origin, 1f, FX, 0f);
+            }
 
             Main.EntitySpriteDraw(Tex, NPC.Center - screenPos, NPC.frame, drawColor, NPC.rotation, Origin, 1f, FX, 0f);
             return false;

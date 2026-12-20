@@ -19,7 +19,7 @@ namespace Talid.Content.Equips.ScepterAccessories
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
             player.GetDamage<ScepterClass>() += 0.055f;
-            player.AddBuff(-1, 60);
+            player.GetModPlayer<ShadeInfernoPendantPlayer>().Active = true;
         }
 
         public override void AddRecipes()
@@ -28,6 +28,23 @@ namespace Talid.Content.Equips.ScepterAccessories
                 .AddIngredient<ShimmeringShards>(7)
                 .AddTile(TileID.LunarCraftingStation)
                 .Register();
+        }
+    }
+
+    public class ShadeInfernoPendantPlayer : ModPlayer
+    {
+        public bool Active = false;
+
+        public override void ResetEffects()
+        {
+            Active = false;
+        }
+        public override void OnHitNPCWithProj(Projectile proj, NPC target, NPC.HitInfo hit, int damageDone)
+        {
+            if (proj.DamageType.CountsAsClass<ScepterClass>() && !DTUtils.CantTriggerEquipEffects[proj.type] && Main.rand.NextBool(3) && Active)
+            {
+                ShimmeringFlames.ShimmerBurn(target);
+            }
         }
     }
 }

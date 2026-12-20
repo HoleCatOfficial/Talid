@@ -27,8 +27,8 @@ namespace Talid.Content.Entities
 
         public override void SetDefaults()
         {
-            NPC.width = 52;
-            NPC.height = 22;
+            NPC.width = 54;
+            NPC.height = 24;
             NPC.damage = 40;
             NPC.defense = 60;
             NPC.lifeMax = 400;
