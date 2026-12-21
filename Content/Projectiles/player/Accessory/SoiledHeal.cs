@@ -64,6 +64,7 @@ namespace Talid.Content.Projectiles.player.Accessory
             Projectile.rotation = Projectile.velocity.ToRotation();
 
             Dust.NewDustDirect(Projectile.position, Projectile.width, Projectile.height, DustID.Crimson, -Projectile.velocity.X * 0.2f, -Projectile.velocity.Y * 0.2f, 0, default, 1f).noGravity = true;
+            Lighting.AddLight(Projectile.Center, Color.Red.ToVector3() * 1.7f);
 
             if (Projectile.Center.Distance(Main.player[Projectile.owner].Center) < 20)
             {

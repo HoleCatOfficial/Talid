@@ -3,6 +3,7 @@ using System.Linq;
 using BreadLibrary.Core.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using OpusLib;
 using OpusLib.Content.Helpers;
 using OpusLib.Content.Particles;
 using ReLogic.Utilities;
@@ -97,7 +98,7 @@ namespace Talid.Content.Projectiles
                 Projectile.active = false;
             }
 
-            if (Owner.HeldItem.ModItem is ThermosGlove Glove && Owner.controlUseItem && !Owner.CCed && !Deactivated)
+            if (Owner.HeldItem.ModItem is ThermosGlove Glove && Owner.controlUseItem && !Owner.CCed && !Deactivated && !Owner.dead)
             {
                 Plot = new Line(Projectile.Center, Projectile.Center + new Vector2(CurrentDistance, 0).RotatedBy(Projectile.Center.DirectionTo(Main.MouseWorld).ToRotation()));
                 PrimPlot = new Line(Owner.Center, Owner.Center + new Vector2(CurrentDistance * 2f, 0).RotatedBy(Projectile.Center.DirectionTo(Main.MouseWorld).ToRotation()));
@@ -116,7 +117,7 @@ namespace Talid.Content.Projectiles
 
                 if (CurrentDistance < MaxDistance)
                 {
-                    CurrentDistance++;
+                    CurrentDistance += 1f + (1f / Owner.pickSpeed);
                 }
 
                 if (CurrentDistance == MaxDistance)
@@ -128,7 +129,7 @@ namespace Talid.Content.Projectiles
                     }
                 }
 
-                P = MathHelper.Lerp(-1.3f, 0.6f, Progress);
+                P = MathHelper.Lerp(-2f, 0.3f, Progress);
                 V = MathHelper.Lerp(0f, 0.4f, Progress);
 
 
@@ -140,7 +141,7 @@ namespace Talid.Content.Projectiles
                     {
                         soundInstance.Position = Projectile.Center;
                         soundInstance.Volume = V;
-                        soundInstance.Pitch = P;
+                        soundInstance.Pitch = P * (1f / Owner.pickSpeed);
                         return tracker.IsActiveAndInGame();
                     });
                 }
@@ -148,7 +149,7 @@ namespace Talid.Content.Projectiles
                 {
                     activeSound.Volume = V;
                     activeSound.Position = Projectile.Center;
-                    activeSound.Pitch = P;
+                    activeSound.Pitch = P * (1f / Owner.pickSpeed);
                 }
 
                 Lighting.AddLight(Projectile.Center, Color.Lerp(Color.Brown, Color.OrangeRed, Progress).ToVector3());

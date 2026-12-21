@@ -31,7 +31,7 @@ namespace Talid.Content.Equips.Cards.AstirDeck
         public override bool InstancePerEntity => true;
         public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
-            if (npc.type == NPCID.Lavabat)
+            if (npc.type == NPCID.Hellbat)
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Fallen>(), 10, 1, 1));
             }

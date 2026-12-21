@@ -1,7 +1,9 @@
+using BreadLibrary.Core.Graphics.Particles;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using OpusLib;
 using OpusLib.Content.Helpers;
+using OpusLib.Content.Particles;
 using Talid.Common;
 using Talid.Content.Dusts;
 using Talid.Content.Projectiles.ParentClasses;
@@ -65,10 +67,20 @@ namespace Talid.Content.Projectiles.Weapon.Melee
             Vector2[] pt = SwordLine.GetPointsAlongLine(30);
             Vector2[] ppt = pt[15..30];
 
-            for (int i = 0; i < 2; i++)
+            if (CurrentState != State.Wait)
             {
-                Dust.NewDustPerfect(ppt[Main.rand.Next(15)], ModContent.DustType<ColorableNeonDust>(), SwordLine.GetLineRotation.ToRotationVector2() * 2, 0, Color.DarkMagenta * 0.5f, 3f);
-                //PRTLoader.NewParticle(DTUtils.Fire[Main.rand.Next(DTUtils.Fire.Length)], pt[Main.rand.Next(30)], SwordLine.GetLineRotation.ToRotationVector2() * 2, ColorLib.Wretched3, 0.5f, 20, ai2: 2);
+                Lighting.AddLight(Projectile.Center, Color.Magenta.ToVector3());
+                Lighting.AddLight(swordTip, Color.Magenta.ToVector3());
+                if (Main.rand.NextBool())
+                {
+                    LerpingFire fire = new();
+                    fire.PrepareFire(ppt[Main.rand.Next(15)], (SwordLine.GetLineRotation.ToRotationVector2() * 2).RotatedBy(((MathHelper.PiOver2 + 2) * LastSwing) * Projectile.direction), LastSwing * -Projectile.direction, Main.rand.NextFloat(0.2f, 0.4f), [Color.LightPink, Color.Magenta, Color.Purple, Color.Indigo, Color.Blue], 2f, 30, FireDrawMode.Additive);
+                    ParticleEngine.BehindProjectiles.Add(fire);
+                }
+
+                LerpingFire fire2 = new();
+                fire2.PrepareFire(ppt[Main.rand.Next(15)], (SwordLine.GetLineRotation.ToRotationVector2() * 2).RotatedBy(((MathHelper.PiOver2 + 2) * LastSwing) * Projectile.direction), LastSwing * -Projectile.direction, Main.rand.NextFloat(0.2f, 0.4f), [Color.LightPink, Color.Magenta, Color.Purple, Color.Indigo, Color.Blue], 1f, 20, FireDrawMode.Additive);
+                ParticleEngine.BehindProjectiles.Add(fire2);
             }
 
             ScaleMult = 1.15f;

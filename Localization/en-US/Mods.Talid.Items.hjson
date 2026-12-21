@@ -2811,15 +2811,15 @@ Item_RiftClay: {
 }
 
 DarkFireSword: {
-	DisplayName: Dark Fire Sword
+	DisplayName: Umbra
 	Tooltip: True Melee Hits inflict shadowflame.
 }
 
 TwilightInferno: {
-	DisplayName: Twilight Inferno
+	DisplayName: Catching Twilight
 	Tooltip:
 		'''
-		Shoots a dark fire spirit that leaves a trail of homing shadowflames that explode after 4 seconds.
+		Shoots a dark fireball that leaves a trail of homing shadowflames that explode after 4 seconds.
 		True Melee critical strikes create an explosion and 8 homing shadowflames.
 		'''
 }
@@ -4614,7 +4614,7 @@ Item_BlessedNodeRelic: {
 }
 
 Exasperation: {
-	DisplayName: Exasperation
+	DisplayName: Abyss
 	Tooltip:
 		'''
 		Shoots Zig-Zagging darts that explode into homing Shadowflames.
@@ -5654,7 +5654,7 @@ Soiled: {
 		Melee damage increased by 16%.
 		Whip damage increased by 14%.
 		Scepter damage increased by 11%.
-		You have a 10% chance on hit for all 3 classes above to create a blob that heals you for 10% of the damage dealt.
+		You have a 10% chance on hit for all 3 classes above to create a blob that heals you for 20% of the damage dealt.
 		'''
 }
 

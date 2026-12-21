@@ -442,6 +442,7 @@ namespace Talid.Content.Entities
             if ((TalidMod.EternityIsActive || TalidMod.DeathIsActive) && !DTUtils.CalamityBossRushActive())
             {
                 DrawSky(spriteBatch);
+               
             }
 
             DrawBarrierRing();

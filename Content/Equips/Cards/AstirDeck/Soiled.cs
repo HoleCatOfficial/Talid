@@ -69,7 +69,7 @@ namespace Talid.Content.Equips.Cards.AstirDeck
                 if (soiledPlayer.Active && soiledPlayer.Cooldown <= 0 && Main.rand.NextBool(10) && (projectile.DamageType.CountsAsClass(DamageClass.Melee) || projectile.DamageType.CountsAsClass(DamageClass.SummonMeleeSpeed) || projectile.DamageType.CountsAsClass<ScepterClass>()))
                 {
                     SoundEngine.PlaySound(SoundID.NPCDeath13, target.Center);
-                    Projectile.NewProjectile(Projectile.GetSource_None(), target.Center, Main.rand.NextVector2Circular(5f, 5f), ModContent.ProjectileType<SoiledHeal>(), projectile.damage / 2, 15, projectile.owner, ai1: damageDone * 0.1f);
+                    Projectile.NewProjectile(Projectile.GetSource_None(), target.Center, Main.rand.NextVector2Circular(5f, 5f), ModContent.ProjectileType<SoiledHeal>(), projectile.damage / 2, 15, projectile.owner, ai1: damageDone * 0.2f);
                     soiledPlayer.Cooldown = 90;
                 }
             }
