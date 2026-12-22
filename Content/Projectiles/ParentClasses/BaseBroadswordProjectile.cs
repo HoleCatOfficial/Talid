@@ -408,8 +408,8 @@ namespace Talid.Content.Projectiles.ParentClasses
         /// </summary>
         public bool UsesFireSweepFX { get; set; } = false;
 
-        Texture2D Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash").Value;
-        Texture2D TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlashEdgeHighlight").Value;
+        public Texture2D Tex = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlash").Value;
+        public Texture2D TexH = ModContent.Request<Texture2D>("Talid/Content/Extras/CircularSlashEdgeHighlight").Value;
 
         public float TungstenEnchantAdjustment => DTCrossMod.FargosSoulsIsLoaded ? GetTungstenEnchantAdjustment() : 1f;
 
@@ -484,9 +484,9 @@ namespace Talid.Content.Projectiles.ParentClasses
         }
 
         public float RotationManualOffset = 0f;
-        Vector2 origin;
-        float rotationOffset;
-        SpriteEffects effects;
+        public Vector2 origin;
+        public float rotationOffset;
+        public SpriteEffects effects;
 
         public BroadswordDrawInformation DrawInfo = new();
         public override bool PreDraw(ref Color lightColor)

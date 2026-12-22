@@ -74,12 +74,12 @@ namespace Talid.Content.Projectiles.Weapon.Melee
                 if (Main.rand.NextBool())
                 {
                     LerpingFire fire = new();
-                    fire.PrepareFire(ppt[Main.rand.Next(15)], (SwordLine.GetLineRotation.ToRotationVector2() * 2).RotatedBy(((MathHelper.PiOver2 + 2) * LastSwing) * Projectile.direction), LastSwing * -Projectile.direction, Main.rand.NextFloat(0.2f, 0.4f), [Color.LightPink, Color.Magenta, Color.Purple, Color.Indigo, Color.Blue], 2f, 30, FireDrawMode.Additive);
+                    fire.PrepareFire(ppt[Main.rand.Next(15)], (SwordLine.GetLineRotation.ToRotationVector2() * 2).RotatedBy(((MathHelper.PiOver2 + 2) * LastSwing) * Projectile.direction), LastSwing * -Projectile.direction, Main.rand.NextFloat(0.2f, 0.4f), [Color.LightPink, Color.Magenta, Color.Purple, Color.Indigo, Color.Blue], 1f * Projectile.scale, 30, FireDrawMode.Additive);
                     ParticleEngine.BehindProjectiles.Add(fire);
                 }
 
                 LerpingFire fire2 = new();
-                fire2.PrepareFire(ppt[Main.rand.Next(15)], (SwordLine.GetLineRotation.ToRotationVector2() * 2).RotatedBy(((MathHelper.PiOver2 + 2) * LastSwing) * Projectile.direction), LastSwing * -Projectile.direction, Main.rand.NextFloat(0.2f, 0.4f), [Color.LightPink, Color.Magenta, Color.Purple, Color.Indigo, Color.Blue], 1f, 20, FireDrawMode.Additive);
+                fire2.PrepareFire(ppt[Main.rand.Next(15)], (SwordLine.GetLineRotation.ToRotationVector2() * 2).RotatedBy(((MathHelper.PiOver2 + 2) * LastSwing) * Projectile.direction), LastSwing * -Projectile.direction, Main.rand.NextFloat(0.2f, 0.4f), [Color.LightPink, Color.Magenta, Color.Purple, Color.Indigo, Color.Blue], 0.5f * Projectile.scale, 20, FireDrawMode.Additive);
                 ParticleEngine.BehindProjectiles.Add(fire2);
             }
 

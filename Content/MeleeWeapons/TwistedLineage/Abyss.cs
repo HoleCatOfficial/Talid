@@ -6,7 +6,7 @@ using Terraria.ModLoader;
 namespace Talid.Content.MeleeWeapons.TwistedLineage
 {
     [AutoloadGlowmask]
-    public class Exasperation : ModItem
+    public class Abyss : ModItem
     {
         public override void SetStaticDefaults()
         {
@@ -48,7 +48,7 @@ namespace Talid.Content.MeleeWeapons.TwistedLineage
         public override void AddRecipes()
         {
             CreateRecipe()
-                .AddIngredient<TwilightInferno>()
+                .AddIngredient<CatchingTwilight>()
                 .AddIngredient<ShadeParticle>(4)
                 .AddTile(TileID.MythrilAnvil)
                 .Register();

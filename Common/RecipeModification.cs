@@ -163,7 +163,7 @@ namespace Talid.Common
                     recipe.AddIngredient<Committment>();
                     recipe.AddIngredient<SoulEdge>();
                     recipe.AddIngredient<RiftHypersabre>();
-                    recipe.AddIngredient<Exasperation>();
+                    recipe.AddIngredient<Abyss>();
                 }
 
                 if (!DTVanillaChangesConfig.instance.RecipeModification)

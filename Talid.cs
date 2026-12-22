@@ -385,9 +385,9 @@ namespace Talid
             fractalProfiles.Add(ModContent.ItemType<RiftHypersabre>(), new FinalFractalProfile(161.24515f, ColorLib.Rift));
             fractalProfiles.Add(ModContent.ItemType<SoulEdge>(), new FinalFractalProfile(67.88225f, Color.SkyBlue));
 
-            fractalProfiles.Add(ModContent.ItemType<DarkFireSword>(), new FinalFractalProfile(135.7645f, Color.DarkMagenta));
-            fractalProfiles.Add(ModContent.ItemType<TwilightInferno>(), new FinalFractalProfile(169.70563f, Color.DarkMagenta));
-            fractalProfiles.Add(ModContent.ItemType<Exasperation>(), new FinalFractalProfile(164.04877f, Color.DarkMagenta));
+            fractalProfiles.Add(ModContent.ItemType<Umbra>(), new FinalFractalProfile(135.7645f, Color.DarkMagenta));
+            fractalProfiles.Add(ModContent.ItemType<CatchingTwilight>(), new FinalFractalProfile(169.70563f, Color.DarkMagenta));
+            fractalProfiles.Add(ModContent.ItemType<Abyss>(), new FinalFractalProfile(164.04877f, Color.DarkMagenta));
 
             AddChestLoot();
 
@@ -427,9 +427,9 @@ namespace Talid
             fractalProfiles.Remove(ModContent.ItemType<RiftHypersabre>());
             fractalProfiles.Remove(ModContent.ItemType<SoulEdge>());
 
-            fractalProfiles.Remove(ModContent.ItemType<DarkFireSword>());
-            fractalProfiles.Remove(ModContent.ItemType<TwilightInferno>());
-            fractalProfiles.Remove(ModContent.ItemType<Exasperation>());
+            fractalProfiles.Remove(ModContent.ItemType<Umbra>());
+            fractalProfiles.Remove(ModContent.ItemType<CatchingTwilight>());
+            fractalProfiles.Remove(ModContent.ItemType<Abyss>());
 
             DTCrossMod.UnloadMods();
         }

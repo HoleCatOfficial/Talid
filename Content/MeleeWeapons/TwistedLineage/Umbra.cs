@@ -1,14 +1,14 @@
 using GlowmaskHelper.Content;
 using Terraria;
+using Terraria.GameContent.ItemDropRules;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Talid.Content.MeleeWeapons.TwistedLineage
 {
     [AutoloadGlowmask]
-    public class TwilightInferno : ModItem
+    public class Umbra : ModItem
     {
-
         public override void SetStaticDefaults()
         {
             DTUtils.isSpecialSwingSword[Type] = true;
@@ -17,8 +17,8 @@ namespace Talid.Content.MeleeWeapons.TwistedLineage
 
         public override void SetDefaults()
         {
-            Item.width = 120;
-            Item.height = 120;
+            Item.width = 96;
+            Item.height = 96;
             Item.value = Item.sellPrice(gold: 2, silver: 50);
             Item.rare = ItemRarityID.White;
             Item.useTime = 20;
@@ -27,12 +27,12 @@ namespace Talid.Content.MeleeWeapons.TwistedLineage
 
             Item.knockBack = 5;
             Item.autoReuse = true;
-            Item.damage = 97;
+            Item.damage = 50;
             Item.DamageType = DamageClass.Melee;
-            Item.crit = 22;
+            Item.crit = 16;
             Item.noMelee = true;
             Item.noUseGraphic = true;
-            Item.shoot = ModContent.ProjectileType<TwilightInfernoSwing>();
+            Item.shoot = ModContent.ProjectileType<DarkFireSwordSwing>();
             Item.channel = true;
         }
 
@@ -45,14 +45,19 @@ namespace Talid.Content.MeleeWeapons.TwistedLineage
         {
             return true;
         }
-        public override void AddRecipes()
+
+    }
+
+    public class DFS_DropNPC : GlobalNPC
+    {
+        public override bool InstancePerEntity => true;
+
+        public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
         {
-            CreateRecipe()
-                .AddIngredient<DarkFireSword>()
-                .AddIngredient(ItemID.ShadowFlameKnife)
-                .AddIngredient<CarbonizedFlesh>(4)
-                .AddTile(TileID.MythrilAnvil)
-                .Register();
+            if (npc.type == NPCID.GoblinWarrior)
+            {
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<Umbra>(), 10, 1, 1));
+            }
         }
     }
 }

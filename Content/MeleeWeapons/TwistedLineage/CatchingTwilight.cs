@@ -1,24 +1,26 @@
 using GlowmaskHelper.Content;
 using Terraria;
-using Terraria.GameContent.ItemDropRules;
+using Terraria.DataStructures;
 using Terraria.ID;
 using Terraria.ModLoader;
 
 namespace Talid.Content.MeleeWeapons.TwistedLineage
 {
     [AutoloadGlowmask]
-    public class DarkFireSword : ModItem
+    public class CatchingTwilight : ModItem
     {
+
         public override void SetStaticDefaults()
         {
             DTUtils.isSpecialSwingSword[Type] = true;
             DTUtils.TooltipScaleMult[Type] = 1.15f;
+            Main.RegisterItemAnimation(Type, new DrawAnimationVertical(4, 5));
         }
 
         public override void SetDefaults()
         {
-            Item.width = 96;
-            Item.height = 96;
+            Item.width = 120;
+            Item.height = 120;
             Item.value = Item.sellPrice(gold: 2, silver: 50);
             Item.rare = ItemRarityID.White;
             Item.useTime = 20;
@@ -27,12 +29,12 @@ namespace Talid.Content.MeleeWeapons.TwistedLineage
 
             Item.knockBack = 5;
             Item.autoReuse = true;
-            Item.damage = 50;
+            Item.damage = 97;
             Item.DamageType = DamageClass.Melee;
-            Item.crit = 16;
+            Item.crit = 22;
             Item.noMelee = true;
             Item.noUseGraphic = true;
-            Item.shoot = ModContent.ProjectileType<DarkFireSwordSwing>();
+            Item.shoot = ModContent.ProjectileType<CatchingTwilightSwing>();
             Item.channel = true;
         }
 
@@ -45,19 +47,14 @@ namespace Talid.Content.MeleeWeapons.TwistedLineage
         {
             return true;
         }
-
-    }
-
-    public class DFS_DropNPC : GlobalNPC
-    {
-        public override bool InstancePerEntity => true;
-
-        public override void ModifyNPCLoot(NPC npc, NPCLoot npcLoot)
+        public override void AddRecipes()
         {
-            if (npc.type == NPCID.GoblinWarrior)
-            {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<DarkFireSword>(), 10, 1, 1));
-            }
+            CreateRecipe()
+                .AddIngredient<Umbra>()
+                .AddIngredient(ItemID.ShadowFlameKnife)
+                .AddIngredient<CarbonizedFlesh>(4)
+                .AddTile(TileID.MythrilAnvil)
+                .Register();
         }
     }
 }

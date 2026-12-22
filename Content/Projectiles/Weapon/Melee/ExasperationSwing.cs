@@ -13,6 +13,7 @@ using Talid.Content.Dusts;
 using Talid.Content.Projectiles.ParentClasses;
 using Terraria;
 using Terraria.Audio;
+using Terraria.GameContent;
 using Terraria.ModLoader;
 
 namespace Talid.Content.Projectiles.Weapon.Melee
@@ -35,13 +36,14 @@ namespace Talid.Content.Projectiles.Weapon.Melee
             Glowmask = ModContent.Request<Texture2D>($"{Texture}_Glow");
         }
 
-        public override SoundStyle Swing => DTAssetLib.SwordSounds.StandardSwing with { PitchVariance = 0.2f, Pitch = -0.7f };
+        public override SoundStyle Swing => DTAssetLib.SwordSounds.MetalAltSwing with { PitchVariance = 0.2f, Pitch = -0.7f, MaxInstances = 0 };
 
         public override void HitNPCEffects(NPC npc, NPC.HitInfo hit, int damageDone)
         {
             npc.AddBuff(ModContent.BuffType<Withering>(), 300);
+            SoundEngine.PlaySound(DTAssetLib.IdriGreatswordSlice(ChildSafety.Disabled) with { MaxInstances = 0, PitchVariance = 0.4f }, npc.Center);
             SoundEngine.PlaySound(DTAssetLib.Impacts.HellWeaponImpact with { MaxInstances = 0, PitchVariance = 0.8f, Volume = 0.5f }, npc.Center);
-            SoundEngine.PlaySound(DTAssetLib.Impacts.MetalImpact with { MaxInstances = 0, Pitch = -0.7f, PitchVariance = 0.4f, Volume = 1f }, npc.Center);
+           // SoundEngine.PlaySound(DTAssetLib.Impacts.MetalImpact with { MaxInstances = 0, Pitch = -0.7f, PitchVariance = 0.4f, Volume = 1f }, npc.Center);
 
             Projectile.NewProjectile(Projectile.GetSource_OnHit(npc), npc.Center, Vector2.Zero, ModContent.ProjectileType<ShadowExplosion2>(), Projectile.damage / 3, 10, Owner.whoAmI);
         }
@@ -106,6 +108,8 @@ namespace Talid.Content.Projectiles.Weapon.Melee
 
         public override void OnStartSwing()
         {
+
+            SoundEngine.PlaySound(DTAssetLib.SwordSounds.StandardSwing with { MaxInstances = 0, PitchVariance = 0.8f, Volume = 0.4f }, Projectile.Center);
             Vector2 tocur = (Main.MouseWorld - Owner.Center);
             tocur.Normalize();
             Projectile.NewProjectile(Projectile.GetSource_FromAI(), Owner.Center, tocur * (8 + Owner.GetTotalAttackSpeed(DamageClass.Melee)), ModContent.ProjectileType<ExasperationDart>(), (int)(Projectile.damage * 0.6f), 6, Owner.whoAmI);

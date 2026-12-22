@@ -2810,12 +2810,12 @@ Item_RiftClay: {
 	DisplayName: Rift Clay
 }
 
-DarkFireSword: {
+Umbra: {
 	DisplayName: Umbra
 	Tooltip: True Melee Hits inflict shadowflame.
 }
 
-TwilightInferno: {
+CatchingTwilight: {
 	DisplayName: Catching Twilight
 	Tooltip:
 		'''
@@ -4613,8 +4613,8 @@ Item_BlessedNodeRelic: {
 	Tooltip: ""
 }
 
-Exasperation: {
-	DisplayName: Abyss
+Abyss: {
+	DisplayName: "'Abyss'"
 	Tooltip:
 		'''
 		Shoots Zig-Zagging darts that explode into homing Shadowflames.
