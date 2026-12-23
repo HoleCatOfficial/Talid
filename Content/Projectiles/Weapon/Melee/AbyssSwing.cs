@@ -19,7 +19,7 @@ using Terraria.ModLoader;
 namespace Talid.Content.Projectiles.Weapon.Melee
 {
 
-    public class ExasperationSwing : BaseBroadswordProjectile
+    public class AbyssSwing : BaseBroadswordProjectile
     {
 
         public override void SetDefaults()
@@ -28,7 +28,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
             Projectile.width = 116;
             Projectile.height = 116;
             SweepColor = Color.Black;
-            SweepHighlightColor = Color.Indigo;
+            SweepHighlightColor = Color.Red;
             SweepScale = 2.2f;
             SwingSpeed = 0.22f;
             Projectile.extraUpdates = 2;
@@ -45,7 +45,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
             SoundEngine.PlaySound(DTAssetLib.Impacts.HellWeaponImpact with { MaxInstances = 0, PitchVariance = 0.8f, Volume = 0.5f }, npc.Center);
            // SoundEngine.PlaySound(DTAssetLib.Impacts.MetalImpact with { MaxInstances = 0, Pitch = -0.7f, PitchVariance = 0.4f, Volume = 1f }, npc.Center);
 
-            Projectile.NewProjectile(Projectile.GetSource_OnHit(npc), npc.Center, Vector2.Zero, ModContent.ProjectileType<ShadowExplosion2>(), Projectile.damage / 3, 10, Owner.whoAmI);
+            Projectile.NewProjectile(Projectile.GetSource_OnHit(npc), npc.Center, Vector2.Zero, ModContent.ProjectileType<AbyssExplosion2>(), Projectile.damage / 3, 10, Owner.whoAmI);
         }
 
         private void DrawSweepFX2()
@@ -112,7 +112,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
             SoundEngine.PlaySound(DTAssetLib.SwordSounds.StandardSwing with { MaxInstances = 0, PitchVariance = 0.8f, Volume = 0.4f }, Projectile.Center);
             Vector2 tocur = (Main.MouseWorld - Owner.Center);
             tocur.Normalize();
-            Projectile.NewProjectile(Projectile.GetSource_FromAI(), Owner.Center, tocur * (8 + Owner.GetTotalAttackSpeed(DamageClass.Melee)), ModContent.ProjectileType<ExasperationDart>(), (int)(Projectile.damage * 0.6f), 6, Owner.whoAmI);
+            Projectile.NewProjectile(Projectile.GetSource_FromAI(), Owner.Center, tocur * (8 + Owner.GetTotalAttackSpeed(DamageClass.Melee)), ModContent.ProjectileType<AbyssDart>(), (int)(Projectile.damage * 0.6f), 6, Owner.whoAmI);
         }
 
         public Vector2 swordTip;

@@ -65,7 +65,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
         public override void DrawOverBlade()
         {
             Texture2D Aura = ModContent.Request<Texture2D>(DTAssetLib.ExtrasPath + "/GoliathAura").Value;
-            Main.EntitySpriteDraw(Aura, Projectile.Center - Main.screenPosition, null, Main.DiscoColor.Pastel(0.5f), Projectile.rotation + DrawInfo.Offset, DrawInfo.Origin, Projectile.scale, DrawInfo.SpriteEffects);
+            Main.EntitySpriteDraw(Aura, Projectile.Center - Main.screenPosition, null, Main.DiscoColor.Pastel(0.5f), Projectile.rotation + DrawInfo.Offset, DrawInfo.Origin, Projectile.scale * TungstenEnchantAdjustment, DrawInfo.SpriteEffects);
         }
 
         public Vector2 swordTip;

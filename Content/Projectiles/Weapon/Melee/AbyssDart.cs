@@ -12,7 +12,7 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Projectiles.Weapon.Melee
 {
-    public class ExasperationDart : ModProjectile
+    public class AbyssDart : ModProjectile
     {
 
         public override void SetStaticDefaults()
@@ -48,7 +48,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
 
             Opus.StartSpriteBatchWithBlending(spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
 
-            Opus.DrawGlowOnProj(Projectile, Color.DarkMagenta, true);
+            Opus.DrawGlowOnProj(Projectile, Color.DarkRed, true);
 
 
             for (int k = Projectile.oldPos.Length - 1; k > 0; k--)
@@ -80,11 +80,10 @@ namespace Talid.Content.Projectiles.Weapon.Melee
             Projectile.velocity = Projectile.velocity.RotatedBy(Opus.Sine(-amp, amp, 0.5f));
             Projectile.rotation = (Projectile.velocity.ToRotation()) + MathHelper.PiOver4;
 
-            Lighting.AddLight(Projectile.Center, Color.DarkMagenta.ToVector3() * 0.2f);
+            Lighting.AddLight(Projectile.Center, Color.DarkRed.ToVector3() * 0.2f);
 
             Fire fire = new Fire();
   
-
             fire.PrepareFire(Projectile.Center, Projectile.velocity * 0.1f, DTUtils.RandomDirection(2), Main.rand.NextFloat(-0.12f, 0.12f), Color.Black, 0.8f, 30, FireDrawMode.AlphaBlend, PixelLayer.AboveProjectiles);
 
             ParticleEngine.BehindProjectiles.Add(fire);
@@ -93,7 +92,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
 
         public override void OnKill(int timeLeft)
         {
-            Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<ShadowExplosion>(), Projectile.damage / 2, 10, Projectile.owner);
+            Projectile.NewProjectile(Projectile.GetSource_Death(), Projectile.Center, Vector2.Zero, ModContent.ProjectileType<AbyssExplosion>(), Projectile.damage / 2, 10, Projectile.owner);
         }
     }
 }

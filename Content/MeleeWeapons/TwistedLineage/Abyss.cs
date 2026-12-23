@@ -31,7 +31,7 @@ namespace Talid.Content.MeleeWeapons.TwistedLineage
             Item.crit = 16;
             Item.noMelee = true;
             Item.noUseGraphic = true;
-            Item.shoot = ModContent.ProjectileType<ExasperationSwing>();
+            Item.shoot = ModContent.ProjectileType<AbyssSwing>();
             Item.channel = true;
         }
 

@@ -539,7 +539,7 @@ namespace Talid.Content.Projectiles.ParentClasses
 
 
 
-            DrawUnderBlade();
+            DrawUnderBlade(); 
 
             Main.EntitySpriteDraw(texture, Projectile.Center - Main.screenPosition, null, Projectile.GetAlpha(lightColor) * Projectile.Opacity, (Projectile.rotation + rotationOffset) + RotationManualOffset, origin, Projectile.scale * TungstenEnchantAdjustment, effects, 0);
             if (Glowmask != null)
