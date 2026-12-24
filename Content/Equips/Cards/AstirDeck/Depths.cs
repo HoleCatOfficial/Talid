@@ -14,8 +14,16 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.Cards.AstirDeck
 {
-    public class Depths : ModItem
+    public class Depths : CardItem
     {
+        public override string CardName => "Depths";
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            ItemID.Sets.IsLavaImmuneRegardlessOfRarity[Type] = true;
+        }
         public override void SetDefaults()
         {
             Item.width = 16;

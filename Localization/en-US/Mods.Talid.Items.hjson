@@ -6021,3 +6021,8 @@ Item_PackedClay: {
 	DisplayName: Item_ Packed Clay
 	Tooltip: ""
 }
+
+Comet: {
+	DisplayName: Comet
+	Tooltip: ""
+}

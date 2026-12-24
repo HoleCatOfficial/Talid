@@ -303,4 +303,5 @@ DropConditions: {
 	EvilBiome: World Evil Biome
 	ExpertOnly: Expert Mode
 	NotExpert: Classic Mode
+	Time: Mods.Talid.DropConditions.Time
 }

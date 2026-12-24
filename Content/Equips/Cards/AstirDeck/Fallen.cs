@@ -5,8 +5,17 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.Cards.AstirDeck
 {
-    public class Fallen : ModItem
+    public class Fallen : CardItem
     {
+        public override string CardName => "Fallen";
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            ItemID.Sets.IsLavaImmuneRegardlessOfRarity[Type] = true;
+
+        }
         public override void SetDefaults()
         {
             Item.width = 16;

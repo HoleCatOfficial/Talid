@@ -5,8 +5,17 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.Cards.AstirDeck
 {
-    public class Expedition : ModItem
+    public class Expedition : CardItem
     {
+        public override string CardName => "Expedition";
+
+        public override void SetStaticDefaults()
+        {
+            base.SetStaticDefaults();
+
+            ItemID.Sets.IsLavaImmuneRegardlessOfRarity[Type] = true;
+        }
+
         public override void SetDefaults()
         {
             Item.width = 16;
@@ -21,6 +30,8 @@ namespace Talid.Content.Equips.Cards.AstirDeck
         {
             player.pickSpeed -= 0.2f;
             player.moveSpeed += 0.08f;
+
+            
         }
 
 

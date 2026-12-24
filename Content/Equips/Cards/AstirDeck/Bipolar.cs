@@ -36,6 +36,7 @@ namespace Talid.Content.Equips.Cards.AstirDeck
             CreateRecipe()
                 .AddIngredient<Sola>()
                 .AddIngredient<Luna>()
+                .AddIngredient<Comet>()
                 .AddIngredient<Vesper>(6)
                 .Register();
         }

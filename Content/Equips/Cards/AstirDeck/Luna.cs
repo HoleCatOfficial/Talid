@@ -5,8 +5,9 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.Cards.AstirDeck
 {
-    public class Luna : ModItem
+    public class Luna : CardItem
     {
+        public override string CardName => "Luna";
         public override void SetDefaults()
         {
             Item.width = 16;

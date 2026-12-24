@@ -1,6 +1,7 @@
 ﻿using Terraria;
 using Terraria.ID;
 using Terraria.ModLoader;
+using Terraria.WorldBuilding;
 
 namespace Talid.Content.Equips.Cards.AstirDeck
 {
@@ -46,7 +47,7 @@ namespace Talid.Content.Equips.Cards.AstirDeck
                 .AddIngredient(ItemID.StoneBlock, 4)
                 .AddIngredient(ItemID.Obsidian, 4)
                 .AddIngredient(ItemID.Hellstone, 4)
-                .AddTile(TileID.Hellforge)
+                .AddCondition(Condition.NearLava)
                 .Register();
         }
     }

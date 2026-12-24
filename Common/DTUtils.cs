@@ -773,7 +773,7 @@ namespace Talid.Common
         public static void DrawPillarForceField(Vector2 Center, Texture2D Noise, Color Color, float Opacity, Vector2 Scale)
         {
             //Taken from Call of Void, which, judging from the variable names, ripped it from vanilla.
-            //Annotated to show understanding.
+            //I lack understanding. I said I would annotate it but I changed my mind.
 
 
             string key = "Nebula";
@@ -788,6 +788,9 @@ namespace Talid.Common
             Main.spriteBatch.End();
             Main.spriteBatch.Begin(SpriteSortMode.Deferred, BlendState.AlphaBlend, Main.DefaultSamplerState, DepthStencilState.None, Main.Rasterizer, null, Main.Transform);
         }
+
+        public static Dictionary<CardItem, string> RegisteredCards = new();
+
     }
 
     public class SwapSolidTileAndFrame : GenAction

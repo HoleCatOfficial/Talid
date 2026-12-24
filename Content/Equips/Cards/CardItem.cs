@@ -28,6 +28,7 @@ namespace Talid.Content.Equips.Cards
         public override void SetStaticDefaults()
         {
             Detail = ModContent.Request<Texture2D>(Texture + "_Detail");
+            DTUtils.RegisteredCards.Add(this, CardName);
         }
 
         public override bool ConsumeItem(Player player)
