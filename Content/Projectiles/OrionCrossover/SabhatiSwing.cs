@@ -85,7 +85,7 @@ namespace Talid.Content.Projectiles.OrionCrossover
 
             SweepColor = SweepHighlightColor = ColorLib.StellarFireGradient(SlashProgress);
 
-            SparkEdge(Main.player[Projectile.owner], 1f, SweepColor);
+            SparkEdge(Main.player[Projectile.owner], 1f, [SweepColor]);
         }
     }
 }

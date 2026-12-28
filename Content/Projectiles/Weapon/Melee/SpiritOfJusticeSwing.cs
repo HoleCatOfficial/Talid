@@ -78,7 +78,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
                 }
             }
 
-            SparkEdge(Main.player[Projectile.owner], 1f, Color.Goldenrod);
+            SparkEdge(Main.player[Projectile.owner], 1f, [Color.Goldenrod]);
         }
 
         public void Parry(Vector2 Position)

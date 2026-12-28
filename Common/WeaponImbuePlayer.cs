@@ -315,7 +315,7 @@ namespace Talid.Common
                             if (Main.rand.NextBool(5))
                             {
                                 WitheringSpark Particle = new();
-                                Particle.PrepareSpark(Main.rand.NextVector2FromRectangle(hitbox), Main.rand.NextVector2Circular(3f, 3f), 0f, Color.DeepPink, Main.rand.NextFloat(1f, 2f), false, 30, SparkDrawMode.NonPremultiplied, 2f);
+                                Particle.PrepareSpark(Main.rand.NextVector2FromRectangle(hitbox), Main.rand.NextVector2Circular(3f, 3f), 0f, Color.DarkMagenta, Main.rand.NextFloat(1f, 2f), false, 30, SparkDrawMode.Additive, 1.1f);
                                 ParticleEngine.BehindProjectiles.Add(Particle);
                             }
                             break;
@@ -483,7 +483,7 @@ namespace Talid.Common
                             if (Main.rand.NextBool(5))
                             {
                                 WitheringSpark Particle = new();
-                                Particle.PrepareSpark(Main.rand.NextVector2FromRectangle(hitbox), Main.rand.NextVector2Circular(3f, 3f), 0f, Color.DeepPink, Main.rand.NextFloat(1f, 2f), false, 30, SparkDrawMode.NonPremultiplied, 2f);
+                                Particle.PrepareSpark(Main.rand.NextVector2FromRectangle(hitbox), Main.rand.NextVector2Circular(3f, 3f), 0f, Color.DarkMagenta, Main.rand.NextFloat(1f, 2f), false, 30, SparkDrawMode.Additive, 1.4f);
                                 ParticleEngine.BehindProjectiles.Add(Particle);
                             }
                             break;

@@ -121,7 +121,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee
 
             ScaleMult = 1.9f;
 
-            //SparkEdge(Main.player[Projectile.owner], 1f, DTColorUtils.MultiLerp(SlashProgress, ColorLib.WretchedColorMap), DistBase: 60f);
+            SparkEdge(Main.player[Projectile.owner], 0.3f * Projectile.scale, ColorLib.WretchedColorMap, DistBase: 60f);
         }
     }
 }

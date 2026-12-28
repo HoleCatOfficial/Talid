@@ -7,8 +7,9 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.Cards.AstirDeck
 {
-    public class Soiled : ModItem
+    public class Soiled : CardItem
     {
+        public override string CardName => "Soiled";
         public override void SetStaticDefaults()
         {
             OpusNPCDropHelper.DropsFromNPC[Type] = new NPCDropData(NPCID.FaceMonster, ItemDropRule.Common(Type, 20));

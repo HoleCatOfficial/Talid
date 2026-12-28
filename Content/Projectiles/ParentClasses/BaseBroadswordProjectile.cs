@@ -121,28 +121,28 @@ namespace Talid.Content.Projectiles.ParentClasses
 
         public Vector2 sT;
         public Line SL;
-        public virtual void SparkEdge(Player owner, float Scale, Color color, int BlendMode = 2, float DistBase = 78f)
+        public virtual void SparkEdge(Player owner, float Scale, Color[] colorChoices, int BlendMode = 2, float DistBase = 78f)
         {
             sT = Projectile.Center + Projectile.rotation.ToRotationVector2() * (DistBase * SweepScale * AdjustedScale);
             SL = new Line(Owner.MountedCenter, sT);
             if (CurrentState == State.SwingDown)
             {
-                if (SL != null)
+                if (SL != null && Main.rand.NextBool(Math.Max(2, 2 * Projectile.extraUpdates)))
                 {
                     Spark Spark = new Spark();
 
-                    Spark.PrepareSpark(sT, new Vector2(1, 0).RotatedBy(SL.GetLineRotation + MathHelper.PiOver2), SL.GetLineRotation, color, Scale, false, 30, SparkDrawMode.Additive);
+                    Spark.PrepareSpark(sT, new Vector2(Main.rand.NextFloat(-8f, -2f), 0).RotatedBy(SL.GetLineRotation + MathHelper.PiOver2 + Main.rand.NextFloat(-0.05f, 0.05f)), SL.GetLineRotation, colorChoices[Main.rand.Next(colorChoices.Length)], Scale * Main.rand.NextFloat(1f, 1.5f), false, 20, SparkDrawMode.Additive, Main.rand.NextFloat(1.2f, 2.7f));
                     Spark.TrackPlayer[Owner.whoAmI] = true;
                     ParticleEngine.BehindProjectiles.Add(Spark);
                 }
             }
             if (CurrentState == State.SwingUp)
             {
-                if (SL != null)
+                if (SL != null && Main.rand.NextBool(Math.Max(2, 2 * Projectile.extraUpdates)))
                 {
                     Spark Spark = new Spark();
 
-                    Spark.PrepareSpark(sT, new Vector2(-1, 0).RotatedBy(SL.GetLineRotation + MathHelper.PiOver2), SL.GetLineRotation, color, Scale, false, 30, SparkDrawMode.Additive);
+                    Spark.PrepareSpark(sT, new Vector2(Main.rand.NextFloat(2f, 8f), 0).RotatedBy(SL.GetLineRotation + MathHelper.PiOver2), SL.GetLineRotation, colorChoices[Main.rand.Next(colorChoices.Length)], Scale * Main.rand.NextFloat(1f, 1.5f), false, 20, SparkDrawMode.Additive, Main.rand.NextFloat(1.2f, 2.7f));
                     Spark.TrackPlayer[Owner.whoAmI] = true;
                     ParticleEngine.BehindProjectiles.Add(Spark);
                 }

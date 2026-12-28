@@ -417,7 +417,9 @@ Glutton: {
 	DisplayName: Glutton
 	BestiaryEntry1:
 		'''
-		A mindless glob of tar animated by magic to help defend the Corruption from invaders such as yourself.
+		A mindless glob of tar animated by magic to help defend the Crimson from invaders such as yourself.
 		It hunts only by scent, and has an endless appetite for flesh of any kind.
 		'''
 }
+
+PeacefulBubble.DisplayName: Peaceful Bubble

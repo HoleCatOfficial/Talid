@@ -7,8 +7,9 @@ using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.Cards.AstirDeck
 {
-    public class Deteriorate : ModItem
+    public class Deteriorate : CardItem
     {
+        public override string CardName => "Deteriorate";
         public override void SetStaticDefaults()
         {
             OpusNPCDropHelper.DropsFromNPC[Type] = new NPCDropData(NPCID.EaterofSouls, ItemDropRule.Common(Type, 20));

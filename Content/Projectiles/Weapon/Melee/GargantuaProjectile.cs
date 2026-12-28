@@ -12,12 +12,13 @@ using Terraria;
 using Terraria.Audio;
 using Terraria.ModLoader;
 using Talid.Content.Particles.Orchestrated;
+using Terraria.GameContent;
 
 namespace Talid.Content.Projectiles.Weapon.Melee
 {
     public class GargantuaProjectile : BaseBroadswordProjectileFullSwing
     {
-        public SoundStyle Hit = DTAssetLib.Impacts.ShortShine with { PitchVariance = 0.4f, MaxInstances = 0, Pitch = -0.8f };
+        public SoundStyle Hit = DTAssetLib.IdriGreatswordSlice(ChildSafety.Disabled) with { PitchVariance = 0.4f, MaxInstances = 0 };
 
         public override SoundStyle Swing => DTAssetLib.SwordSounds.MetalAltSwing with { MaxInstances = 0 };
         public override void SetDefaults()

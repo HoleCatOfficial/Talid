@@ -6026,3 +6026,13 @@ Comet: {
 	DisplayName: Comet
 	Tooltip: ""
 }
+
+Vast: {
+	DisplayName: Vast
+	Tooltip: ""
+}
+
+TidalShiv: {
+	DisplayName: Tidal Shiv
+	Tooltip: ""
+}
