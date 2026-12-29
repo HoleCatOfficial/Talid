@@ -27,7 +27,7 @@ namespace Talid.Content.ThrowerItems
             Item.UseSound = DTAssetLib.SwordSounds.RuneSong with { Pitch = 0.6f, PitchVariance = 0.3f, MaxInstances = 0 };
             Item.knockBack = 6;
             Item.autoReuse = true;
-            Item.damage = 65;
+            Item.damage = 5;
             Item.DamageType = DamageClass.Throwing;
             Item.crit = 10;
             Item.shoot = ModContent.ProjectileType<TidalShivThrown>();

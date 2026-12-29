@@ -968,10 +968,6 @@ namespace Talid.Content.Equips.ScepterAccessories
             {
                 npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<HandScroll>(), 1, 1, 1));
             }
-            if (npc.type == NPCID.DD2OgreT2)
-            {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<EtherScroll>(), 2, 1, 1));
-            }
         }
 
 

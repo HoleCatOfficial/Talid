@@ -32,7 +32,7 @@ namespace Talid.Content.Projectiles.player.Accessory
             Main.EntitySpriteDraw(DTUtils.CenteredDraw(Projectile, lightColor));
             return false;
         }
-
+        
         public override void AI()
         {
             Projectile.rotation += 0.05f * Projectile.velocity.X;

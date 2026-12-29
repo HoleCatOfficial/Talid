@@ -1,4 +1,7 @@
+using Microsoft.Xna.Framework;
 using Terraria;
+using Terraria.DataStructures;
+using Terraria.ModLoader;
 
 namespace Talid.Content.Equips.ScepterAccessories
 {
@@ -13,11 +16,21 @@ namespace Talid.Content.Equips.ScepterAccessories
 
         public override void UpdateAccessory(Player player, bool hideVisual)
         {
-            if (player.TryGetModPlayer<ScrollScepterUsePlayer>(out ScrollScepterUsePlayer Scptr))
-            {
-                Scptr.FrigidScroll1 = true;
-            }
+            player.ScepterUseEffects().Add(new FrigidTridents());
         }
 
+    }
+
+    public class FrigidTridents : ScepterUseEffect
+    {
+        public override string Name => "FrigidTridents";
+
+        public override void SecondaryFire(Item item, Player player, EntitySource_ItemUse_WithAmmo source, Vector2 position, Vector2 Velocity, int Type, int Damage, float Knockback)
+        {
+            if (Main.rand.NextBool(3))
+            {
+                Projectile.NewProjectile(source, position + Main.rand.NextVector2Circular(9, 9), Velocity * 1.8f, ModContent.ProjectileType<FrigidScrollTrident>(), Damage / 3, 4, player.whoAmI);
+            }
+        }
     }
 }
