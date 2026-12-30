@@ -1750,12 +1750,13 @@ namespace Talid.Content.Entities
             SunlightModification.Reset();
             //SoundEngine.StopTrackedSounds();
             ModContent.GetInstance<WyvernCorpseMasochistMusicVolumeRestorationSystem>().ShouldFadeBackMusic = true;
-            if (TalidMod.MasochistIsActive)
+            if (TalidMod.MasochistIsActive && !DTConfig.instance.PhotosensitivityMode)
             {
                 ScreenFlashSystem.FlashIntensity = 1f;
                 
             }
 
+            SoulSky.DrawSky = false;
         }
 
     

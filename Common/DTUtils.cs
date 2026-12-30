@@ -439,6 +439,42 @@ namespace Talid.Common
             return new DrawData(texture, projectile.Center - Main.screenPosition, frame, color * projectile.Opacity, projectile.rotation, origin, projectile.scale, SpriteEffects.None, 0f);
         }
 
+        public static DrawData CenteredTexture(Entity entity, Texture2D texture, Color color)
+        {
+            Vector2 origin = texture.Size() / 2f;
+            return new DrawData(texture, entity.Center - Main.screenPosition, null, color, 0f, origin, 1f, SpriteEffects.None, 0f);
+        }
+
+        public static DrawData CenteredTexture(Entity entity, Texture2D texture, Color color, Rectangle Frame)
+        {
+            Vector2 origin = texture.Size() / 2f;
+            return new DrawData(texture, entity.Center - Main.screenPosition, Frame, color, 0f, origin, 1f, SpriteEffects.None, 0f);
+        }
+
+        public static DrawData CenteredTexture(Entity entity, Texture2D texture, Color color, Rectangle Frame, float Rotation)
+        {
+            Vector2 origin = texture.Size() / 2f;
+            return new DrawData(texture, entity.Center - Main.screenPosition, Frame, color, Rotation, origin, 1f, SpriteEffects.None, 0f);
+        }
+
+        public static DrawData CenteredTexture(Entity entity, Texture2D texture, Color color, float Rotation)
+        {
+            Vector2 origin = texture.Size() / 2f;
+            return new DrawData(texture, entity.Center - Main.screenPosition, null, color, Rotation, origin, 1f, SpriteEffects.None, 0f);
+        }
+
+        public static DrawData CenteredTexture(Entity entity, Texture2D texture, Color color, Rectangle Frame, float Rotation, float Scale)
+        {
+            Vector2 origin = texture.Size() / 2f;
+            return new DrawData(texture, entity.Center - Main.screenPosition, Frame, color, Rotation, origin, Scale, SpriteEffects.None, 0f);
+        }
+
+        public static DrawData CenteredTexture(Entity entity, Texture2D texture, Color color, float Rotation, float Scale)
+        {
+            Vector2 origin = texture.Size() / 2f;
+            return new DrawData(texture, entity.Center - Main.screenPosition, null, color, Rotation, origin, Scale, SpriteEffects.None, 0f);
+        }
+
 
         /// <summary>
         /// A scale of 1 is equal to the size of the smallest variant of Petrified Wisp.

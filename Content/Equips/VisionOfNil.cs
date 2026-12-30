@@ -421,7 +421,6 @@ namespace Talid.Content.Equips
             var Tex = DTAssetLib.AuraRing.Value;
 
             var position = drawInfo.Center - Main.screenPosition;
-            position = new Vector2((int)position.X, (int)position.Y);
 
             drawInfo.DrawDataCache.Add(new DrawData(
                 Tex,

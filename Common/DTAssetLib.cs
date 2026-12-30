@@ -43,6 +43,7 @@ namespace Talid.Common
         public static Asset<Texture2D> StarAura = ModContent.Request<Texture2D>($"{ExtrasPath}/StarWrathAura", AssetRequestMode.AsyncLoad);
         public static Asset<Texture2D> ColorlessStar = ModContent.Request<Texture2D>($"{ExtrasPath}/ColorlessStar", AssetRequestMode.AsyncLoad);
         public static Asset<Texture2D> Swirl = ModContent.Request<Texture2D>($"{ParticlePath}/Swirl", AssetRequestMode.AsyncLoad);
+        public static Asset<Texture2D> Swirl2 = ModContent.Request<Texture2D>($"{ParticlePath}/Swirl2", AssetRequestMode.AsyncLoad);
         public static Asset<Texture2D> FireRing = ModContent.Request<Texture2D>($"{ParticlePath}/Boom2", AssetRequestMode.AsyncLoad);
         public static Asset<Texture2D> SwingFX = ModContent.Request<Texture2D>($"{ExtrasPath}/CircularSlash", AssetRequestMode.AsyncLoad);
         public static Asset<Texture2D> Slash144 = ModContent.Request<Texture2D>($"{ExtrasPath}/144Slash", AssetRequestMode.AsyncLoad);

@@ -29,7 +29,10 @@ namespace Talid.Content.Equips.ScepterAccessories
         {
             if (Main.rand.NextBool(3))
             {
-                Projectile.NewProjectile(source, position + Main.rand.NextVector2Circular(9, 9), Velocity * 1.8f, ModContent.ProjectileType<FrigidScrollTrident>(), Damage / 3, 4, player.whoAmI);
+                for (int i = 0; i < 3; i++)
+                {
+                    Projectile.NewProjectile(source, position + Main.rand.NextVector2Circular(9, 9), Velocity.RotatedByRandom(0.7f) * 1.8f, ModContent.ProjectileType<FrigidScrollTrident>(), Damage / 3, 4, player.whoAmI);
+                }
             }
         }
     }

@@ -97,13 +97,14 @@ namespace Talid.Content.Projectiles
 
         bool IHomingProjectile.TracksPlayers => false;
 
-        float IHomingProjectile.HomingTurnSpeed => 15f;
+        float TSpeed = 4f;
+        float IHomingProjectile.HomingTurnSpeed => TSpeed;
 
         bool IHomingProjectile.UsesHomingAcceleration => true;
 
         float IHomingProjectile.HomingAccelAmount => 1.04f;
 
-        float IHomingProjectile.HomingMaxAccel => 140f;
+        float IHomingProjectile.HomingMaxAccel => 80f;
 
         float IHomingProjectile.DetectRadius => 2800;
 
@@ -116,6 +117,7 @@ namespace Talid.Content.Projectiles
             MainColor = ColorLib.StellarFireGradient(LifetimeCompletion);
 
             DelayTimer++;
+            TSpeed += 0.2f;
 
             if (DelayTimer == 21)
             {

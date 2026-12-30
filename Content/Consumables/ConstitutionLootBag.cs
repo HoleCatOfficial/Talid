@@ -63,7 +63,7 @@ namespace Talid.Content.Consumables
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<Constitution>(), 1, 1, 1));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<StellarMatter>(), 1, 10, 20));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<StellarTintedGoggles>(), 4, 1, 1));
-            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<GalantineScroll>(), 6, 1, 1));
+            itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<GlisteringRing>(), 6, 1, 1));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<StellarBow>(), 2, 1, 1));
             itemLoot.Add(ItemDropRule.Common(ModContent.ItemType<StellarFlames>(), 3, 1, 1));
             itemLoot.Add(new PityChanceDropRule(Type, ModContent.ItemType<GalantineKnife>(), 0.02f, 0.05f));

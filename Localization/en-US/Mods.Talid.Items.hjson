@@ -6036,3 +6036,8 @@ TidalShiv: {
 	DisplayName: Tidal Shiv
 	Tooltip: ""
 }
+
+GlisteringRing: {
+	DisplayName: Glistering Ring
+	Tooltip: ""
+}

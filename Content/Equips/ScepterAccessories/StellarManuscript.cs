@@ -26,7 +26,7 @@ namespace Talid.Content.Equips.ScepterAccessories
         {
             CreateRecipe()
                 .AddIngredient(ModContent.ItemType<StarScroll>(), 1)
-                .AddIngredient(ModContent.ItemType<GalantineScroll>(), 1)
+                .AddIngredient(ModContent.ItemType<GlisteringRing>(), 1)
                 .AddIngredient(ModContent.ItemType<StellarMatter>(), 3)
                 .AddTile(TileID.WorkBenches)
                 .Register();

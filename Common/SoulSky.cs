@@ -18,37 +18,60 @@ namespace Talid.Common
         public static SoulSky instance = ModContent.GetInstance<SoulSky>();
         public override void Load()
         {
-            On_Main.DrawTiles += On_Main_DrawTiles;
+            //On_Main.DrawTiles += On_Main_DrawTiles;
+
+            On_Main.DoDraw_WallsAndBlacks += DrawBehindWallsHook;
+        }
+
+        public override void Unload()
+        {
+            
         }
 
         public bool FadeIn = false;
         public static bool DrawSky = false;
 
+        public bool DoDraw = false;
+
+        public override void PostUpdateNPCs()
+        {
+            if (!Monolith)
+            {
+                if (TalidMod.EternityIsActive && !FadeIn)
+                {
+                    DrawSky = Main.npc.Any(n => n.ModNPC is WyvernCorpseHead head && n.active);
+                }
+            }
+            
+        }
+
+        public static bool Monolith = false;
 
         public Color ScrollBackColor = ColorLib.Soul;
 
         public float FlashOpacity = 0f;
         float ScrollX = 0f;
         float ScrollY = 0f;
-        private void On_Main_DrawTiles(On_Main.orig_DrawTiles orig, Main self, bool solidLayer, bool forRenderTargets, bool intoRenderTargets, int waterStyleOverride)
+
+        private void DrawBehindWallsHook(On_Main.orig_DoDraw_WallsAndBlacks orig, Main self)
         {
             if (Main.dedServ)
             {
-                orig(self, solidLayer, forRenderTargets, intoRenderTargets, waterStyleOverride);
+                orig(self);
                 return;
             }
 
             SpriteBatch spriteBatch = Main.spriteBatch;
 
-            if (DrawSky)
+            if (DrawSky || Monolith)
             {
 
-                ScrollX += 0.2f;
-                ScrollY += 0.1f;
+                ScrollX += 3f;
+                ScrollY += 1.5f;
 
                 float GlobalOpacity = DTConfig.instance.PhotosensitivityMode ? 0.3f : 1f;
 
-                Main.EntitySpriteDraw(DTAssetLib.Vingette2.Value, Main.screenPosition, null, Color.White with { A = 0 } * GlobalOpacity, 0f, DTAssetLib.Vingette2.Value.Size() / 2, 1.5f, SpriteEffects.None, 0f);
+
 
                 var Cap = spriteBatch.Capture();
 
@@ -68,19 +91,21 @@ namespace Talid.Common
                 Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, Position - Main.screenPosition, new Rectangle((int)(ScrollX * 1.2f), (int)(ScrollY * 1.2f), Main.screenWidth, Main.screenHeight), (ScrollBackColor with { A = 0 } * 0.35f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
                 Main.EntitySpriteDraw(DTAssetLib.TilableNoise(10).Value, Position - Main.screenPosition, new Rectangle((int)(ScrollX * 1.1f), (int)(ScrollY * 1.1f), Main.screenWidth, Main.screenHeight), (Color.White with { A = 0 } * 0.75f) * GlobalOpacity, 0f, DTAssetLib.TilableNoise(3).Value.Size() / 2, 6f, SpriteEffects.None, 0f);
 
-
+                Main.EntitySpriteDraw(DTAssetLib.Vingette2.Value, (Position + (Main.ScreenSize.ToVector2() * 0.5f)) - Main.screenPosition, null, Color.White with { A = 0 } * GlobalOpacity, 0f, DTAssetLib.Vingette2.Value.Size() / 2, 1.6f, SpriteEffects.None, 0f);
 
 
                 if (!DTConfig.instance.PhotosensitivityMode)
                 {
-                    Main.EntitySpriteDraw(DTAssetLib.Square.Value, Position - Main.screenPosition, null, Color.White with { A = 0 } * FlashOpacity, 0f, DTAssetLib.Square.Value.Size() / 2, 4000f, SpriteEffects.None, 0f);
+                    Main.EntitySpriteDraw(DTAssetLib.Square.Value, (Position + (Main.ScreenSize.ToVector2() * 0.5f)) - Main.screenPosition, null, Color.White with { A = 0 } * FlashOpacity, 0f, DTAssetLib.Square.Value.Size() / 2, 4000f, SpriteEffects.None, 0f);
                 }
 
                 spriteBatch.ResetToDefault();
             }
 
-            orig(self, solidLayer, forRenderTargets, intoRenderTargets, waterStyleOverride);
+            orig(self);
         }
+
+
 
         public static void Activate()
         {

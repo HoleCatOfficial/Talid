@@ -196,6 +196,7 @@ namespace Talid.Content.Projectiles.ParentClasses
 
         public override void AI()
         {
+            existenceTimer++;
             Projectile.scale = 1f * Owner.GetAdjustedItemScale(Owner.HeldItem);
 
             Sounds();
