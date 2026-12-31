@@ -38,6 +38,7 @@ namespace Talid.Common.Systems
             {(ItemID.LuckyCoin, 1)},
             {(ItemID.LuckyHorseshoe, 1)},
 
+
             {(ItemID.Bomb, 1)},
             {(ItemID.Bomb, 2)},
             {(ItemID.Bomb, 3)},
@@ -48,6 +49,7 @@ namespace Talid.Common.Systems
             {(ItemID.ApprenticeBait, 10)},
             {(ItemID.JourneymanBait, 5)},
             {(ItemID.JourneymanBait, 3)},
+            {(ItemID.ChumBucket, 1)},
 
             {(ItemID.IronBroadsword, 1)},
 

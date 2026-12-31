@@ -966,7 +966,7 @@ namespace Talid.Content.Equips.ScepterAccessories
             }
             if (npc.type == NPCID.Deerclops)
             {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<HandScroll>(), 1, 1, 1));
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<NightmareCatcher>(), 1, 1, 1));
             }
         }
 

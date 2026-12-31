@@ -6018,26 +6018,31 @@ DreadCarver: {
 }
 
 Item_PackedClay: {
-	DisplayName: Item_ Packed Clay
+	DisplayName: Packed Clay
 	Tooltip: ""
 }
 
 Comet: {
 	DisplayName: Comet
-	Tooltip: ""
+	Tooltip: Increased Luck
 }
 
 Vast: {
 	DisplayName: Vast
-	Tooltip: ""
+	Tooltip: Increased fishing power and crate chance.
 }
 
 TidalShiv: {
 	DisplayName: Tidal Shiv
-	Tooltip: ""
+	Tooltip: Leaves behind a trail of homing bubbles.
 }
 
 GlisteringRing: {
 	DisplayName: Glistering Ring
-	Tooltip: ""
+	Tooltip: Scepter class primary shots have a chance to also fire a galantine star that homes in on enemies.
+}
+
+NightmareCatcher: {
+	DisplayName: Nightmare Catcher
+	Tooltip: Thrown scepters create insanity shadows on hit for 100% of their damage.
 }

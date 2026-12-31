@@ -19,18 +19,19 @@ namespace Talid.Content.RangedItems
             Item.height = 72;
             Item.value = Item.sellPrice(gold: 25, silver: 70);
             Item.rare = ModContent.RarityType<StellarRarity>();
-            Item.useTime = 60;
-            Item.useAnimation = 60;
+            Item.useTime = 20;
+            Item.useAnimation = 20;
             Item.useStyle = ItemUseStyleID.Shoot;
             Item.knockBack = 10;
             Item.autoReuse = true;
-            Item.damage = 35;
+            Item.damage = 50;
             Item.DamageType = DamageClass.Ranged;
             Item.channel = true;
             Item.crit = 16;
             Item.noMelee = true;
             Item.noUseGraphic = true;
             Item.shoot = ModContent.ProjectileType<StellarBowHoldout>();
+            Item.shootSpeed = 0;
         }
 
         public override bool CanUseItem(Player player)

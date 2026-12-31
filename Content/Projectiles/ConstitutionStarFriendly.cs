@@ -25,7 +25,7 @@ namespace Talid.Content.Projectiles
         {
             ProjectileID.Sets.CultistIsResistantTo[Projectile.type] = true;
 
-            ProjectileID.Sets.TrailCacheLength[Type] = 140;
+            ProjectileID.Sets.TrailCacheLength[Type] = 80;
             ProjectileID.Sets.TrailingMode[Type] = 3;
         }
 
@@ -43,21 +43,24 @@ namespace Talid.Content.Projectiles
             Projectile.tileCollide = false;
         }
 
-        private Asset<Texture2D> ProjTex => ModContent.Request<Texture2D>(Texture);
         public float trailOffset = 0;
-        public Color MainColor = Color.White;
+        float r = 0;
         public override bool PreDraw(ref Color lightColor)
         {
             trailOffset += 0.04f;
+            r += 0.07f;
             SpriteBatch spriteBatch = Main.spriteBatch;
 
-            DTTrail.DrawTrail(spriteBatch, DTAssetLib.ConstitutionStarTrail.Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 24, MainColor, trailOffset);
+            DTTrail.DrawTrailColormap(spriteBatch, DTAssetLib.ConstitutionStarTrail.Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 18, ColorLib.StellarFireColormap, trailOffset);
 
-            Opus.DrawTextureOnProj(DTAssetLib.StarAura, Projectile, MainColor * Projectile.Opacity, false, Projectile.velocity.ToRotation(), Projectile.scale, Projectile.scale);
+            for (int i = 0; i < 4; i++)
+            {
+                Main.EntitySpriteDraw(DTUtils.CenteredTexture(Projectile, DTAssetLib.StarAura.Value, ColorLib.StellarFire4 with { A = 0 }, Projectile.velocity.ToRotation()) with { position = (Projectile.Center + new Vector2(6, 0).RotatedBy((MathHelper.PiOver2 * i) + r)) - Main.screenPosition });
+            }
 
-            Opus.ReturnToDefaultDrawing(spriteBatch);
+            Main.EntitySpriteDraw(DTUtils.CenteredTexture(Projectile, DTAssetLib.StarAura.Value, ColorLib.StellarFire3 with { A = 0 }, Projectile.velocity.ToRotation()));
 
-            Opus.DrawTextureOnProj(DTAssetLib.ColorlessStar, Projectile, Color.White * Projectile.Opacity, true, Projectile.rotation, Projectile.scale, Projectile.scale);
+            Opus.DrawTextureOnProj(DTAssetLib.ColorlessStar, Projectile, Color.White with { A = 0 } * Projectile.Opacity, true, Projectile.rotation, Projectile.scale, Projectile.scale);
 
             return false;
         }
@@ -65,34 +68,9 @@ namespace Talid.Content.Projectiles
         public SoundStyle Chase = new SoundStyle($"Talid/Assets/Audio/ConstitutionBoss/ConstitutionStar/Chase") { PitchVariance = 1f, MaxInstances = 0 };
 
         public bool Flag1 = false;
-        public int HomingTime = 60;
-
-        public int Lifetime = 300;
-        public int Time = 0;
 
         public bool StartKill = false;
-        public void UpdateLerpTime()
-        {
-            Time++;
-
-            if (Time > Lifetime)
-            {
-                StartKill = true;
-            }
-        }
-        public float LifetimeCompletion
-        {
-            get
-            {
-                if (Lifetime <= 0)
-                {
-                    return 0f;
-                }
-
-                return Time / (float)Lifetime;
-            }
-        }
-
+     
         bool IHomingProjectile.TracksNPCs => true;
 
         bool IHomingProjectile.TracksPlayers => false;
@@ -108,13 +86,12 @@ namespace Talid.Content.Projectiles
 
         float IHomingProjectile.DetectRadius => 2800;
 
-        bool IHomingProjectile.CanHome => !StartKill && DelayTimer >= 20;
+        bool IHomingProjectile.CanHome => !StartKill && DelayTimer >= 5;
 
         public override void AI()
         {
+
             Projectile.ResetExcessTrailPoints();
-            UpdateLerpTime();
-            MainColor = ColorLib.StellarFireGradient(LifetimeCompletion);
 
             DelayTimer++;
             TSpeed += 0.2f;
@@ -130,7 +107,7 @@ namespace Talid.Content.Projectiles
 
             Projectile.rotation += Projectile.direction * 0.1f;
 
-            Lighting.AddLight(Projectile.Center, MainColor.ToVector3() * 0.2f);
+            Lighting.AddLight(Projectile.Center, ColorLib.StellarFire3.ToVector3() * 0.2f);
 
 
 
@@ -191,7 +168,7 @@ namespace Talid.Content.Projectiles
 
         public override void SetStaticDefaults()
         {
-            ProjectileID.Sets.TrailCacheLength[Type] = 140;
+            ProjectileID.Sets.TrailCacheLength[Type] = 80;
             ProjectileID.Sets.TrailingMode[Type] = 3;
         }
 
@@ -208,64 +185,38 @@ namespace Talid.Content.Projectiles
             Projectile.timeLeft = 420;
             Projectile.tileCollide = false;
         }
-
-        private Asset<Texture2D> ProjTex => ModContent.Request<Texture2D>(Texture);
         public float trailOffset = 0;
-        public Color MainColor = Color.White;
+        float r = 0;
         public override bool PreDraw(ref Color lightColor)
         {
             trailOffset += 0.04f;
+            r += 0.07f;
             SpriteBatch spriteBatch = Main.spriteBatch;
 
-            DTTrail.DrawTrail(spriteBatch, DTAssetLib.ConstitutionStarTrail.Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 24, MainColor, trailOffset);
+            DTTrail.DrawTrailColormap(spriteBatch, DTAssetLib.ConstitutionStarTrail.Value, Projectile.OldCenter().ToList(), Projectile.oldRot.ToList(), 18, ColorLib.StellarFireColormap, trailOffset);
 
-            Opus.DrawTextureOnProj(DTAssetLib.StarAura, Projectile, MainColor * Projectile.Opacity, false, Projectile.velocity.ToRotation(), Projectile.scale, Projectile.scale);
+            for (int i = 0; i < 4; i++)
+            {
+                Main.EntitySpriteDraw(DTUtils.CenteredTexture(Projectile, DTAssetLib.StarAura.Value, ColorLib.StellarFire4 with { A = 0 }, Projectile.velocity.ToRotation()) with { position = (Projectile.Center + new Vector2(6, 0).RotatedBy((MathHelper.PiOver2 * i) + r)) - Main.screenPosition });
+            }
 
-            Opus.ReturnToDefaultDrawing(spriteBatch);
+            Main.EntitySpriteDraw(DTUtils.CenteredTexture(Projectile, DTAssetLib.StarAura.Value, ColorLib.StellarFire3 with { A = 0 }, Projectile.velocity.ToRotation()));
 
-            Opus.DrawTextureOnProj(DTAssetLib.ColorlessStar, Projectile, Color.White * Projectile.Opacity, true, Projectile.rotation, Projectile.scale, Projectile.scale);
+            Opus.DrawTextureOnProj(DTAssetLib.ColorlessStar, Projectile, Color.White with { A = 0 } * Projectile.Opacity, true, Projectile.rotation, Projectile.scale, Projectile.scale);
 
             return false;
         }
 
 
         public SoundStyle Chase = new SoundStyle($"Talid/Assets/Audio/ConstitutionBoss/ConstitutionStar/Chase") { PitchVariance = 1f, MaxInstances = 0 };
-
-        public int Lifetime = 300;
-        public int Time = 0;
-
         public bool StartKill = false;
-        public void UpdateLerpTime()
-        {
-            Time++;
-
-            if (Time > Lifetime)
-            {
-                StartKill = true;
-            }
-        }
-        public float LifetimeCompletion
-        {
-            get
-            {
-                if (Lifetime <= 0)
-                {
-                    return 0f;
-                }
-
-                return Time / (float)Lifetime;
-            }
-        }
-
         public override void AI()
         {
             Projectile.ResetExcessTrailPoints();
             Projectile.rotation += Projectile.direction * 0.1f;
 
-            UpdateLerpTime();
-            MainColor = ColorLib.StellarFireGradient(LifetimeCompletion);
-
-            Lighting.AddLight(Projectile.Center, MainColor.ToVector3() * 0.2f);
+         
+            Lighting.AddLight(Projectile.Center, ColorLib.StellarFire3.ToVector3() * 0.2f);
 
             if (!StartKill)
             {

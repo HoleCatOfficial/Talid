@@ -31,7 +31,7 @@ namespace Talid.Common
         {
             if (npc.type == NPCID.Deerclops)
             {
-                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<HandScroll>(), 15));
+                npcLoot.Add(ItemDropRule.Common(ModContent.ItemType<NightmareCatcher>(), 15));
             }
             if (npc.type == NPCID.CursedSkull)
             {
