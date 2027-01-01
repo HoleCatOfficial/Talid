@@ -83,7 +83,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee.Flail
             Cap.SamplerState = SamplerState.PointWrap;
 
             spriteBatch.Begin(Cap);
-            spriteBatch.Draw(Chain.Value, Body.Start - Main.screenPosition, new Rectangle(0, 0, Chain.Value.Width, (int)Body.GetLineLength), Color.White, Body.GetLineRotation - MathHelper.PiOver2, new Vector2(Chain.Value.Width, 0f) / 2, new Vector2(1f, 1f), SpriteEffects.None, 0);
+            spriteBatch.Draw(Chain.Value, (Vector2.Lerp(BodyPoints[0], BodyPoints[1], 0.35f)) - Main.screenPosition, new Rectangle(0, 0, Chain.Value.Width, (int)(Body.GetLineLength * 0.95f)), Color.White, Body.GetLineRotation - MathHelper.PiOver2, new Vector2(Chain.Value.Width, 0f) / 2, new Vector2(1f, 1f), SpriteEffects.None, 0);
             spriteBatch.ResetToDefault();
         }
 
@@ -93,21 +93,27 @@ namespace Talid.Content.Projectiles.Weapon.Melee.Flail
 
             Opus.StartSpriteBatchWithBlending(Main.spriteBatch, BlendState.Additive, SpriteSortMode.Immediate);
 
-            for (int i = 1; i < BodyPoints.Length; i++)
+            if (!float.IsNaN(Body.GetLineRotation))
             {
-                Main.EntitySpriteDraw(DTAssetLib.PointGlowPreMultiplied.Value, BodyPoints[i] - Main.screenPosition, null, ColorLib.Rift, 0f, DTAssetLib.PointGlowPreMultiplied.Value.Size() / 2, Projectile.scale * 2f, SpriteEffects.None);
+
+                for (int i = 1; i < BodyPoints.Length; i++)
+                {
+                    Main.EntitySpriteDraw(DTAssetLib.PointGlowPreMultiplied.Value, BodyPoints[i] - Main.screenPosition, null, ColorLib.Rift, 0f, DTAssetLib.PointGlowPreMultiplied.Value.Size() / 2, Projectile.scale * 3f, SpriteEffects.None);
+                }
+
+                Opus.ReturnToDefaultDrawing(Main.spriteBatch);
+
+                Main.EntitySpriteDraw(Handle.Value, (Body.Start + (Body.GetLineRotation.ToRotationVector2() * 20)) - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Handle.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
+
+                Main.EntitySpriteDraw(Segment2.Value, BodyPoints[2] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment2.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
+                Main.EntitySpriteDraw(Segment1.Value, BodyPoints[1] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment1.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
+                Main.EntitySpriteDraw(Segment2.Value, BodyPoints[4] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment2.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
+                Main.EntitySpriteDraw(Segment1.Value, BodyPoints[3] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment1.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
+                Main.EntitySpriteDraw(Head.Value, Body.End - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Head.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
             }
 
-            Opus.ReturnToDefaultDrawing(Main.spriteBatch);
-
-            Main.EntitySpriteDraw(Handle.Value, (Body.Start + (Body.GetLineRotation.ToRotationVector2() * 20)) - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Handle.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
-
-            Main.EntitySpriteDraw(Segment2.Value, BodyPoints[2] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment2.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
-            Main.EntitySpriteDraw(Segment1.Value, BodyPoints[1] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment1.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
-            Main.EntitySpriteDraw(Segment2.Value, BodyPoints[4] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment2.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
-            Main.EntitySpriteDraw(Segment1.Value, BodyPoints[3] - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Segment1.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
-            Main.EntitySpriteDraw(Head.Value, Body.End - Main.screenPosition, null, Color.White, Body.GetLineRotation + MathHelper.PiOver2, Head.Value.Size() / 2, Projectile.scale, SpriteEffects.None);
             return false;
+
         }
 
 
@@ -165,7 +171,7 @@ namespace Talid.Content.Projectiles.Weapon.Melee.Flail
                 float length = MathHelper.Lerp(1f, 2f, Utilities.Convert01To010(Prog));
                 for (int i = 1; i < BodyPoints.Length; i++)
                 {
-
+                    Lighting.AddLight(BodyPoints[i], ColorLib.Rift.ToVector3());
 
                     HeatseekerSilohSpark spark = new();
                     spark.PrepareSpark(BodyPoints[i], BodyPoints[i].DirectionTo(OldBodyPoints[i]), BodyPoints[i].AngleTo(OldBodyPoints[i]) + MathHelper.PiOver2, ColorLib.Rift, 0.5f, false, 20, SparkDrawMode.Additive, length);

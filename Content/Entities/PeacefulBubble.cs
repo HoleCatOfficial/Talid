@@ -144,7 +144,7 @@ namespace Talid.Content.Entities
             var sys = ModContent.GetInstance<PeacefulBubbleSystem>();
             if (spawnInfo.Player.ZoneBeach && sys.BubbleNight)
             {
-                return 0.6f;   
+                return 1f;   
             }
 
             return 0f;

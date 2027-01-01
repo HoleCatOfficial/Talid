@@ -2016,9 +2016,8 @@ StellarFoxScepter: {
 StellarBow: {
 	Tooltip:
 		'''
-		Converts regular arrows into Stellar Arrows.
-		After firing 10 arrows, the bow becomes empowered, and will fire Galantine Lances and Stars.
-		"Unlike the blade, the bow has retained some stellar energy..." 
+		Fires Galantine Arrows, which inflict Galantine Burn.
+		Hold to charge, releasing a galantine lance and mutliple galantine stars.
 		'''
 	DisplayName: Stellar Bow
 }
