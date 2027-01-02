@@ -2824,6 +2824,7 @@ namespace Talid.Content.Entities
                 else
                 {
                     ControlCam = false;
+                    return;
                 }
             }
 

@@ -28,11 +28,11 @@ namespace Talid.Content.Ammunitions
 
         public override void AddRecipes()
         {
-            CreateRecipe(2)
-                .AddIngredient(ItemID.MusketBall)
-                .AddIngredient<Living_Shadow>(2)
-                .AddTile<Tile_RiftConfigurator>()
-                .Register();
+            CreateRecipe(150)
+            .AddIngredient(ItemID.MusketBall, 150)
+            .AddIngredient<Living_Shadow>(15)
+            .AddTile<Tile_RiftConfigurator>()
+            .Register();
         }
     }
 }

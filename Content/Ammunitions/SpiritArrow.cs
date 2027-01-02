@@ -21,7 +21,7 @@ namespace Talid.Content.Ammunitions
             Item.consumable = true;
             Item.knockBack = 3f;
             Item.value = Item.sellPrice(copper: 8);
-            Item.shoot = ModContent.ProjectileType<SpiritArrowProjectile>(); // The projectile that weapons fire when using this item as ammunition.
+            Item.shoot = ModContent.ProjectileType<SpiritArrowProjectile>();
             Item.rare = ModContent.RarityType<LifeEchoRarity>();
             Item.shootSpeed = 4f;
             Item.ammo = AmmoID.Arrow;
@@ -29,9 +29,9 @@ namespace Talid.Content.Ammunitions
 
         public override void AddRecipes()
         {
-            CreateRecipe(5)
-                .AddIngredient(ItemID.WoodenArrow)
-                .AddIngredient<LifeEcho>(2)
+            CreateRecipe(10)
+                .AddIngredient(ItemID.WoodenArrow, 10)
+                .AddIngredient<LifeEcho>()
                 .Register();
         }
     }

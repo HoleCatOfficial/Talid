@@ -28,9 +28,10 @@ namespace Talid.Content.Ammunitions
 
         public override void AddRecipes()
         {
-            CreateRecipe(2)
+            CreateRecipe(150)
+                .AddIngredient(ItemID.MusketBall, 150)
                 .AddIngredient<Item_HeliciteCrystal>()
-                .AddTile<Tile_RiftConfigurator>()
+                .AddTile(TileID.MythrilAnvil)
                 .Register();
         }
     }

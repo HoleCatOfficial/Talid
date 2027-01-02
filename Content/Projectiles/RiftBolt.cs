@@ -33,14 +33,11 @@ namespace Talid.Content.Projectiles
         public float trailOffset = 0f;
         public override bool PreDraw(ref Color lightColor)
         {
-            lightColor = ColorLib.Rift;
             trailOffset += 0.15f;
 
 
             SpriteBatch spriteBatch = Main.spriteBatch;
             DTUtils Utility = new DTUtils();
-
-            Opus.StartSpriteBatchForTrails(spriteBatch, BlendState.NonPremultiplied, SpriteSortMode.Immediate);
 
             if (TrailPositions.Count > 1)
             {
@@ -59,7 +56,7 @@ namespace Talid.Content.Projectiles
                     Vector2 offset = perp * width;
                     Vector2 offset2 = -perp * width;
 
-                    DTUtils.AddStrips(ve, TrailPositions, i, offset, offset2, u, lightColor, trailOffset);
+                    DTUtils.AddStrips(ve, TrailPositions, i, offset, offset2, u, ColorLib.Rift with { A = 0 }, trailOffset);
                 }
 
                 for (int i = TrailPositions2.Count - 1; i > 0; i--)
@@ -74,7 +71,7 @@ namespace Talid.Content.Projectiles
                     Vector2 offset = perp * width;
                     Vector2 offset2 = -perp * width;
 
-                    DTUtils.AddStrips(ve2, TrailPositions2, i, offset, offset2, u, lightColor, trailOffset);
+                    DTUtils.AddStrips(ve2, TrailPositions2, i, offset, offset2, u, ColorLib.Rift with { A = 0 }, trailOffset);
                 }
 
 
@@ -87,8 +84,6 @@ namespace Talid.Content.Projectiles
                     gd.DrawUserPrimitives(PrimitiveType.TriangleStrip, ve2.ToArray(), 0, ve2.Count - 2);
                 }
             }
-
-            Opus.ReturnToDefaultDrawing(spriteBatch);
 
             return false;
         }
